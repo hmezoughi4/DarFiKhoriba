@@ -673,7 +673,17 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
   }
 }
 
-    </style>
+    
+        /* Analyse : statistiques du taux de change */
+        .exchange-rate-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:12px; }
+        .exchange-rate-stat { min-width:0; padding:11px 7px; border:1px solid var(--line); border-radius:14px; text-align:center; box-shadow:var(--shadow); }
+        .exchange-rate-stat .rate-icon { display:block; margin-bottom:4px; font-size:21px; line-height:1; }
+        .exchange-rate-stat small { display:block; color:var(--muted); font-size:10px; font-weight:850; }
+        .exchange-rate-stat strong { display:block; margin-top:4px; font-size:15px; font-weight:950; white-space:nowrap; }
+        .rate-min { background:#f0fdfa; border-color:#99f6e4; color:#115e59; } .rate-avg { background:#eff6ff; border-color:#bfdbfe; color:#1e3a8a; } .rate-max { background:#fff7ed; border-color:#fed7aa; color:#9a3412; }
+        html[data-theme="dark"] .rate-min { background:#123c39; border-color:#0f766e; color:#ccfbf1; } html[data-theme="dark"] .rate-avg { background:#172554; border-color:#1d4ed8; color:#dbeafe; } html[data-theme="dark"] .rate-max { background:#431407; border-color:#c2410c; color:#fed7aa; }
+        @media(max-width:350px){.exchange-rate-stats{gap:5px}.exchange-rate-stat{padding:9px 4px}.exchange-rate-stat strong{font-size:12px}.exchange-rate-stat small{font-size:9px}}
+</style>
   </head>
   <body>
     <div class="launch-screen" id="launchScreen" role="status" aria-label="Chargement de ">
@@ -839,7 +849,12 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
             <span class="analysis-total-pill" id="analysisCount">0 dépense</span>
           </div>
         </div>
-        <div class="card mt" id="analysisRingCard">
+        <div class="exchange-rate-stats" id="exchangeRateStats" aria-label="Statistiques du taux de change">
+            <div class="exchange-rate-stat rate-min"><span class="rate-icon">📉</span><small>TAUX MIN</small><strong id="exchangeRateMin">—</strong></div>
+            <div class="exchange-rate-stat rate-avg"><span class="rate-icon">⚖️</span><small>TAUX AVG</small><strong id="exchangeRateAvg">—</strong></div>
+            <div class="exchange-rate-stat rate-max"><span class="rate-icon">📈</span><small>TAUX MAX</small><strong id="exchangeRateMax">—</strong></div>
+          </div>
+          <div class="card mt" id="analysisRingCard">
           <div class="chart-header">
             <div>
               <strong>Répartition</strong>
@@ -1560,7 +1575,15 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
           $("#analysisTotal").textContent = dzd(total);
           $("#analysisCount").textContent =
             `🧾 ${source.length} opération${source.length > 1 ? "s" : ""}`;
-          $("#analysisRingTotal").textContent = fmt(total / 1e6, 3);
+          const exchangeRates = source.map((e) => num(e.rate)).filter((rate) => rate > 0);
+            const minRate = exchangeRates.length ? Math.min(...exchangeRates) : null;
+            const avgRate = exchangeRates.length ? exchangeRates.reduce((sum, rate) => sum + rate, 0) / exchangeRates.length : null;
+            const maxRate = exchangeRates.length ? Math.max(...exchangeRates) : null;
+            const formatRate = (rate) => rate == null ? "—" : new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 4, maximumFractionDigits: 6 }).format(rate);
+            $("#exchangeRateMin").textContent = formatRate(minRate);
+            $("#exchangeRateAvg").textContent = formatRate(avgRate);
+            $("#exchangeRateMax").textContent = formatRate(maxRate);
+            $("#analysisRingTotal").textContent = fmt(total / 1e6, 3);
           const top = categories.reduce((a, c) => (values[c] > values[a] ? c : a), categories[0]),
             topShare = total ? (values[top] / total) * 100 : 0;
           let cursor = 0;
