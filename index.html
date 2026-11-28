@@ -221,9 +221,7 @@
       html[data-theme="dark"] .close { background: #334155; color: #f8fafc; }
 
       /* Analyse : anneau, cartes, barres */
-      .analysis-total { padding: 18px; border: 0; background: linear-gradient(135deg, #0f766e, #115e59); color: #fff; }
       .analysis-total .muted { color: #ccfbf1; }
-      .analysis-total-value { margin-top: 5px; font-size: 30px; font-weight: 900; }
       .analysis-ring-layout { display: grid; grid-template-columns: 160px minmax(0, 1fr); align-items: center; gap: 16px; }
       .analysis-ring { position: relative; display: grid; width: 160px; height: 160px; place-items: center; border-radius: 50%; background: conic-gradient(#e2e8f0 0 100%); }
       .analysis-ring:after { content: ""; position: absolute; width: 102px; height: 102px; border-radius: 50%; background: var(--card); box-shadow: 0 3px 14px rgba(15, 23, 42, 0.08); }
@@ -287,8 +285,6 @@
       .analysis-insights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .analysis-insight { padding: 14px 10px; }
       .analysis-insight strong { font-size: 13px; }
-      .analysis-total-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-      .analysis-total-pill { padding: 6px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.15); font-size: 11px; font-weight: 800; }
       .analysis-section-caption { margin: -5px 0 10px; color: var(--muted); font-size: 11px; }
       .analysis-month-highlight { margin-top: 12px; padding: 11px 13px; border-radius: 14px; background: #f0fdfa; color: #115e59; font-size: 12px; font-weight: 850; }
       html[data-theme="dark"] .analysis-month-highlight { background: #123c39; color: #ccfbf1; }
@@ -680,8 +676,8 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
         .exchange-rate-stat .rate-icon { display:block; margin-bottom:4px; font-size:21px; line-height:1; }
         .exchange-rate-stat small { display:block; color:var(--muted); font-size:10px; font-weight:850; }
         .exchange-rate-stat strong { display:block; margin-top:4px; font-size:15px; font-weight:950; white-space:nowrap; }
-        .rate-min { background:#f0fdfa; border-color:#99f6e4; color:#115e59; } .rate-avg { background:#eff6ff; border-color:#bfdbfe; color:#1e3a8a; } .rate-max { background:#fff7ed; border-color:#fed7aa; color:#9a3412; }
-        html[data-theme="dark"] .rate-min { background:#123c39; border-color:#0f766e; color:#ccfbf1; } html[data-theme="dark"] .rate-avg { background:#172554; border-color:#1d4ed8; color:#dbeafe; } html[data-theme="dark"] .rate-max { background:#431407; border-color:#c2410c; color:#fed7aa; }
+        .rate-min { background:#fef2f2; border-color:#fecaca; color:#991b1b; } .rate-avg { background:#eff6ff; border-color:#bfdbfe; color:#1e3a8a; } .rate-max { background:#f0fdf4; border-color:#bbf7d0; color:#166534; }
+        html[data-theme="dark"] .rate-min { background:#450a0a; border-color:#b91c1c; color:#fecaca; } html[data-theme="dark"] .rate-avg { background:#172554; border-color:#1d4ed8; color:#dbeafe; } html[data-theme="dark"] .rate-max { background:#052e16; border-color:#15803d; color:#bbf7d0; }
         @media(max-width:350px){.exchange-rate-stats{gap:5px}.exchange-rate-stat{padding:9px 4px}.exchange-rate-stat strong{font-size:12px}.exchange-rate-stat small{font-size:9px}}
 </style>
   </head>
@@ -842,13 +838,6 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
           <div><label for="chartDateTo">Au</label><input id="chartDateTo" type="date" /></div>
         </div>
         <div id="chartPeriodSummary" class="information">Toutes les dépenses</div>
-        <div class="card analysis-total">
-          <div class="small muted">TOTAL DE LA PÉRIODE</div>
-          <div class="analysis-total-value" id="analysisTotal">0,000 DZD</div>
-          <div class="analysis-total-meta">
-            <span class="analysis-total-pill" id="analysisCount">0 dépense</span>
-          </div>
-        </div>
         <div class="exchange-rate-stats" id="exchangeRateStats" aria-label="Statistiques du taux de change">
             <div class="exchange-rate-stat rate-min"><span class="rate-icon">📉</span><small>TAUX MIN</small><strong id="exchangeRateMin">—</strong></div>
             <div class="exchange-rate-stat rate-avg"><span class="rate-icon">⚖️</span><small>TAUX AVG</small><strong id="exchangeRateAvg">—</strong></div>
@@ -1572,9 +1561,6 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
 
           $("#chartPeriodSummary").textContent =
             `${source.length} dépense${source.length > 1 ? "s" : ""} · ${dzd(total)}${from || to ? ` · ${from ? toDisplayDate(from) : "début"} au ${to ? toDisplayDate(to) : "présent"}` : " · toutes les dates"}`;
-          $("#analysisTotal").textContent = dzd(total);
-          $("#analysisCount").textContent =
-            `🧾 ${source.length} opération${source.length > 1 ? "s" : ""}`;
           const exchangeRates = source.map((e) => num(e.rate)).filter((rate) => rate > 0);
             const minRate = exchangeRates.length ? Math.min(...exchangeRates) : null;
             const avgRate = exchangeRates.length ? exchangeRates.reduce((sum, rate) => sum + rate, 0) / exchangeRates.length : null;
