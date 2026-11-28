@@ -1560,7 +1560,7 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
             );
 
           $("#chartPeriodSummary").innerHTML =
-           `${source.length} 💰 · ${dzd(total)}${from || to ? ` · <span style="font-size:14px">${from ? toDisplayDate(from).replace(/(\d{2})-(\d{2})-\d{2}(\d{2})$/, "$1-$2-$3") : "début"}</span> au <span style="font-size:14px">${to ? toDisplayDate(to).replace(/(\d{2})-(\d{2})-\d{2}(\d{2})$/, "$1-$2-$3") : "présent"}</span>` : " · toutes les dates"}`;
+           `${source.length} 💰 · ${dzd(total)}${from || to ? ` · <span style="font-size:13px">${from ? toDisplayDate(from).replace(/(\d{2})-(\d{2})-\d{2}(\d{2})$/, "$1-$2-$3") : "début"}</span> au <span style="font-size:13px">${to ? toDisplayDate(to).replace(/(\d{2})-(\d{2})-\d{2}(\d{2})$/, "$1-$2-$3") : "présent"}</span>` : " · toutes les dates"}`;
             const exchangeRates = source.map((e) => num(e.rate)).filter((rate) => rate > 0);
             const minRate = exchangeRates.length ? Math.min(...exchangeRates) : null;
             const avgRate = exchangeRates.length ? exchangeRates.reduce((sum, rate) => sum + rate, 0) / exchangeRates.length : null;
