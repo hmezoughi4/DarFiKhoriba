@@ -379,7 +379,7 @@
       .settings-toggle-list{display:grid;gap:2px;margin-top:12px}
       .settings-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
       .settings-toggle-row label{margin:0;color:var(--text);font-size:12px;font-weight:800}
-      .settings-toggle{width:20px;height:20px;flex:0 0 20px;accent-color:var(--primary)}html[data-text-size="large"] body{font-size:19px}html[data-text-size="large"] input,html[data-text-size="large"] select,html[data-text-size="large"] textarea{font-size:18px}html[data-density="compact"] .card{padding:12px}html[data-density="compact"] .mt{margin-top:8px}html[data-density="compact"] .section-title{margin-top:14px;margin-bottom:7px}@media(max-width:390px){.settings-choice{padding:8px 3px;font-size:10px}}
+      .settings-toggle{display:block!important;appearance:auto!important;-webkit-appearance:checkbox!important;width:20px!important;min-width:20px!important;max-width:20px!important;height:20px!important;min-height:20px!important;flex:0 0 20px; margin:0; padding:0; accent-color:var(--primary); cursor:pointer; pointer-events:auto}html[data-text-size="large"] body{font-size:19px}html[data-text-size="large"] input,html[data-text-size="large"] select,html[data-text-size="large"] textarea{font-size:18px}html[data-density="compact"] .card{padding:12px}html[data-density="compact"] .mt{margin-top:8px}html[data-density="compact"] .section-title{margin-top:14px;margin-bottom:7px}@media(max-width:390px){.settings-choice{padding:8px 3px;font-size:10px}}
       /* Bulle + swipe consolidés */
       .tab { position: relative; overflow: visible; }
       .due-count-badge { position: absolute; top: -6px; left: 50%; transform: translateX(8px); display: none; width: 21px; height: 21px; min-width: 21px; padding: 0; align-items: center; justify-content: center; border: 2px solid #fff; border-radius: 50%; background: #ef4444; color: #fff; font-size: 11px; font-weight: 900; line-height: 1; box-shadow: 0 2px 7px rgba(220, 38, 38, 0.42); pointer-events: none; z-index: 9; }
@@ -1565,7 +1565,7 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
             const minRate = exchangeRates.length ? Math.min(...exchangeRates) : null;
             const avgRate = exchangeRates.length ? exchangeRates.reduce((sum, rate) => sum + rate, 0) / exchangeRates.length : null;
             const maxRate = exchangeRates.length ? Math.max(...exchangeRates) : null;
-            const formatRate = (rate) => rate == null ? "—" : new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 4, maximumFractionDigits: 6 }).format(rate);
+            const formatRate = (rate) => rate == null ? "—" : new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(rate * 1000);
             $("#exchangeRateMin").textContent = formatRate(minRate);
             $("#exchangeRateAvg").textContent = formatRate(avgRate);
             $("#exchangeRateMax").textContent = formatRate(maxRate);
@@ -2118,7 +2118,7 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
           );
         });
         $("#analysisPeriodChoices").addEventListener("click",e=>{const b=e.target.closest("[data-analysis-period]");if(!b)return;preferences.analysisPeriod=b.dataset.analysisPeriod;savePreferences();chartPeriod=preferences.analysisPeriod;$("#chartDateFrom").value="";$("#chartDateTo").value="";$$('.period-button').forEach(x=>x.classList.toggle('active',x.dataset.period===chartPeriod));syncPreferenceButtons();drawExpenseChart();});
-        [["analysisShowRing","analysisRing"],["analysisShowSupplies","analysisSupplies"],["analysisShowLabor","analysisLabor"],["analysisShowMonthly","analysisMonthly"],["analysisShowInsights","analysisInsights"]].forEach(([idv,key])=>$("#"+idv).addEventListener("change",()=>{preferences[key]=$("#"+idv).checked;savePreferences();applyAnalysisPreferences();}));
+        [["analysisShowRing","analysisRing"],["analysisShowSupplies","analysisSupplies"],["analysisShowLabor","analysisLabor"],["analysisShowMonthly","analysisMonthly"],["analysisShowInsights","analysisInsights"]].forEach(([idv,key])=>{const checkbox=$("#"+idv);if(!checkbox)return;checkbox.addEventListener("change",()=>{preferences[key]=checkbox.checked;savePreferences();applyAnalysisPreferences();syncPreferenceButtons();});});
         $("#displayTextChoices").addEventListener("click",e=>{const b=e.target.closest("[data-text-choice]");if(!b)return;preferences.textSize=b.dataset.textChoice;savePreferences();applyDisplayPreferences();syncPreferenceButtons();});
         $("#displayDensityChoices").addEventListener("click",e=>{const b=e.target.closest("[data-density-choice]");if(!b)return;preferences.density=b.dataset.densityChoice;savePreferences();applyDisplayPreferences();syncPreferenceButtons();});
         $("#displayThemeChoices").addEventListener("click",e=>{const b=e.target.closest("[data-theme-choice]");if(!b)return;const mode=b.dataset.themeChoice;localStorage.setItem("darfikhoriba_theme_mode",mode);window.dispatchEvent(new CustomEvent("darfikhoriba-theme-mode",{detail:{mode}}));syncPreferenceButtons();});
