@@ -1487,7 +1487,7 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
             };
           });
           $("#chartPeriodSummary").textContent =
-            `${filtered.length} dép${filtered.length > 1 ? "(s)" : ""} · ${dzd(filtered.reduce((sum, expense) => sum + num(expense.dzd), 0))}${from || to ? ` · ${from ? toDisplayDate(from) : "début"} au ${to ? toDisplayDate(to) : "présent"}` : " · toutes les dates"}`;
+            `${filtered.length} dép${filtered.length > 1 ? "(s)" : ""} · ${dzd(filtered.reduce((sum, expense) => sum + num(expense.dzd), 0))}${from || to ? ` · ${from ? toDisplayDate(from) : "début"} / ${to ? toDisplayDate(to) : "présent"}` : " · toutes les dates"}`;
           return { categories: [...categories, "Total"], points };
         }
 
