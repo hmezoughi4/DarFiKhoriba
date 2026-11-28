@@ -1560,7 +1560,7 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
             );
 
        $("#chartPeriodSummary").innerHTML =
-           `${source.length} dép${source.length > 1 ? "(s)" : ""} · ${dzd(total)}${from || to ? `<br> · <span style="font-size:12px">${from ? toDisplayDate(from) : "début"}</span> au <span style="font-size:11px">${to ? toDisplayDate(to) : "présent"}</span>` : " · toutes les dates"}`;
+           `${source.length} dép${source.length > 1 ? "(s)" : ""} · ${dzd(total)}${from || to ? `<br> · <span style="font-size:12px">${from ? toDisplayDate(from) : "début"}</span> au <span style="font-size:12px">${to ? toDisplayDate(to) : "présent"}` : " · toutes les dates"}</span>`;
             const exchangeRates = source.map((e) => num(e.rate)).filter((rate) => rate > 0);
             const minRate = exchangeRates.length ? Math.min(...exchangeRates) : null;
             const avgRate = exchangeRates.length ? exchangeRates.reduce((sum, rate) => sum + rate, 0) / exchangeRates.length : null;
