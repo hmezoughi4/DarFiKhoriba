@@ -1652,7 +1652,7 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
       function openMilestone(mid=""){ $("#milestoneForm").reset();$("#milestoneId").value="";$("#milestoneDate").value=new Date().toISOString().slice(0,10);$("#milestoneTitle").textContent="Ajouter un fait marquant";if(mid){const x=state.milestones.find(i=>i.id===mid);if(!x)return;$("#milestoneId").value=x.id;$("#milestoneDate").value=toIsoDate(x.date);$("#milestoneFact").value=x.fact;$("#milestoneTitle").textContent="Modifier le fait marquant";}$("#milestoneModal").classList.add("open");}
               function contactIcon(trade){return ({"Chef de chantier":"👷","Maçon":"🧱","Électricien":"⚡","Plombier":"🔧","Carreleur":"◻️","Peintre":"🎨","Menuisier":"🪵","Fournisseur":"📦","Autre":"📇"})[trade]||"📇";}
         function contactPhoneHref(value){return String(value||"").replace(/[^+\d]/g,"");}
-        function renderContacts(){const rows=[...state.contacts].sort((a,b)=>`${a.trade} ${a.lastName} ${a.firstName}`.localeCompare(`${b.trade} ${b.lastName} ${b.firstName}`,"fr"));$("#contactList").innerHTML=rows.length?rows.map(x=>`<article class="contact-card"><span class="contact-icon">${contactIcon(x.trade)}</span><div class="contact-content"><strong>${esc(x.firstName)} ${esc(x.lastName)}</strong><span>${esc(x.trade)} · ${esc(x.phone)}${x.comment?` · ${esc(x.comment)}`:""}</span></div><div class="contact-actions"><a href="tel:${esc(contactPhoneHref(x.phone))}" aria-label="Appeler ${esc(x.firstName)} ${esc(x.lastName)}">📞</a><button type="button" data-edit-contact="${x.id}" aria-label="Modifier">✏️</button><button type="button" data-delete-contact="${x.id}" aria-label="Supprimer">🗑️</button></div></article>`).join(""):'<div class="empty">Aucun contact.</div>';}
+        function renderContacts(){const rows=[...state.contacts].sort((a,b)=>`${a.trade} ${a.lastName} ${a.firstName}`.localeCompare(`${b.trade} ${b.lastName} ${b.firstName}`,"fr"));$("#contactList").innerHTML=rows.length?rows.map(x=>`<article class="contact-card swipe-card" data-swipe-kind="contact" data-swipe-id="${x.id}"><span class="contact-icon">${contactIcon(x.trade)}</span><div class="contact-content"><strong>${esc(x.firstName)} ${esc(x.lastName)}</strong><span>${esc(x.trade)} · ${esc(x.phone)}${x.comment?` · ${esc(x.comment)}`:""}</span></div><div class="contact-actions"><a href="tel:${esc(contactPhoneHref(x.phone))}" aria-label="Appeler ${esc(x.firstName)} ${esc(x.lastName)}">📞</a></div></article>`).join(""):'<div class="empty">Aucun contact.</div>';}
         function openContact(contactId=""){ $("#contactForm").reset();$("#contactId").value="";$("#contactTitle").textContent="Ajouter un contact";if(contactId){const x=state.contacts.find(i=>i.id===contactId);if(!x)return;$("#contactId").value=x.id;$("#contactTrade").value=x.trade;$("#contactLastName").value=x.lastName;$("#contactFirstName").value=x.firstName;$("#contactPhone").value=x.phone;$("#contactComment").value=x.comment||"";$("#contactTitle").textContent="Modifier le contact";}$("#contactModal").classList.add("open");}
         function render() {
           const total = state.expenses.reduce(
@@ -1861,8 +1861,18 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
           const kind = card.dataset.swipeKind,
             id = card.dataset.swipeId;
           if (!kind || !id) return;
-          if (direction === "left") kind === "commitment" ? openCommitment(id) : openExpense(id);
-          else kind === "commitment" ? deleteCommitmentById(id) : deleteExpenseById(id);
+          if (direction === "left") {
+            if (kind === "commitment") openCommitment(id);
+            else if (kind === "contact") openContact(id);
+            else openExpense(id);
+          } else {
+            if (kind === "commitment") deleteCommitmentById(id);
+            else if (kind === "contact") {
+              if (!confirm("Supprimer ce contact ?")) return;
+              state.contacts = state.contacts.filter((x) => x.id !== id);
+              save();
+            } else deleteExpenseById(id);
+          }
         }
         function resetSwipeCard(card) {
           card.style.transform = "";
@@ -2020,7 +2030,7 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
         });
 
         $("#newMilestone").addEventListener("click",()=>openMilestone());$("#closeMilestone").addEventListener("click",()=>$("#milestoneModal").classList.remove("open"));$("#milestoneForm").addEventListener("submit",e=>{e.preventDefault();const mid=$("#milestoneId").value,old=state.milestones.find(x=>x.id===mid),obj={id:mid||id(),date:toDisplayDate($("#milestoneDate").value),fact:$("#milestoneFact").value.trim(),createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};state.milestones=old?state.milestones.map(x=>x.id===mid?obj:x):[...state.milestones,obj];save();$("#milestoneModal").classList.remove("open");});$("#milestoneList").addEventListener("click",e=>{const edit=e.target.closest("[data-edit-milestone]")?.dataset.editMilestone,del=e.target.closest("[data-delete-milestone]")?.dataset.deleteMilestone;if(edit)openMilestone(edit);if(del&&confirm("Supprimer ce fait marquant ?")){state.milestones=state.milestones.filter(x=>x.id!==del);save();}});
-                $("#newContact").addEventListener("click",()=>openContact());$("#closeContact").addEventListener("click",()=>$("#contactModal").classList.remove("open"));$("#contactForm").addEventListener("submit",e=>{e.preventDefault();const cid=$("#contactId").value,old=state.contacts.find(x=>x.id===cid),obj={id:cid||id(),trade:$("#contactTrade").value,lastName:$("#contactLastName").value.trim(),firstName:$("#contactFirstName").value.trim(),phone:$("#contactPhone").value.trim(),comment:$("#contactComment").value.trim(),createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};state.contacts=old?state.contacts.map(x=>x.id===cid?obj:x):[...state.contacts,obj];save();$("#contactModal").classList.remove("open");});$("#contactList").addEventListener("click",e=>{const edit=e.target.closest("[data-edit-contact]")?.dataset.editContact,del=e.target.closest("[data-delete-contact]")?.dataset.deleteContact;if(edit)openContact(edit);if(del&&confirm("Supprimer ce contact ?")){state.contacts=state.contacts.filter(x=>x.id!==del);save();}});
+                $("#newContact").addEventListener("click",()=>openContact());$("#closeContact").addEventListener("click",()=>$("#contactModal").classList.remove("open"));$("#contactForm").addEventListener("submit",e=>{e.preventDefault();const cid=$("#contactId").value,old=state.contacts.find(x=>x.id===cid),obj={id:cid||id(),trade:$("#contactTrade").value,lastName:$("#contactLastName").value.trim(),firstName:$("#contactFirstName").value.trim(),phone:$("#contactPhone").value.trim(),comment:$("#contactComment").value.trim(),createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};state.contacts=old?state.contacts.map(x=>x.id===cid?obj:x):[...state.contacts,obj];save();$("#contactModal").classList.remove("open");});
         function exportJson() {
           const now = new Date();
           const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}_${String(now.getHours()).padStart(2, "0")}h${String(now.getMinutes()).padStart(2, "0")}`;
