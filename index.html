@@ -679,6 +679,17 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
         .rate-min { background:#fef2f2; border-color:#fecaca; color:#991b1b; } .rate-avg { background:#eff6ff; border-color:#bfdbfe; color:#1e3a8a; } .rate-max { background:#f0fdf4; border-color:#bbf7d0; color:#166534; }
         html[data-theme="dark"] .rate-min { background:#450a0a; border-color:#b91c1c; color:#fecaca; } html[data-theme="dark"] .rate-avg { background:#172554; border-color:#1d4ed8; color:#dbeafe; } html[data-theme="dark"] .rate-max { background:#052e16; border-color:#15803d; color:#bbf7d0; }
         @media(max-width:350px){.exchange-rate-stats{gap:5px}.exchange-rate-stat{padding:9px 4px}.exchange-rate-stat strong{font-size:12px}.exchange-rate-stat small{font-size:9px}}
+
+        /* Contacts chantier */
+        .contact-list { display:grid; gap:9px; margin-top:12px; }
+        .contact-card { display:flex; align-items:center; gap:10px; padding:11px 12px; border:1px solid var(--line); border-radius:14px; background:var(--card); }
+        .contact-icon { display:grid; width:40px; height:40px; flex:0 0 40px; place-items:center; border-radius:12px; background:#f0fdfa; font-size:20px; }
+        .contact-content { min-width:0; flex:1; }
+        .contact-content strong, .contact-content span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .contact-content span { margin-top:2px; color:var(--muted); font-size:12px; }
+        .contact-actions { display:flex; flex:0 0 auto; gap:5px; }
+        .contact-actions a, .contact-actions button { display:grid; width:32px; height:32px; padding:0; place-items:center; border:1px solid var(--line); border-radius:9px; background:var(--card); color:var(--text); text-decoration:none; font-size:14px; }
+        html[data-theme="dark"] .contact-icon { background:#134e4a; }
 </style>
   </head>
   <body>
@@ -926,6 +937,10 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
           <div class="milestone-table-wrap"><table class="milestone-table"><thead><tr><th>DATE</th><th>FAITS</th><th class="milestone-actions">ACTIONS</th></tr></thead><tbody id="milestoneList"></tbody></table></div>
         </div>
         <div class="card mt">
+            <div class="section-title" style="margin:0"><h2 style="font-size:16px">📇 Contacts chantier</h2><button class="button button-primary" id="newContact" type="button">+ Ajouter</button></div>
+            <div class="contact-list" id="contactList"></div>
+          </div>
+          <div class="card mt">
           <div class="settings-pref-title"><strong>📊 Préférences Analyse</strong></div>
           <div class="settings-pref-row"><span class="settings-pref-label">Période par défaut</span><div class="settings-choice-bar" id="analysisPeriodChoices"><button class="settings-choice" type="button" data-analysis-period="all">All</button><button class="settings-choice" type="button" data-analysis-period="30">1 mois</button><button class="settings-choice" type="button" data-analysis-period="90">3 mois</button><button class="settings-choice" type="button" data-analysis-period="180">6 mois</button><button class="settings-choice" type="button" data-analysis-period="365">1 an</button></div></div>
           <div class="settings-toggle-list"><div class="settings-toggle-row"><label for="analysisShowRing">Répartition</label><input class="settings-toggle" id="analysisShowRing" type="checkbox" checked></div><div class="settings-toggle-row"><label for="analysisShowSupplies">Fournitures par sous-catégorie</label><input class="settings-toggle" id="analysisShowSupplies" type="checkbox" checked></div><div class="settings-toggle-row"><label for="analysisShowLabor">Main-d'œuvre par type</label><input class="settings-toggle" id="analysisShowLabor" type="checkbox" checked></div><div class="settings-toggle-row"><label for="analysisShowMonthly">Dépenses dans le temps</label><input class="settings-toggle" id="analysisShowMonthly" type="checkbox" checked></div><div class="settings-toggle-row"><label for="analysisShowInsights">À retenir</label><input class="settings-toggle" id="analysisShowInsights" type="checkbox" checked></div></div>
@@ -1052,7 +1067,8 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
     </div>
 
     <div class="modal" id="milestoneModal"><form class="sheet" id="milestoneForm"><div class="sheet-head"><h2 id="milestoneTitle">Ajouter un fait marquant</h2><button class="close" id="closeMilestone" type="button">×</button></div><input id="milestoneId" type="hidden" /><div class="field"><label for="milestoneDate">Date</label><input id="milestoneDate" type="date" required /></div><div class="field"><label for="milestoneFact">Fait marquant</label><textarea id="milestoneFact" rows="3" required></textarea></div><button class="button button-primary wide" type="submit">Enregistrer</button></form></div>
-    <div class="modal" id="commitmentModal">
+          <div class="modal" id="contactModal"><form class="sheet" id="contactForm"><div class="sheet-head"><h2 id="contactTitle">Ajouter un contact</h2><button class="close" id="closeContact" type="button">×</button></div><input id="contactId" type="hidden" /><div class="field"><label for="contactTrade">Métier</label><select id="contactTrade"><option>Chef de chantier</option><option>Maçon</option><option>Électricien</option><option>Plombier</option><option>Carreleur</option><option>Peintre</option><option>Menuisier</option><option>Fournisseur</option><option>Autre</option></select></div><div class="grid2"><div class="field"><label for="contactLastName">Nom</label><input id="contactLastName" required /></div><div class="field"><label for="contactFirstName">Prénom</label><input id="contactFirstName" required /></div></div><div class="field"><label for="contactPhone">Téléphone</label><input id="contactPhone" type="tel" inputmode="tel" required /></div><div class="field"><label for="contactComment">Commentaire</label><textarea id="contactComment" rows="2"></textarea></div><button class="button button-primary wide" type="submit">Enregistrer</button></form></div>
+      <div class="modal" id="commitmentModal">
       <form class="sheet" id="commitmentForm">
         <div class="sheet-head">
           <h2 id="commitmentTitle">Ajouter une somme due</h2>
@@ -1103,7 +1119,7 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
 
         const STORAGE_KEY = "suivi_maison_v1";
         const SAVE_TIME_KEY = "suivi_maison_last_save";
-        const DEFAULT_STATE = { expenses: [], commitments: [], milestones: [] };
+        const DEFAULT_STATE = { expenses: [], commitments: [], milestones: [], contacts: [] };
         const SUBCATEGORIES = {
           Terrain: ["Achat du terrain", "Notaire", "Bornage", "Autres"],
           Fournitures: [
@@ -1198,6 +1214,7 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
                 expenses: saved.expenses,
                 commitments: Array.isArray(saved.commitments) ? saved.commitments : [],
                 milestones: Array.isArray(saved.milestones) ? saved.milestones : [],
+                contacts: Array.isArray(saved.contacts) ? saved.contacts : [],
               };
           } catch (error) {
             console.error(error);
@@ -1633,7 +1650,11 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
         function drawBars() {}
         function renderMilestones(){const rows=[...state.milestones].sort((a,b)=>toIsoDate(b.date).localeCompare(toIsoDate(a.date)));$("#milestoneList").innerHTML=rows.length?rows.map(x=>`<tr><td class="milestone-date">${esc(toDisplayDate(x.date))}</td><td>${esc(x.fact)}</td><td class="milestone-actions"><button class="icon-button" type="button" data-edit-milestone="${x.id}" aria-label="Modifier">✏️</button><button class="icon-button" type="button" data-delete-milestone="${x.id}" aria-label="Supprimer">🗑️</button></td></tr>`).join(""):'<tr><td colspan="3" class="empty">Aucun fait marquant.</td></tr>';}
       function openMilestone(mid=""){ $("#milestoneForm").reset();$("#milestoneId").value="";$("#milestoneDate").value=new Date().toISOString().slice(0,10);$("#milestoneTitle").textContent="Ajouter un fait marquant";if(mid){const x=state.milestones.find(i=>i.id===mid);if(!x)return;$("#milestoneId").value=x.id;$("#milestoneDate").value=toIsoDate(x.date);$("#milestoneFact").value=x.fact;$("#milestoneTitle").textContent="Modifier le fait marquant";}$("#milestoneModal").classList.add("open");}
-      function render() {
+              function contactIcon(trade){return ({"Chef de chantier":"👷","Maçon":"🧱","Électricien":"⚡","Plombier":"🔧","Carreleur":"◻️","Peintre":"🎨","Menuisier":"🪵","Fournisseur":"📦","Autre":"📇"})[trade]||"📇";}
+        function contactPhoneHref(value){return String(value||"").replace(/[^+\d]/g,"");}
+        function renderContacts(){const rows=[...state.contacts].sort((a,b)=>`${a.trade} ${a.lastName} ${a.firstName}`.localeCompare(`${b.trade} ${b.lastName} ${b.firstName}`,"fr"));$("#contactList").innerHTML=rows.length?rows.map(x=>`<article class="contact-card"><span class="contact-icon">${contactIcon(x.trade)}</span><div class="contact-content"><strong>${esc(x.firstName)} ${esc(x.lastName)}</strong><span>${esc(x.trade)} · ${esc(x.phone)}${x.comment?` · ${esc(x.comment)}`:""}</span></div><div class="contact-actions"><a href="tel:${esc(contactPhoneHref(x.phone))}" aria-label="Appeler ${esc(x.firstName)} ${esc(x.lastName)}">📞</a><button type="button" data-edit-contact="${x.id}" aria-label="Modifier">✏️</button><button type="button" data-delete-contact="${x.id}" aria-label="Supprimer">🗑️</button></div></article>`).join(""):'<div class="empty">Aucun contact.</div>';}
+        function openContact(contactId=""){ $("#contactForm").reset();$("#contactId").value="";$("#contactTitle").textContent="Ajouter un contact";if(contactId){const x=state.contacts.find(i=>i.id===contactId);if(!x)return;$("#contactId").value=x.id;$("#contactTrade").value=x.trade;$("#contactLastName").value=x.lastName;$("#contactFirstName").value=x.firstName;$("#contactPhone").value=x.phone;$("#contactComment").value=x.comment||"";$("#contactTitle").textContent="Modifier le contact";}$("#contactModal").classList.add("open");}
+        function render() {
           const total = state.expenses.reduce(
             (sum, expense) => sum + Math.round(num(expense.dzd)),
             0,
@@ -1662,6 +1683,7 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
           renderExpenses();
           renderCommitments();
           renderMilestones();
+          renderContacts();
           applyAnalysisPreferences();
           drawExpenseChart();
           drawBars();
@@ -1998,7 +2020,8 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
         });
 
         $("#newMilestone").addEventListener("click",()=>openMilestone());$("#closeMilestone").addEventListener("click",()=>$("#milestoneModal").classList.remove("open"));$("#milestoneForm").addEventListener("submit",e=>{e.preventDefault();const mid=$("#milestoneId").value,old=state.milestones.find(x=>x.id===mid),obj={id:mid||id(),date:toDisplayDate($("#milestoneDate").value),fact:$("#milestoneFact").value.trim(),createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};state.milestones=old?state.milestones.map(x=>x.id===mid?obj:x):[...state.milestones,obj];save();$("#milestoneModal").classList.remove("open");});$("#milestoneList").addEventListener("click",e=>{const edit=e.target.closest("[data-edit-milestone]")?.dataset.editMilestone,del=e.target.closest("[data-delete-milestone]")?.dataset.deleteMilestone;if(edit)openMilestone(edit);if(del&&confirm("Supprimer ce fait marquant ?")){state.milestones=state.milestones.filter(x=>x.id!==del);save();}});
-      function exportJson() {
+                $("#newContact").addEventListener("click",()=>openContact());$("#closeContact").addEventListener("click",()=>$("#contactModal").classList.remove("open"));$("#contactForm").addEventListener("submit",e=>{e.preventDefault();const cid=$("#contactId").value,old=state.contacts.find(x=>x.id===cid),obj={id:cid||id(),trade:$("#contactTrade").value,lastName:$("#contactLastName").value.trim(),firstName:$("#contactFirstName").value.trim(),phone:$("#contactPhone").value.trim(),comment:$("#contactComment").value.trim(),createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};state.contacts=old?state.contacts.map(x=>x.id===cid?obj:x):[...state.contacts,obj];save();$("#contactModal").classList.remove("open");});$("#contactList").addEventListener("click",e=>{const edit=e.target.closest("[data-edit-contact]")?.dataset.editContact,del=e.target.closest("[data-delete-contact]")?.dataset.deleteContact;if(edit)openContact(edit);if(del&&confirm("Supprimer ce contact ?")){state.contacts=state.contacts.filter(x=>x.id!==del);save();}});
+        function exportJson() {
           const now = new Date();
           const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}_${String(now.getHours()).padStart(2, "0")}h${String(now.getMinutes()).padStart(2, "0")}`;
           download(
@@ -2010,6 +2033,7 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
                 expenses: state.expenses,
                 commitments: state.commitments,
                 milestones: state.milestones,
+                contacts: state.contacts,
               },
               null,
               2,
@@ -2028,7 +2052,7 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
           setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
         function createSafetyBackup(reason = "securite") {
-          if (!state.expenses.length && !state.commitments.length && !state.milestones.length) return false;
+          if (!state.expenses.length && !state.commitments.length && !state.milestones.length && !state.contacts.length) return false;
           const now = new Date();
           const datePart = now.toISOString().slice(0, 19).replace(/:/g, "-");
           download(
@@ -2040,6 +2064,7 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
                 expenses: state.expenses,
                 commitments: state.commitments,
                 milestones: state.milestones,
+                contacts: state.contacts,
               },
               null,
               2,
@@ -2086,7 +2111,7 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
               return;
             const backupCreated = createSafetyBackup("avant_import");
             if (backupCreated) await new Promise((resolve) => setTimeout(resolve, 350));
-            state = { expenses: imported.expenses, commitments: imported.commitments, milestones: Array.isArray(imported.milestones) ? imported.milestones : [] };
+            state = { expenses: imported.expenses, commitments: imported.commitments, milestones: Array.isArray(imported.milestones) ? imported.milestones : [], contacts: Array.isArray(imported.contacts) ? imported.contacts : [] };
             save();
             alert(
               backupCreated
@@ -2101,7 +2126,7 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
           }
         });
         $("#clearDataButton").addEventListener("click", async () => {
-          if (!state.expenses.length && !state.commitments.length && !state.milestones.length) {
+          if (!state.expenses.length && !state.commitments.length && !state.milestones.length && !state.contacts.length) {
             alert("Il n'y a aucune donnée à effacer.");
             return;
           }
