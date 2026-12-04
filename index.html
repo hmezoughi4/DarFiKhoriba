@@ -1121,6 +1121,27 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
     </div>
 
     <script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id),DB='darfikhoriba_photos_v1';let urls=[];
+const open=()=>new Promise((ok,no)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore('photos',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});
+async function operation(mode,callback){const d=await open();return new Promise((ok,no)=>{const tx=d.transaction('photos',mode);let result;try{result=callback(tx.objectStore('photos'));}catch(e){d.close();no(e);return;}tx.oncomplete=()=>{d.close();ok(result?.result);};tx.onerror=()=>{d.close();no(tx.error);};tx.onabort=()=>{d.close();no(tx.error);};});}
+const all=async()=>await operation('readonly',store=>store.getAll());
+const put=async p=>operation('readwrite',store=>store.put(p));
+const del=async id=>operation('readwrite',store=>store.delete(id));
+const replace=async records=>operation('readwrite',store=>{store.clear();for(const p of records)store.put(p);});
+function compress(file){return new Promise((ok,no)=>{if(!file.type.startsWith('image/'))return no(Error('Format non image'));const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{URL.revokeObjectURL(url);const c=document.createElement('canvas'),ratio=Math.min(1,1600/Math.max(img.width,img.height));c.width=Math.max(1,Math.round(img.width*ratio));c.height=Math.max(1,Math.round(img.height*ratio));c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):no(Error('Compression impossible')),'image/jpeg',.78);};img.onerror=()=>{URL.revokeObjectURL(url);no(Error('Image illisible'));};img.src=url;});}
+async function render(){urls.forEach(URL.revokeObjectURL);urls=[];try{const photos=(await all()).sort((a,b)=>b.createdAt-a.createdAt),grid=$('photoGrid');grid.replaceChildren();$('photoStatus').textContent=photos.length+' photo(s) enregistrée(s)';for(const p of photos){const url=URL.createObjectURL(p.blob);urls.push(url);const card=document.createElement('div');card.className='photo-card';const img=document.createElement('img');img.src=url;img.alt=p.caption||'Photo chantier';img.addEventListener('click',()=>window.open(url,'_blank'));const text=document.createElement('p');text.textContent=(p.caption||'Photo chantier')+' · '+p.date;const view=document.createElement('button');view.className='button button-line';view.textContent='🔍 Voir';view.onclick=()=>window.open(url,'_blank');const remove=document.createElement('button');remove.className='button button-danger';remove.textContent='🗑️';remove.onclick=async()=>{if(confirm('Supprimer cette photo ?')){await del(p.id);await render();}};card.append(img,text,view,remove);grid.append(card);}}catch(e){$('photoStatus').textContent='Stockage indisponible : '+e.message;}}
+function encode(blob){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=()=>no(r.error);r.readAsDataURL(blob);});}
+function decode(data){const b=atob(data),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:'image/jpeg'});}
+async function exportPhotos(){return Promise.all((await all()).map(async p=>({id:p.id,caption:p.caption,date:p.date,createdAt:p.createdAt,data:await encode(p.blob)})));}
+async function restorePhotos(photos){if(!Array.isArray(photos))throw Error('Photos JSON invalides');const records=photos.map(p=>{if(!p||typeof p.id!=='string'||typeof p.data!=='string'||p.data.length>25000000)throw Error('Photo JSON invalide');return {id:p.id,caption:String(p.caption||''),date:String(p.date||''),createdAt:Number(p.createdAt)||Date.now(),blob:decode(p.data)};});await replace(records);await render();}
+window.darfikPhotos={exportPhotos,restorePhotos,clearPhotos:async()=>{await replace([]);await render();},count:async()=>(await all()).length};
+$('addPhoto').onclick=()=>$('photoInput').click();$('photoInput').onchange=async e=>{const files=[...e.target.files];e.target.value='';for(const f of files){try{const blob=await compress(f),caption=prompt('Description (facultative) :',f.name);if(caption===null)continue;await put({id:crypto.randomUUID(),caption:caption.trim(),date:new Date().toLocaleDateString('fr-FR'),createdAt:Date.now(),blob});}catch(err){alert('Photo non enregistrée : '+err.message);}}await render();};render();
+})();
+</script>
+
+    <script>
       (() => {
         "use strict";
 
