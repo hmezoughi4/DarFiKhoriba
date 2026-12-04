@@ -134,8 +134,8 @@
       .commitment-toolbar .button { flex: 0 0 auto; padding: 11px 12px; font-size: 14px; white-space: nowrap; }
       .commitment-card.collapsed { padding: 14px; border-color: #bbf7d0; background: #f8fffa; }
       .commitment-card.collapsed .commitment-collapsible { display: none; }
-      .tabs { position: fixed; z-index: 4; bottom: 0; left: 50%; display: grid; width: min(100%, 560px); grid-template-columns: repeat(5, minmax(0, 1fr)); transform: translateX(-50%); border-top: 1px solid var(--line); background: rgba(255, 255, 255, 0.97); padding: 7px 4px calc(7px + env(safe-area-inset-bottom)); }
-      .tab { min-width: 0; padding: 6px 1px; overflow: hidden; border: 0; background: transparent; color: var(--muted); font-size: 10px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+      .tabs { position: fixed; z-index: 4; bottom: 0; left: 50%; display: grid; width: min(100%, 560px); grid-template-columns: repeat(6, minmax(0, 1fr)); transform: translateX(-50%); border-top: 1px solid var(--line); background: rgba(255, 255, 255, 0.97); padding: 7px 4px calc(7px + env(safe-area-inset-bottom)); }
+      .tab { min-width: 0; padding: 6px 1px; overflow: hidden; border: 0; background: transparent; color: var(--muted); font-size: clamp(8px, 2.5vw, 10px); font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
       .tab span { display: block; font-size: 19px; }
       .tab.active { color: var(--primary); }
       .floating-button { position: fixed; z-index: 5; right: max(20px, calc((100vw - 560px) / 2 + 20px)); bottom: 88px; width: 58px; height: 58px; border: 0; border-radius: 50%; background: var(--primary); color: #ffffff; font-size: 30px; }
@@ -1000,14 +1000,14 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
         <button class="tab" data-page="expenses"><span>💰</span>Dépenses</button>
         <button class="tab" data-page="charts"><span>📊</span>Analyse</button>
         <button class="tab" data-page="commitments">
-          <span>🤝</span>Sommes dues<b
+          <span>🤝</span>Dûes<b
             class="due-count-badge"
             id="dueCountBadge"
             aria-label="0 somme due non soldée"
             >0</b
           >
         </button>
-        <button class="tab" data-page="photos"><span>📸</span>Plan / Photos</button>
+        <button class="tab" data-page="photos"><span>📸</span>Plans/Photos</button>
         <button class="tab" data-page="settings"><span>⚙️</span>Réglages</button>
       </nav>
     </main>
