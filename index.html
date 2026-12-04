@@ -694,6 +694,8 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
         .contact-actions { display:flex; flex:0 0 auto; gap:5px; }
         .contact-actions a, .contact-actions button { display:grid; width:32px; height:32px; padding:0; place-items:center; border:1px solid var(--line); border-radius:9px; background:var(--card); color:var(--text); text-decoration:none; font-size:14px; }
         html[data-theme="dark"] .contact-icon { background:#134e4a; }
+
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.photo-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);min-width:0}.photo-card img{width:100%;height:125px;object-fit:cover;display:block}.photo-card p{font-size:12px;margin:7px;overflow-wrap:anywhere}.photo-card button{margin:5px;padding:7px;font-size:12px}.photo-status{font-size:12px;color:var(--muted);margin-top:8px}@media(max-width:350px){.photo-grid{grid-template-columns:1fr}}
 </style>
   </head>
   <body>
@@ -959,7 +961,8 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
           <div class="settings-detail" style="margin:0"><strong style="text-align:left">🔊 Sons</strong><button class="button button-soft" id="soundToggle" type="button" aria-pressed="true">🔊 On</button></div>
           <div class="field" style="margin:12px 0 0"><label for="soundVolume">Volume <span id="soundVolumeValue">35 %</span></label><input id="soundVolume" type="range" min="0" max="100" step="5" value="35" aria-label="Volume des sons" /></div>
         </div>
-        <div class="card mt">
+        <div class="card mt" id="photoSection"><div class="section-title" style="margin:0"><h2 style="font-size:16px">📸 Photos chantier</h2><button class="button button-primary" type="button" id="addPhoto">+ Ajouter</button></div><div class="photo-status" id="photoStatus">Chargement…</div><div class="photo-grid" id="photoGrid"></div><input class="hidden" id="photoInput" type="file" accept="image/*" multiple></div>
+          <div class="card mt">
           <strong>Sauvegarde et transfert</strong>
           <div class="settings-notice mt">
             Les données sont enregistrées localement. Exportez régulièrement une sauvegarde JSON.
@@ -2035,27 +2038,8 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
 
         $("#newMilestone").addEventListener("click",()=>openMilestone());$("#closeMilestone").addEventListener("click",()=>$("#milestoneModal").classList.remove("open"));$("#milestoneForm").addEventListener("submit",e=>{e.preventDefault();const mid=$("#milestoneId").value,old=state.milestones.find(x=>x.id===mid),obj={id:mid||id(),date:toDisplayDate($("#milestoneDate").value),fact:$("#milestoneFact").value.trim(),createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};state.milestones=old?state.milestones.map(x=>x.id===mid?obj:x):[...state.milestones,obj];save();$("#milestoneModal").classList.remove("open");});$("#milestoneList").addEventListener("click",e=>{const edit=e.target.closest("[data-edit-milestone]")?.dataset.editMilestone,del=e.target.closest("[data-delete-milestone]")?.dataset.deleteMilestone;if(edit)openMilestone(edit);if(del&&confirm("Supprimer ce fait marquant ?")){state.milestones=state.milestones.filter(x=>x.id!==del);save();}});
                 $("#newContact").addEventListener("click",()=>openContact());$("#closeContact").addEventListener("click",()=>$("#contactModal").classList.remove("open"));$("#contactForm").addEventListener("submit",e=>{e.preventDefault();const cid=$("#contactId").value,old=state.contacts.find(x=>x.id===cid),obj={id:cid||id(),trade:$("#contactTrade").value,lastName:$("#contactLastName").value.trim(),firstName:$("#contactFirstName").value.trim(),phone:$("#contactPhone").value.trim(),comment:$("#contactComment").value.trim(),createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};state.contacts=old?state.contacts.map(x=>x.id===cid?obj:x):[...state.contacts,obj];save();$("#contactModal").classList.remove("open");});
-        function exportJson() {
-          const now = new Date();
-          const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}_${String(now.getHours()).padStart(2, "0")}h${String(now.getMinutes()).padStart(2, "0")}`;
-          download(
-            `DarFiKhoriba_${stamp}.json`,
-            JSON.stringify(
-              {
-                backupDate: nowDisplay(),
-                backupReason: "export_manuel",
-                expenses: state.expenses,
-                commitments: state.commitments,
-                milestones: state.milestones,
-                contacts: state.contacts,
-              },
-              null,
-              2,
-            ),
-            "application/json",
-          );
-        }
-        function download(name, text, type) {
+        async function exportJson() {try{const now=new Date(),photos=await window.darfikPhotos.exportPhotos();download(`DarFiKhoriba_${now.toISOString().slice(0,16).replace('T','_').replace(':','h')}.json`,JSON.stringify({backupDate:nowDisplay(),backupReason:'export_manuel',expenses:state.expenses,commitments:state.commitments,milestones:state.milestones,contacts:state.contacts,photos},null,2),'application/json');}catch(e){alert('Export impossible : '+e.message);}}
+          function download(name, text, type) {
           const url = URL.createObjectURL(new Blob([text], { type }));
           const anchor = document.createElement("a");
           anchor.href = url;
@@ -2065,29 +2049,8 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
           anchor.remove();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
-        function createSafetyBackup(reason = "securite") {
-          if (!state.expenses.length && !state.commitments.length && !state.milestones.length && !state.contacts.length) return false;
-          const now = new Date();
-          const datePart = now.toISOString().slice(0, 19).replace(/:/g, "-");
-          download(
-            `DarFiKhoriba_${reason}_${datePart}.json`,
-            JSON.stringify(
-              {
-                backupDate: nowDisplay(),
-                backupReason: reason,
-                expenses: state.expenses,
-                commitments: state.commitments,
-                milestones: state.milestones,
-                contacts: state.contacts,
-              },
-              null,
-              2,
-            ),
-            "application/json",
-          );
-          return true;
-        }
-        $("#exportJsonButton").addEventListener("click", exportJson);
+        async function createSafetyBackup(reason='securite'){const photos=await window.darfikPhotos.exportPhotos();if(!state.expenses.length&&!state.commitments.length&&!state.milestones.length&&!state.contacts.length&&!photos.length)return false;const now=new Date();download(`DarFiKhoriba_${reason}_${now.toISOString().slice(0,19).replace(/:/g,'-')}.json`,JSON.stringify({backupDate:nowDisplay(),backupReason:reason,expenses:state.expenses,commitments:state.commitments,milestones:state.milestones,contacts:state.contacts,photos},null,2),'application/json');return true;}
+          $("#exportJsonButton").addEventListener("click", exportJson);
         $("#exportCsvButton").addEventListener("click", () => {
           const rows = state.expenses.map((expense) =>
             [
@@ -2123,7 +2086,8 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
               )
             )
               return;
-            const backupCreated = createSafetyBackup("avant_import");
+            const backupCreated = await createSafetyBackup("avant_import");
+              await window.darfikPhotos.restorePhotos(imported.photos ?? []);
             if (backupCreated) await new Promise((resolve) => setTimeout(resolve, 350));
             state = { expenses: imported.expenses, commitments: imported.commitments, milestones: Array.isArray(imported.milestones) ? imported.milestones : [], contacts: Array.isArray(imported.contacts) ? imported.contacts : [] };
             save();
@@ -2150,7 +2114,7 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
             )
           )
             return;
-          if (!createSafetyBackup("avant_effacement")) return;
+          try { if (!(await createSafetyBackup("avant_effacement"))) return; await window.darfikPhotos.clearPhotos(); } catch(error) { alert("Sauvegarde ou effacement impossible : " + error.message); return; }
           await new Promise((resolve) => setTimeout(resolve, 350));
           state = structuredClone(DEFAULT_STATE);
           save();
