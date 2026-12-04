@@ -961,7 +961,7 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
           <div class="settings-detail" style="margin:0"><strong style="text-align:left">🔊 Sons</strong><button class="button button-soft" id="soundToggle" type="button" aria-pressed="true">🔊 On</button></div>
           <div class="field" style="margin:12px 0 0"><label for="soundVolume">Volume <span id="soundVolumeValue">35 %</span></label><input id="soundVolume" type="range" min="0" max="100" step="5" value="35" aria-label="Volume des sons" /></div>
         </div>
-        <div class="card mt" id="photoSection"><div class="section-title" style="margin:0"><h2 style="font-size:16px">📸 Photos chantier</h2><button class="button button-primary" type="button" id="addPhoto">+ Ajouter</button></div><div class="photo-status" id="photoStatus">Chargement…</div><div class="photo-grid" id="photoGrid"></div><input class="hidden" id="photoInput" type="file" accept="image/*" multiple></div>
+        
           <div class="card mt">
           <strong>Sauvegarde et transfert</strong>
           <div class="settings-notice mt">
@@ -985,6 +985,8 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
         </div>
       </section>
 
+      <section class="page" id="photos"><div class="section-title"><h2>🗺️ Plan / Photos</h2></div><div class="card mt" id="plansSection"><div class="section-title" style="margin:0"><h2 style="font-size:16px"><span style="font-size:26px;vertical-align:middle;margin-right:6px">🗺️</span>Plans du chantier</h2><button class="button button-primary" id="addPlan" type="button">+ Ajouter</button></div><div class="photo-status" id="planStatus">Chargement…</div><div class="photo-grid" id="planGrid"></div><input class="hidden" id="planInput" type="file" accept="image/*,application/pdf,.pdf" multiple></div><div class="card mt" id="photoSection"><div class="section-title" style="margin:0"><h2 style="font-size:16px">📸 Photos chantier</h2><button class="button button-primary" type="button" id="addPhoto">+ Ajouter</button></div><div class="photo-status" id="photoStatus">Chargement…</div><div class="photo-grid" id="photoGrid"></div><input class="hidden" id="photoInput" type="file" accept="image/*" multiple></div></section>
+
       <button
         class="floating-button"
         id="addExpense"
@@ -1005,6 +1007,7 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
             >0</b
           >
         </button>
+        <button class="tab" data-page="photos"><span>📸</span>Plan / Photos</button>
         <button class="tab" data-page="settings"><span>⚙️</span>Réglages</button>
       </nav>
     </main>
@@ -1120,24 +1123,33 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
       </form>
     </div>
 
-    <script>
-(() => {
-'use strict';
-const $=id=>document.getElementById(id),DB='darfikhoriba_photos_v1';let urls=[];
-const open=()=>new Promise((ok,no)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore('photos',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});
-async function operation(mode,callback){const d=await open();return new Promise((ok,no)=>{const tx=d.transaction('photos',mode);let result;try{result=callback(tx.objectStore('photos'));}catch(e){d.close();no(e);return;}tx.oncomplete=()=>{d.close();ok(result?.result);};tx.onerror=()=>{d.close();no(tx.error);};tx.onabort=()=>{d.close();no(tx.error);};});}
-const all=async()=>await operation('readonly',store=>store.getAll());
-const put=async p=>operation('readwrite',store=>store.put(p));
-const del=async id=>operation('readwrite',store=>store.delete(id));
-const replace=async records=>operation('readwrite',store=>{store.clear();for(const p of records)store.put(p);});
-function compress(file){return new Promise((ok,no)=>{if(!file.type.startsWith('image/'))return no(Error('Format non image'));const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{URL.revokeObjectURL(url);const c=document.createElement('canvas'),ratio=Math.min(1,1600/Math.max(img.width,img.height));c.width=Math.max(1,Math.round(img.width*ratio));c.height=Math.max(1,Math.round(img.height*ratio));c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):no(Error('Compression impossible')),'image/jpeg',.78);};img.onerror=()=>{URL.revokeObjectURL(url);no(Error('Image illisible'));};img.src=url;});}
-async function render(){urls.forEach(URL.revokeObjectURL);urls=[];try{const photos=(await all()).sort((a,b)=>b.createdAt-a.createdAt),grid=$('photoGrid');grid.replaceChildren();$('photoStatus').textContent=photos.length+' photo(s) enregistrée(s)';for(const p of photos){const url=URL.createObjectURL(p.blob);urls.push(url);const card=document.createElement('div');card.className='photo-card';const img=document.createElement('img');img.src=url;img.alt=p.caption||'Photo chantier';img.addEventListener('click',()=>window.open(url,'_blank'));const text=document.createElement('p');text.textContent=(p.caption||'Photo chantier')+' · '+p.date;const view=document.createElement('button');view.className='button button-line';view.textContent='🔍 Voir';view.onclick=()=>window.open(url,'_blank');const remove=document.createElement('button');remove.className='button button-danger';remove.textContent='🗑️';remove.onclick=async()=>{if(confirm('Supprimer cette photo ?')){await del(p.id);await render();}};card.append(img,text,view,remove);grid.append(card);}}catch(e){$('photoStatus').textContent='Stockage indisponible : '+e.message;}}
-function encode(blob){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=()=>no(r.error);r.readAsDataURL(blob);});}
-function decode(data){const b=atob(data),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:'image/jpeg'});}
-async function exportPhotos(){return Promise.all((await all()).map(async p=>({id:p.id,caption:p.caption,date:p.date,createdAt:p.createdAt,data:await encode(p.blob)})));}
-async function restorePhotos(photos){if(!Array.isArray(photos))throw Error('Photos JSON invalides');const records=photos.map(p=>{if(!p||typeof p.id!=='string'||typeof p.data!=='string'||p.data.length>25000000)throw Error('Photo JSON invalide');return {id:p.id,caption:String(p.caption||''),date:String(p.date||''),createdAt:Number(p.createdAt)||Date.now(),blob:decode(p.data)};});await replace(records);await render();}
-window.darfikPhotos={exportPhotos,restorePhotos,clearPhotos:async()=>{await replace([]);await render();},count:async()=>(await all()).length};
-$('addPhoto').onclick=()=>$('photoInput').click();$('photoInput').onchange=async e=>{const files=[...e.target.files];e.target.value='';for(const f of files){try{const blob=await compress(f),caption=prompt('Description (facultative) :',f.name);if(caption===null)continue;await put({id:crypto.randomUUID(),caption:caption.trim(),date:new Date().toLocaleDateString('fr-FR'),createdAt:Date.now(),blob});}catch(err){alert('Photo non enregistrée : '+err.message);}}await render();};render();
+<script>
+/* DarFiKhoriba: galerie unifiee, migration non destructive depuis les anciennes bases */
+(()=>{'use strict';
+const $=id=>document.getElementById(id),DB='darfikhoriba_media_v1',STORE='media';
+const kinds=['plan','photo'],urls={plan:[],photo:[]};
+function connect(name,store){return new Promise((resolve,reject)=>{let req;try{req=indexedDB.open(name,1);}catch(e){reject(e);return;}req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(store))req.result.createObjectStore(store,{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('Base bloquee par un autre onglet'));});}
+async function transact(name,store,mode,callback){const db=await connect(name,store);return new Promise((resolve,reject)=>{let req,tx;try{tx=db.transaction(store,mode);req=callback(tx.objectStore(store));}catch(e){db.close();reject(e);return;}tx.oncomplete=()=>{db.close();resolve(req?.result);};tx.onerror=()=>{db.close();reject(tx.error);};tx.onabort=()=>{db.close();reject(tx.error);};});}
+const all=()=>transact(DB,STORE,'readonly',s=>s.getAll());
+const put=r=>transact(DB,STORE,'readwrite',s=>s.put(r));
+const del=id=>transact(DB,STORE,'readwrite',s=>s.delete(id));
+const replace=items=>transact(DB,STORE,'readwrite',s=>{s.clear();items.forEach(x=>s.put(x));});
+const count=async kind=>(await all()).filter(x=>x.kind===kind).length;
+function validType(type){return ['image/jpeg','image/png','image/webp','image/gif','application/pdf'].includes(type);}
+function encode(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=()=>reject(r.error);r.readAsDataURL(blob);});}
+function decode(data,type){if(typeof data!=='string'||data.length>60000000||!(/^[A-Za-z0-9+/]*={0,2}$/.test(data)))throw Error('Fichier JSON invalide');const binary=atob(data),bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);return new Blob([bytes],{type});}
+async function compress(file){if(!file.type.startsWith('image/'))return file;return new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{URL.revokeObjectURL(url);try{const c=document.createElement('canvas'),ratio=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));c.width=Math.max(1,Math.round(img.naturalWidth*ratio));c.height=Math.max(1,Math.round(img.naturalHeight*ratio));c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(blob=>blob?resolve(blob):reject(Error('Compression impossible')),'image/jpeg',.78);}catch(e){reject(e);}};img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Image illisible'));};img.src=url;});}
+async function render(kind){const grid=$(kind==='plan'?'planGrid':'photoGrid'),status=$(kind==='plan'?'planStatus':'photoStatus');if(!grid)return;urls[kind].forEach(u=>URL.revokeObjectURL(u));urls[kind]=[];try{const items=(await all()).filter(p=>p.kind===kind).sort((a,b)=>b.createdAt-a.createdAt);grid.replaceChildren();status.textContent=items.length+(kind==='plan'?' plan(s)':' photo(s)')+' enregistre(s)';for(const p of items){const url=URL.createObjectURL(p.blob);urls[kind].push(url);const card=document.createElement('div');card.className='photo-card';if(p.mime.startsWith('image/')){const img=document.createElement('img');img.src=url;img.alt=p.name||'Image chantier';card.append(img);}else{const label=document.createElement('p');label.style.cssText='font-size:36px;text-align:center;padding:24px 0';label.textContent='📄 PDF';card.append(label);}const text=document.createElement('p');text.textContent=(p.name||'Sans description')+' · '+(p.date||'');card.append(text);const view=document.createElement('button');view.type='button';view.className='button button-line';view.textContent='🔍 Voir';view.onclick=()=>{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';if(p.mime==='application/pdf')a.download=p.name||'plan.pdf';a.click();};const remove=document.createElement('button');remove.type='button';remove.className='button button-danger';remove.textContent='🗑️';remove.onclick=async()=>{if(!confirm('Supprimer ce fichier ?'))return;try{await del(p.id);await render(kind);}catch(e){alert(e.message);}};card.append(view,remove);grid.append(card);}}catch(e){status.textContent='Erreur de stockage : '+e.message;}}
+function normalizeOld(p,kind){return {id:kind+':'+p.id,kind,name:String(p.name||p.caption||'Sans description'),date:String(p.date||''),createdAt:Number(p.createdAt)||Date.now(),mime:p.mime||p.blob?.type||'image/jpeg',blob:p.blob};}
+async function migrate(){const flag='darfikhoriba_media_migration_v1';if(localStorage.getItem(flag)==='ok')return;let current=await all();for(const [db,store,kind] of [['darfikhoriba_photos_v1','photos','photo'],['darfikhoriba_plans_v1','plans','plan']]){let old;try{old=await transact(db,store,'readonly',s=>s.getAll());}catch(e){throw Error('Migration '+kind+' : '+e.message);}for(const p of old){const r=normalizeOld(p,kind);if(!(r.blob instanceof Blob))throw Error('Fichier ancien illisible : '+kind);if(!current.some(x=>x.id===r.id)){await put(r);current.push(r);}}}localStorage.setItem(flag,'ok');}
+async function exportKind(kind){return Promise.all((await all()).filter(x=>x.kind===kind).map(async p=>({id:p.id,name:p.name,caption:p.name,date:p.date,createdAt:p.createdAt,mime:p.mime,data:await encode(p.blob)})));}
+async function restoreBoth(photos,plans){if(!Array.isArray(photos)||!Array.isArray(plans))throw Error('Donnees media invalides');const old=await all();const build=(items,kind)=>items.map(p=>{const mime=p.mime||'image/jpeg';if(!validType(mime)||typeof p.id!=='string')throw Error('Type ou identifiant invalide');return {id:p.id.startsWith(kind+':')?p.id:kind+':'+p.id,kind,name:String(p.name||p.caption||'Sans description'),date:String(p.date||''),createdAt:Number(p.createdAt)||Date.now(),mime,blob:decode(p.data,mime)};});const records=[...build(photos,'photo'),...build(plans,'plan')];await replace(records);await Promise.all(kinds.map(render));return old.length;}
+async function clearAll(){await replace([]);localStorage.setItem('darfikhoriba_media_migration_v1','ok');await Promise.all(kinds.map(render));}
+window.darfikMedia={exportPhotos:()=>exportKind('photo'),exportPlans:()=>exportKind('plan'),restoreBoth,clearAll,countAll:async()=>(await all()).length};
+window.darfikPhotos={exportPhotos:()=>exportKind('photo'),restorePhotos:async photos=>restoreBoth(photos,await exportKind('plan')),clearPhotos:async()=>restoreBoth([],await exportKind('plan')),count:()=>count('photo')};
+window.darfikPlans={exportPlans:()=>exportKind('plan'),restorePlans:async plans=>restoreBoth(await exportKind('photo'),plans),clearPlans:async()=>restoreBoth(await exportKind('photo'),[]),count:()=>count('plan')};
+for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),input=$(kind==='plan'?'planInput':'photoInput');button.addEventListener('click',()=>input.click());input.addEventListener('change',async e=>{const files=[...e.target.files];e.target.value='';for(const f of files){try{if(!validType(f.type)||(kind==='photo'&&!f.type.startsWith('image/')))throw Error('Format non pris en charge');if(f.size>30*1024*1024)throw Error('Fichier superieur a 30 Mo');const name=prompt(kind==='plan'?'Nom du plan :':'Description de la photo :',f.name);if(name===null)continue;const blob=await compress(f);await put({id:kind+':'+crypto.randomUUID(),kind,name:name.trim()||f.name,date:new Date().toLocaleDateString('fr-FR'),createdAt:Date.now(),mime:blob.type,blob});}catch(err){alert('Ajout impossible : '+err.message);}}await render(kind);});}
+(async()=>{try{await migrate();await Promise.all(kinds.map(render));}catch(e){$('planStatus').textContent='Migration interrompue : '+e.message;$('photoStatus').textContent='Migration interrompue : '+e.message;alert('Migration des fichiers impossible : '+e.message);}})();
 })();
 </script>
 
@@ -2059,7 +2071,7 @@ $('addPhoto').onclick=()=>$('photoInput').click();$('photoInput').onchange=async
 
         $("#newMilestone").addEventListener("click",()=>openMilestone());$("#closeMilestone").addEventListener("click",()=>$("#milestoneModal").classList.remove("open"));$("#milestoneForm").addEventListener("submit",e=>{e.preventDefault();const mid=$("#milestoneId").value,old=state.milestones.find(x=>x.id===mid),obj={id:mid||id(),date:toDisplayDate($("#milestoneDate").value),fact:$("#milestoneFact").value.trim(),createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};state.milestones=old?state.milestones.map(x=>x.id===mid?obj:x):[...state.milestones,obj];save();$("#milestoneModal").classList.remove("open");});$("#milestoneList").addEventListener("click",e=>{const edit=e.target.closest("[data-edit-milestone]")?.dataset.editMilestone,del=e.target.closest("[data-delete-milestone]")?.dataset.deleteMilestone;if(edit)openMilestone(edit);if(del&&confirm("Supprimer ce fait marquant ?")){state.milestones=state.milestones.filter(x=>x.id!==del);save();}});
                 $("#newContact").addEventListener("click",()=>openContact());$("#closeContact").addEventListener("click",()=>$("#contactModal").classList.remove("open"));$("#contactForm").addEventListener("submit",e=>{e.preventDefault();const cid=$("#contactId").value,old=state.contacts.find(x=>x.id===cid),obj={id:cid||id(),trade:$("#contactTrade").value,lastName:$("#contactLastName").value.trim(),firstName:$("#contactFirstName").value.trim(),phone:$("#contactPhone").value.trim(),comment:$("#contactComment").value.trim(),createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};state.contacts=old?state.contacts.map(x=>x.id===cid?obj:x):[...state.contacts,obj];save();$("#contactModal").classList.remove("open");});
-        async function exportJson() {try{const now=new Date(),photos=await window.darfikPhotos.exportPhotos();download(`DarFiKhoriba_${now.toISOString().slice(0,16).replace('T','_').replace(':','h')}.json`,JSON.stringify({backupDate:nowDisplay(),backupReason:'export_manuel',expenses:state.expenses,commitments:state.commitments,milestones:state.milestones,contacts:state.contacts,photos},null,2),'application/json');}catch(e){alert('Export impossible : '+e.message);}}
+        async function exportJson() {try{const now=new Date(),photos=await window.darfikPhotos.exportPhotos(),plans=await window.darfikPlans.exportPlans();download(`DarFiKhoriba_${now.toISOString().slice(0,16).replace('T','_').replace(':','h')}.json`,JSON.stringify({backupDate:nowDisplay(),backupReason:'export_manuel',expenses:state.expenses,commitments:state.commitments,milestones:state.milestones,contacts:state.contacts,photos,plans},null,2),'application/json');}catch(e){alert('Export impossible : '+e.message);}}
           function download(name, text, type) {
           const url = URL.createObjectURL(new Blob([text], { type }));
           const anchor = document.createElement("a");
@@ -2070,7 +2082,7 @@ $('addPhoto').onclick=()=>$('photoInput').click();$('photoInput').onchange=async
           anchor.remove();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
-        async function createSafetyBackup(reason='securite'){const photos=await window.darfikPhotos.exportPhotos();if(!state.expenses.length&&!state.commitments.length&&!state.milestones.length&&!state.contacts.length&&!photos.length)return false;const now=new Date();download(`DarFiKhoriba_${reason}_${now.toISOString().slice(0,19).replace(/:/g,'-')}.json`,JSON.stringify({backupDate:nowDisplay(),backupReason:reason,expenses:state.expenses,commitments:state.commitments,milestones:state.milestones,contacts:state.contacts,photos},null,2),'application/json');return true;}
+        async function createSafetyBackup(reason='securite'){const photos=await window.darfikPhotos.exportPhotos(),plans=await window.darfikPlans.exportPlans();if(!state.expenses.length&&!state.commitments.length&&!state.milestones.length&&!state.contacts.length&&!photos.length&&!plans.length)return false;const now=new Date();download(`DarFiKhoriba_${reason}_${now.toISOString().slice(0,19).replace(/:/g,'-')}.json`,JSON.stringify({backupDate:nowDisplay(),backupReason:reason,expenses:state.expenses,commitments:state.commitments,milestones:state.milestones,contacts:state.contacts,photos,plans},null,2),'application/json');return true;}
           $("#exportJsonButton").addEventListener("click", exportJson);
         $("#exportCsvButton").addEventListener("click", () => {
           const rows = state.expenses.map((expense) =>
@@ -2108,7 +2120,7 @@ $('addPhoto').onclick=()=>$('photoInput').click();$('photoInput').onchange=async
             )
               return;
             const backupCreated = await createSafetyBackup("avant_import");
-              await window.darfikPhotos.restorePhotos(imported.photos ?? []);
+              await window.darfikMedia.restoreBoth(imported.photos ?? [], imported.plans ?? []);
             if (backupCreated) await new Promise((resolve) => setTimeout(resolve, 350));
             state = { expenses: imported.expenses, commitments: imported.commitments, milestones: Array.isArray(imported.milestones) ? imported.milestones : [], contacts: Array.isArray(imported.contacts) ? imported.contacts : [] };
             save();
@@ -2135,7 +2147,7 @@ $('addPhoto').onclick=()=>$('photoInput').click();$('photoInput').onchange=async
             )
           )
             return;
-          try { if (!(await createSafetyBackup("avant_effacement"))) return; await window.darfikPhotos.clearPhotos(); } catch(error) { alert("Sauvegarde ou effacement impossible : " + error.message); return; }
+          try { if (!(await createSafetyBackup("avant_effacement"))) return; await window.darfikMedia.clearAll(); } catch(error) { alert("Sauvegarde ou effacement impossible : " + error.message); return; }
           await new Promise((resolve) => setTimeout(resolve, 350));
           state = structuredClone(DEFAULT_STATE);
           save();
