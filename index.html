@@ -697,6 +697,13 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
 .settings-subpanel[hidden]{display:none!important}
 .settings-subpanel>.card:first-child{margin-top:0}
 html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="dark"] .due-status-tab[aria-selected="true"]{background:#0f766e;color:#fff;border-color:#5eead4}
+
+/* Chantier : cartes-onglets compactes */
+.ch-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 14px}
+.ch-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:66px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font-size:clamp(11px,2.7vw,14px);font-weight:700;padding:9px 4px;text-align:center}
+.ch-tabs button[aria-selected="true"],.ch-tabs button[aria-pressed="true"]{background:#0f766e;color:white;border-color:#0f766e}
+.ch-tabs button:focus-visible,.ch-panel button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.ch-panel[hidden]{display:none!important}.ch-panel .card{margin-bottom:12px}.ch-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ch-actions{display:flex;gap:8px;flex-wrap:wrap}.ch-result{background:#0f766e;color:#fff}.ch-result strong{display:block;font-size:27px;margin:8px 0}.ch-track{height:10px;border-radius:10px;background:#cbd5e1;overflow:hidden}.ch-track i{display:block;height:100%;width:0;background:#0d9488}.ch-row{margin-bottom:10px}.ch-rowhead{display:flex;align-items:center;justify-content:space-between;gap:8px}.ch-row .ch-actions button{font-size:12px;padding:7px 10px}.ch-filters button{min-height:44px}.ch-check{display:flex;gap:10px;align-items:flex-start}.ch-check input{width:20px;height:20px;flex-shrink:0}.ch-panel .field input[type=range]{width:100%;accent-color:#0d9488}
 </style>
   </head>
   <body>
@@ -973,7 +980,33 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 </div>
 <input accept=".json,application/json" class="hidden" id="importJsonFile" type="file">
 </input></div></div></section>
-        <section class="page" id="photos"><div class="section-title"><h2>🗺️ Plan / Photos</h2></div><div class="card mt" id="plansSection"><div class="section-title" style="margin:0"><h2 style="font-size:16px"><span style="font-size:26px;vertical-align:middle;margin-right:6px">🗺️</span>Plans du chantier</h2><button class="button button-primary" id="addPlan" type="button">+ Ajouter</button></div><div class="photo-status" id="planStatus">Chargement…</div><div class="photo-grid" id="planGrid"></div><input class="hidden" id="planInput" type="file" accept="image/*,application/pdf,.pdf" multiple></div><div class="card mt" id="photoSection"><div class="section-title" style="margin:0"><h2 style="font-size:16px">📸 Photos chantier</h2><button class="button button-primary" type="button" id="addPhoto">+ Ajouter</button></div><div class="photo-status" id="photoStatus">Chargement…</div><div class="photo-grid" id="photoGrid"></div><input class="hidden" id="photoInput" type="file" accept="image/*" multiple></div></section>
+        <section class="page" id="chantier">
+ <div class="section-title"><h2>🏗️ Chantier</h2><p>Calculs rapides, avancement et interventions</p></div>
+ <div class="ch-tabs" role="tablist" aria-label="Modules Chantier">
+  <button type="button" role="tab" data-ch-tab="calc" aria-selected="true">🧮<strong>Calculateur</strong></button>
+  <button type="button" role="tab" data-ch-tab="works" aria-selected="false">🏗️<strong>Travaux</strong></button>
+  <button type="button" role="tab" data-ch-tab="plan" aria-selected="false">📅<strong>Planning</strong></button>
+ </div>
+ <div class="ch-panel" data-ch-panel="calc">
+  <div class="card"><h3>🧮 Calculateur de matériaux</h3><p class="small muted">Calcul indépendant des dépenses et du budget.</p>
+   <div class="field"><label for="chMaterial">Matériau</label><select id="chMaterial"><option value="sac">Ciment (sac)</option><option value="pièce">Briques (pièce)</option><option value="kg">Ferraille (kg)</option><option value="m³">Sable / Gravier (m³)</option><option value="m²">Carrelage (m²)</option><option value="L">Peinture (L)</option><option value="unité">Autre (unité)</option></select></div>
+   <div class="ch-two"><div class="field"><label for="chQty">Quantité</label><input id="chQty" type="number" min="0" step="any" value="100"></div><div class="field"><label for="chPrice">Prix / unité (DZD)</label><input id="chPrice" type="number" min="0" step="any" value="0"></div></div>
+   <button type="button" class="button" id="chCalculate">Calculer le coût</button><p class="small" id="chCalcError" role="status"></p>
+  </div><div class="card ch-result" aria-live="polite"><div class="small">💰 Coût total estimé</div><strong id="chTotal">0 DZD</strong><p id="chFormula">100 × 0 DZD</p></div>
+ </div>
+ <div class="ch-panel" data-ch-panel="works" hidden>
+  <div class="card"><h3>🏗️ Avancement des travaux</h3><div class="ch-two"><div><span class="small muted">Avancement moyen indicatif</span><h2 id="chProgress">0 %</h2></div><div><span class="small muted">Étapes terminées</span><h2 id="chWorkDone">0 / 0</h2></div></div><div class="ch-track"><i id="chProgressBar"></i></div><p class="small muted">Moyenne simple des étapes enregistrées.</p></div>
+  <form id="chWorkForm" class="card"><h3 id="chWorkFormTitle">➕ Nouvelle étape</h3><input type="hidden" id="chWorkId"><div class="field"><label for="chWorkName">Nom des travaux</label><input id="chWorkName" required maxlength="100" placeholder="Ex. Fondations"></div><div class="field"><label for="chWorkPct">Avancement : <span id="chWorkPctLabel">0 %</span></label><input id="chWorkPct" type="range" min="0" max="100" step="5" value="0"></div><div class="ch-actions"><button class="button" type="submit">Enregistrer l'étape</button><button type="button" class="button button-line" id="chWorkCancel" hidden>Annuler</button></div></form>
+  <div id="chWorkList" aria-live="polite"></div>
+ </div>
+ <div class="ch-panel" data-ch-panel="plan" hidden>
+  <div class="card"><h3>📅 Planning du chantier</h3><div class="ch-two"><div><span class="small muted">À faire</span><h2 id="chTodo">0</h2></div><div><span class="small muted">Terminées</span><h2 id="chDone">0</h2></div></div></div>
+  <form class="card" id="chTaskForm"><h3 id="chTaskFormTitle">➕ Nouvelle intervention</h3><input type="hidden" id="chTaskId"><div class="field"><label for="chTaskName">Travaux prévus</label><input id="chTaskName" required maxlength="100" placeholder="Ex. Livraison des briques"></div><div class="ch-two"><div class="field"><label for="chTaskDate">Date prévue</label><input id="chTaskDate" type="date" required></div><div class="field"><label for="chTaskOwner">Responsable</label><input id="chTaskOwner" maxlength="80" placeholder="Ex. Maçon"></div></div><div class="ch-actions"><button class="button" type="submit">Enregistrer</button><button class="button button-line" type="button" id="chTaskCancel" hidden>Annuler</button></div></form>
+  <div class="ch-tabs ch-filters" role="group" aria-label="Filtrer les interventions"><button type="button" data-ch-filter="todo" aria-pressed="true">À faire</button><button type="button" data-ch-filter="done" aria-pressed="false">Terminées</button><button type="button" data-ch-filter="all" aria-pressed="false">Toutes</button></div>
+  <div id="chTaskList" aria-live="polite"></div>
+ </div>
+</section>
+<section class="page" id="photos"><div class="section-title"><h2>🗺️ Plan / Photos</h2></div><div class="card mt" id="plansSection"><div class="section-title" style="margin:0"><h2 style="font-size:16px"><span style="font-size:26px;vertical-align:middle;margin-right:6px">🗺️</span>Plans du chantier</h2><button class="button button-primary" id="addPlan" type="button">+ Ajouter</button></div><div class="photo-status" id="planStatus">Chargement…</div><div class="photo-grid" id="planGrid"></div><input class="hidden" id="planInput" type="file" accept="image/*,application/pdf,.pdf" multiple></div><div class="card mt" id="photoSection"><div class="section-title" style="margin:0"><h2 style="font-size:16px">📸 Photos chantier</h2><button class="button button-primary" type="button" id="addPhoto">+ Ajouter</button></div><div class="photo-status" id="photoStatus">Chargement…</div><div class="photo-grid" id="photoGrid"></div><input class="hidden" id="photoInput" type="file" accept="image/*" multiple></div></section>
 
       <button
         class="floating-button"
@@ -995,6 +1028,7 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
             >0</b
           >
         </button>
+        <button class="tab" data-page="chantier"><span>🏗️</span>Chantier</button>
         <button class="tab" data-page="photos"><span>📸</span>Plans/Photos</button>
         <button class="tab" data-page="settings"><span>⚙️</span>Réglages</button>
       </nav>
@@ -1147,7 +1181,7 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
 
         const STORAGE_KEY = "suivi_maison_v1";
         const SAVE_TIME_KEY = "suivi_maison_last_save";
-        const DEFAULT_STATE = { expenses: [], commitments: [], milestones: [], contacts: [] };
+        const DEFAULT_STATE = { expenses: [], commitments: [], milestones: [], contacts: [], chantierWorks: [], chantierTasks: [] };
         const SUBCATEGORIES = {
           Terrain: ["Achat du terrain", "Notaire", "Bornage", "Autres"],
           Fournitures: [
@@ -1243,6 +1277,8 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
                 commitments: Array.isArray(saved.commitments) ? saved.commitments : [],
                 milestones: Array.isArray(saved.milestones) ? saved.milestones : [],
                 contacts: Array.isArray(saved.contacts) ? saved.contacts : [],
+                chantierWorks: Array.isArray(saved.chantierWorks) ? saved.chantierWorks : [],
+                chantierTasks: Array.isArray(saved.chantierTasks) ? saved.chantierTasks : [],
               };
           } catch (error) {
             console.error(error);
@@ -1261,6 +1297,10 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
         let chartPeriod = "all";
 
         function save() {
+          // Préserver les changements des modules Chantier déjà enregistrés.
+          const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          if (Array.isArray(current.chantierWorks)) state.chantierWorks = current.chantierWorks;
+          if (Array.isArray(current.chantierTasks)) state.chantierTasks = current.chantierTasks;
           const date = new Date();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           localStorage.setItem(SAVE_TIME_KEY, date.toISOString());
@@ -2064,7 +2104,7 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
         });
         $("#newMilestone").addEventListener("click",()=>openMilestone());$("#closeMilestone").addEventListener("click",()=>$("#milestoneModal").classList.remove("open"));$("#milestoneForm").addEventListener("submit",e=>{e.preventDefault();const mid=$("#milestoneId").value,old=state.milestones.find(x=>x.id===mid),obj={id:mid||id(),date:toDisplayDate($("#milestoneDate").value),fact:$("#milestoneFact").value.trim(),createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};state.milestones=old?state.milestones.map(x=>x.id===mid?obj:x):[...state.milestones,obj];save();$("#milestoneModal").classList.remove("open");});$("#milestoneList").addEventListener("click",e=>{const edit=e.target.closest("[data-edit-milestone]")?.dataset.editMilestone,del=e.target.closest("[data-delete-milestone]")?.dataset.deleteMilestone;if(edit)openMilestone(edit);if(del&&confirm("Supprimer ce fait marquant ?")){state.milestones=state.milestones.filter(x=>x.id!==del);save();}});
                 $("#newContact").addEventListener("click",()=>openContact());$("#closeContact").addEventListener("click",()=>$("#contactModal").classList.remove("open"));$("#contactForm").addEventListener("submit",e=>{e.preventDefault();const cid=$("#contactId").value,old=state.contacts.find(x=>x.id===cid),obj={id:cid||id(),trade:$("#contactTrade").value,lastName:$("#contactLastName").value.trim(),firstName:$("#contactFirstName").value.trim(),phone:$("#contactPhone").value.trim(),comment:$("#contactComment").value.trim(),createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};state.contacts=old?state.contacts.map(x=>x.id===cid?obj:x):[...state.contacts,obj];save();$("#contactModal").classList.remove("open");});
-        async function exportJson() {try{const now=new Date(),photos=await window.darfikPhotos.exportPhotos(),plans=await window.darfikPlans.exportPlans();download(`DarFiKhoriba_${now.toISOString().slice(0,16).replace('T','_').replace(':','h')}.json`,JSON.stringify({backupDate:nowDisplay(),backupReason:'export_manuel',expenses:state.expenses,commitments:state.commitments,milestones:state.milestones,contacts:state.contacts,photos,plans},null,2),'application/json');}catch(e){alert('Export impossible : '+e.message);}}
+        async function exportJson() {try{const stored=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');state.chantierWorks=Array.isArray(stored.chantierWorks)?stored.chantierWorks:[];state.chantierTasks=Array.isArray(stored.chantierTasks)?stored.chantierTasks:[];const now=new Date(),photos=await window.darfikPhotos.exportPhotos(),plans=await window.darfikPlans.exportPlans();download(`DarFiKhoriba_${now.toISOString().slice(0,16).replace('T','_').replace(':','h')}.json`,JSON.stringify({backupDate:nowDisplay(),backupReason:'export_manuel',expenses:state.expenses,commitments:state.commitments,milestones:state.milestones,contacts:state.contacts,chantierWorks:state.chantierWorks,chantierTasks:state.chantierTasks,photos,plans},null,2),'application/json');}catch(e){alert('Export impossible : '+e.message);}}
           function download(name, text, type) {
           const url = URL.createObjectURL(new Blob([text], { type }));
           const anchor = document.createElement("a");
@@ -2075,7 +2115,7 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
           anchor.remove();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
-        async function createSafetyBackup(reason='securite'){const photos=await window.darfikPhotos.exportPhotos(),plans=await window.darfikPlans.exportPlans();if(!state.expenses.length&&!state.commitments.length&&!state.milestones.length&&!state.contacts.length&&!photos.length&&!plans.length)return false;const now=new Date();download(`DarFiKhoriba_${reason}_${now.toISOString().slice(0,19).replace(/:/g,'-')}.json`,JSON.stringify({backupDate:nowDisplay(),backupReason:reason,expenses:state.expenses,commitments:state.commitments,milestones:state.milestones,contacts:state.contacts,photos,plans},null,2),'application/json');return true;}
+        async function createSafetyBackup(reason='securite'){const stored=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');state.chantierWorks=Array.isArray(stored.chantierWorks)?stored.chantierWorks:[];state.chantierTasks=Array.isArray(stored.chantierTasks)?stored.chantierTasks:[];const photos=await window.darfikPhotos.exportPhotos(),plans=await window.darfikPlans.exportPlans();if(!state.expenses.length&&!state.commitments.length&&!state.milestones.length&&!state.contacts.length&&!state.chantierWorks.length&&!state.chantierTasks.length&&!photos.length&&!plans.length)return false;const now=new Date();download(`DarFiKhoriba_${reason}_${now.toISOString().slice(0,19).replace(/:/g,'-')}.json`,JSON.stringify({backupDate:nowDisplay(),backupReason:reason,expenses:state.expenses,commitments:state.commitments,milestones:state.milestones,contacts:state.contacts,chantierWorks:state.chantierWorks,chantierTasks:state.chantierTasks,photos,plans},null,2),'application/json');return true;}
           $("#exportJsonButton").addEventListener("click", exportJson);
         $("#exportCsvButton").addEventListener("click", () => {
           const rows = state.expenses.map((expense) =>
@@ -2115,8 +2155,10 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
             const backupCreated = await createSafetyBackup("avant_import");
               await window.darfikMedia.restoreBoth(imported.photos ?? [], imported.plans ?? []);
             if (backupCreated) await new Promise((resolve) => setTimeout(resolve, 350));
-            state = { expenses: imported.expenses, commitments: imported.commitments, milestones: Array.isArray(imported.milestones) ? imported.milestones : [], contacts: Array.isArray(imported.contacts) ? imported.contacts : [] };
+            state = { expenses: imported.expenses, commitments: imported.commitments, milestones: Array.isArray(imported.milestones) ? imported.milestones : [], contacts: Array.isArray(imported.contacts) ? imported.contacts : [], chantierWorks: Array.isArray(imported.chantierWorks) ? imported.chantierWorks : [], chantierTasks: Array.isArray(imported.chantierTasks) ? imported.chantierTasks : [] };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             save();
+            window.dispatchEvent(new Event('darfik-chantier-refresh'));
             alert(
               backupCreated
                 ? "Import terminé. La sauvegarde des anciennes données a été téléchargée."
@@ -2130,7 +2172,7 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
           }
         });
         $("#clearDataButton").addEventListener("click", async () => {
-          if (!state.expenses.length && !state.commitments.length && !state.milestones.length && !state.contacts.length) {
+          if (!state.expenses.length && !state.commitments.length && !state.milestones.length && !state.contacts.length && !state.chantierWorks.length && !state.chantierTasks.length) {
             alert("Il n'y a aucune donnée à effacer.");
             return;
           }
@@ -2143,7 +2185,9 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
           try { if (!(await createSafetyBackup("avant_effacement"))) return; await window.darfikMedia.clearAll(); } catch(error) { alert("Sauvegarde ou effacement impossible : " + error.message); return; }
           await new Promise((resolve) => setTimeout(resolve, 350));
           state = structuredClone(DEFAULT_STATE);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           save();
+          window.dispatchEvent(new Event('darfik-chantier-refresh'));
           alert(
             "Toutes les données ont été effacées. La sauvegarde de sécurité a été téléchargée.",
           );
@@ -2362,6 +2406,32 @@ buttons.forEach((button,index)=>{
   event.preventDefault();selectTab(buttons[next].dataset.settingsTab,true);
  });
 });selectTab('milestones');
+})();
+</script>
+<script>(()=>{'use strict';
+const root=document.getElementById('chantier');if(!root)return;
+const $=id=>root.querySelector('#'+id), $$=sel=>[...root.querySelectorAll(sel)];
+const KEY='suivi_maison_v1', format=n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2}).format(n);
+const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+function read(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');return d&&typeof d==='object'?d:{}}catch{return {}}}
+function list(key){const value=read()[key];return Array.isArray(value)?value:[]}
+function update(key,value){try{const data=read();data[key]=value;localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem('suivi_maison_last_save',new Date().toISOString());renderAll();return true}catch(error){alert('Enregistrement impossible : '+error.message);return false}}
+function element(tag,text,className){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el}
+$$('[data-ch-tab]').forEach(button=>button.addEventListener('click',()=>{$$('[data-ch-tab]').forEach(b=>b.setAttribute('aria-selected',String(b===button)));$$('[data-ch-panel]').forEach(p=>p.hidden=p.dataset.chPanel!==button.dataset.chTab)}));
+function calc(){const qtyRaw=$('chQty').value.trim(),priceRaw=$('chPrice').value.trim(),qty=Number(qtyRaw),price=Number(priceRaw);if(!qtyRaw||!priceRaw||![qty,price].every(Number.isFinite)||qty<0||price<0||qty>1e9||price>1e12||qty*price>1e15){$('chCalcError').textContent='Saisis une quantité et un prix valides et positifs.';$('chTotal').textContent='Calcul indisponible';$('chFormula').textContent='';return}$('chCalcError').textContent='';$('chTotal').textContent=format(qty*price)+' DZD';$('chFormula').textContent=format(qty)+' '+$('chMaterial').value+' × '+format(price)+' DZD'}
+$('chCalculate').addEventListener('click',calc);$('chMaterial').addEventListener('change',calc);calc();
+function resetWork(){$('chWorkForm').reset();$('chWorkId').value='';$('chWorkPctLabel').textContent='0 %';$('chWorkFormTitle').textContent='➕ Nouvelle étape';$('chWorkCancel').hidden=true}
+$('chWorkCancel').addEventListener('click',resetWork);$('chWorkPct').addEventListener('input',()=>{$('chWorkPctLabel').textContent=$('chWorkPct').value+' %'});
+$('chWorkForm').addEventListener('submit',e=>{e.preventDefault();const name=$('chWorkName').value.trim(),pct=Number($('chWorkPct').value),id=$('chWorkId').value;if(!name||!Number.isFinite(pct))return;const works=list('chantierWorks');const next=id?works.map(w=>w.id===id?{...w,name,pct}:w):[...works,{id:uid(),name,pct}];if(update('chantierWorks',next))resetWork()});
+function renderWorks(){const works=list('chantierWorks'),box=$('chWorkList');box.replaceChildren();const avg=works.length?Math.round(works.reduce((sum,w)=>sum+(Number(w.pct)||0),0)/works.length):0;$('chProgress').textContent=avg+' %';$('chProgressBar').style.width=Math.max(0,Math.min(100,avg))+'%';$('chWorkDone').textContent=works.filter(w=>Number(w.pct)===100).length+' / '+works.length;if(!works.length){box.append(element('div','Aucune étape enregistrée.','card'));return}works.forEach(w=>{const card=element('article',undefined,'card ch-row'),head=element('div',undefined,'ch-rowhead'),name=element('strong',w.name),status=element('span',w.pct===100?'✅ Terminé':w.pct===0?'⚪ À commencer':'🟠 En cours','small'),bar=element('div',undefined,'ch-track'),fill=element('i');fill.style.width=Math.max(0,Math.min(100,Number(w.pct)||0))+'%';bar.append(fill);head.append(name,status);const label=element('p',w.pct+' %','small'),actions=element('div',undefined,'ch-actions'),edit=element('button','✏️ Modifier','button button-line'),del=element('button','🗑️ Supprimer','button button-line');edit.type=del.type='button';edit.addEventListener('click',()=>{$('chWorkId').value=w.id;$('chWorkName').value=w.name;$('chWorkPct').value=w.pct;$('chWorkPctLabel').textContent=w.pct+' %';$('chWorkFormTitle').textContent='Modifier une étape';$('chWorkCancel').hidden=false;$('chWorkForm').scrollIntoView({behavior:'smooth',block:'center'})});del.addEventListener('click',()=>{if(confirm('Supprimer cette étape ?'))update('chantierWorks',list('chantierWorks').filter(x=>x.id!==w.id))});actions.append(edit,del);card.append(head,label,bar,actions);box.append(card)})}
+let taskFilter='todo';function resetTask(){$('chTaskForm').reset();$('chTaskId').value='';$('chTaskFormTitle').textContent='➕ Nouvelle intervention';$('chTaskCancel').hidden=true}
+$('chTaskCancel').addEventListener('click',resetTask);$('chTaskForm').addEventListener('submit',e=>{e.preventDefault();const name=$('chTaskName').value.trim(),date=$('chTaskDate').value,owner=$('chTaskOwner').value.trim(),id=$('chTaskId').value;if(!name||!/^\d{4}-\d{2}-\d{2}$/.test(date))return;const tasks=list('chantierTasks');const next=id?tasks.map(t=>t.id===id?{...t,name,date,owner}:t):[...tasks,{id:uid(),name,date,owner,done:false}];if(update('chantierTasks',next))resetTask()});
+$$('[data-ch-filter]').forEach(button=>button.addEventListener('click',()=>{taskFilter=button.dataset.chFilter;renderTasks()}));
+function renderTasks(){const tasks=list('chantierTasks'),box=$('chTaskList');$('chTodo').textContent=tasks.filter(t=>!t.done).length;$('chDone').textContent=tasks.filter(t=>t.done).length;$$('[data-ch-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.chFilter===taskFilter)));box.replaceChildren();const visible=tasks.filter(t=>taskFilter==='all'||(taskFilter==='done'?t.done:!t.done)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));if(!visible.length){box.append(element('div','Aucune intervention dans cet onglet.','card'));return}visible.forEach(t=>{const card=element('article',undefined,'card ch-row'),row=element('label',undefined,'ch-check'),check=element('input');check.type='checkbox';check.checked=!!t.done;check.setAttribute('aria-label','Marquer terminée : '+t.name);check.addEventListener('change',()=>update('chantierTasks',list('chantierTasks').map(x=>x.id===t.id?{...x,done:check.checked}:x)));const content=element('div'),title=element('strong',t.name),meta=element('p',(t.date||'').split('-').reverse().join('/')+' · '+(t.owner||'Non attribué'),'small muted');if(t.done)title.style.textDecoration='line-through';content.append(title,meta);row.append(check,content);const actions=element('div',undefined,'ch-actions'),edit=element('button','✏️ Modifier','button button-line'),del=element('button','🗑️ Supprimer','button button-line');edit.type=del.type='button';edit.addEventListener('click',()=>{$('chTaskId').value=t.id;$('chTaskName').value=t.name;$('chTaskDate').value=t.date;$('chTaskOwner').value=t.owner||'';$('chTaskFormTitle').textContent='Modifier une intervention';$('chTaskCancel').hidden=false;$('chTaskForm').scrollIntoView({behavior:'smooth',block:'center'})});del.addEventListener('click',()=>{if(confirm('Supprimer cette intervention ?'))update('chantierTasks',list('chantierTasks').filter(x=>x.id!==t.id))});actions.append(edit,del);card.append(row,actions);box.append(card)})}
+function renderAll(){renderWorks();renderTasks()};renderAll();
+// Import et effacement peuvent modifier le stockage sans passer par ce module.
+window.addEventListener('storage',renderAll);window.addEventListener('darfik-chantier-refresh',renderAll);
+const importFile=document.getElementById('importJsonFile');importFile?.addEventListener('change',()=>setTimeout(renderAll,1500));
 })();
 </script>
 </body>
