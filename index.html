@@ -732,6 +732,14 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 #chantier .ch-actions{gap:5px;margin-top:6px}
 #chantier .ch-check input{width:17px;height:17px}
 @media(max-width:380px){.tabs>.tab{font-size:7px;letter-spacing:-.25px}.tabs>.tab>span{font-size:15px}#chantier .ch-tabs button{font-size:10px}}
+
+/* V5 : navigation principale en icônes seules */
+.tabs{grid-template-columns:repeat(7,minmax(0,1fr));align-items:stretch;padding:5px 3px calc(5px + env(safe-area-inset-bottom))}
+.tabs>.tab{display:flex;align-items:center;justify-content:center;position:relative;min-width:0;min-height:51px;padding:6px 0;overflow:visible;border-radius:12px;line-height:1}
+.tabs>.tab>span{display:block;font-size:clamp(25px,7vw,34px);line-height:1.1;margin:0}
+.tabs>.tab:focus-visible{outline:3px solid #f59e0b;outline-offset:-3px}
+.tabs>.tab .due-count-badge{position:absolute;top:0;left:50%;transform:translateX(9px);font-size:10px;line-height:1;width:21px;height:21px;min-width:21px;z-index:9}
+@media(max-width:350px){.tabs>.tab>span{font-size:25px}.tabs>.tab{min-height:47px}}
 </style>
   </head>
   <body>
@@ -1045,21 +1053,14 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
         +
       </button>
       <nav class="tabs">
-        <button class="tab active" data-page="home"><span>🏠</span>Accueil</button>
-        <button class="tab" data-page="expenses"><span>💰</span>Dépenses</button>
-        <button class="tab" data-page="chantier"><span>🏗️</span>Chantier</button>
-        <button class="tab" data-page="charts"><span>📊</span>Analyse</button>
-        <button class="tab" data-page="commitments">
-          <span>🤝</span>Dûes<b
-            class="due-count-badge"
-            id="dueCountBadge"
-            aria-label="0 somme due non soldée"
-            >0</b
-          >
-        </button>
-        <button class="tab" data-page="photos"><span>📸</span>Photos</button>
-        <button class="tab" data-page="settings"><span>⚙️</span>Réglages</button>
-      </nav>
+<button aria-label="Accueil" class="tab active" data-page="home" title="Accueil" type="button"><span aria-hidden="true">🏠</span></button>
+<button aria-label="Dépenses" class="tab" data-page="expenses" title="Dépenses" type="button"><span aria-hidden="true">💰</span></button>
+<button aria-label="Chantier" class="tab" data-page="chantier" title="Chantier" type="button"><span aria-hidden="true">🏗️</span></button>
+<button aria-label="Analyse" class="tab" data-page="charts" title="Analyse" type="button"><span aria-hidden="true">📊</span></button>
+<button aria-label="Dûes" class="tab" data-page="commitments" title="Dûes" type="button"><span aria-hidden="true">🤝</span><b aria-label="0 somme due non soldée" class="due-count-badge" id="dueCountBadge">0</b></button>
+<button aria-label="Photos" class="tab" data-page="photos" title="Photos" type="button"><span aria-hidden="true">📸</span></button>
+<button aria-label="Réglages" class="tab" data-page="settings" title="Réglages" type="button"><span aria-hidden="true">⚙️</span></button>
+</nav>
     </main>
 
     <div class="modal" id="expenseModal">
