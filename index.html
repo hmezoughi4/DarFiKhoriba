@@ -741,49 +741,29 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 .tabs>.tab .due-count-badge{position:absolute;top:0;left:50%;transform:translateX(9px);font-size:10px;line-height:1;width:21px;height:21px;min-width:21px;z-index:9}
 @media(max-width:350px){.tabs>.tab>span{font-size:25px}.tabs>.tab{min-height:47px}}
 
-/* Taille des icônes Chantier */
-
-
-/* Taille des textes */
-
-
-/* Hauteur des cartes-onglets */
-
-/* Dock inférieur */
-.tabs {
-    border-top: 2px solid #ef4444;
-    border-radius: 16px 16px 0 0;
-
-    box-shadow:
-        0 -4px 15px rgba(0, 0, 0, 0.18);
-
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-}
-
 /* ==========================================
-   ONGLETS STATUT - STYLE FLUENT UI PASTEL
+   CARTES STATUT - VERSION COMPACTE PASTEL
    ========================================== */
 
-/* Conteneur */
 .due-status-tabs {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 9px;
 }
 
-/* Style général des boutons */
 .due-status-tab {
     min-width: 0;
+    min-height: 91px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 9px;
+    gap: 5px;
 
-    padding: 15px 4px;
+    padding: 10px 5px;
     border: 2px solid transparent;
-    border-radius: 11px;
+    border-radius: 12px;
 
     cursor: pointer;
 
@@ -799,121 +779,79 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 
 /* Icônes */
 .due-status-tab > span {
-    font-size: 28px;
+    font-size: 25px;
     line-height: 1;
+}
+
+/* Libellés */
+.due-status-tab strong {
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
 /* Compteurs */
 .due-status-tab small {
-    font-size: 12px;
-    background: rgba(255, 255, 255, 0.72);
-    border-radius: 12px;
-    padding: 3px 11px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 999px;
+    padding: 2px 10px;
     color: inherit;
 }
 
 /* ==========================================
-   À DÉBUTER - BLEU
+   À DÉBUTER - ROUGE PASTEL
    ========================================== */
 
 .due-status-tab[data-due-status="start"] {
-    background: #F8FAFF;
-    color: #48668F;
-    border-color: #E8EEF8;
+    background: #FFF8F8;
+    border-color: #F6E9EA;
+    color: #95565C;
 }
 
-.due-status-tab[data-due-status="start"]
-[aria-selected="true"] {
-    /* Sélecteur remplacé ci-dessous */
-}
-
-/* Sélection active */
 .due-status-tab[data-due-status="start"][aria-selected="true"] {
-    background: #E6F0FF;
-    border-color: #3278D3;
-    box-shadow: 0 2px 8px rgba(50, 120, 211, 0.15);
+    background: #FFEDED;
+    border-color: #C7777C;
+    box-shadow: 0 2px 9px rgba(199, 119, 124, 0.13);
 }
 
 /* ==========================================
-   EN COURS - ORANGE
+   EN COURS - JAUNE PASTEL
    ========================================== */
 
 .due-status-tab[data-due-status="progress"] {
-    background: #FFFAF4;
-    color: #926D39;
-    border-color: #F5EEE3;
+    background: #FFFDF5;
+    border-color: #F5EFDF;
+    color: #886C31;
 }
 
 .due-status-tab[data-due-status="progress"][aria-selected="true"] {
-    background: #FFF0D9;
-    border-color: #CF9238;
-    box-shadow: 0 2px 8px rgba(207, 146, 56, 0.15);
+    background: #FFF5D9;
+    border-color: #BD963D;
+    box-shadow: 0 2px 9px rgba(189, 150, 61, 0.13);
 }
 
 /* ==========================================
-   TERMINÉ - VERT
+   TERMINÉ - VERT PASTEL
    ========================================== */
 
 .due-status-tab[data-due-status="done"] {
     background: #F7FCF9;
+    border-color: #E5F1E9;
     color: #427B59;
-    border-color: #E7F1EA;
 }
 
 .due-status-tab[data-due-status="done"][aria-selected="true"] {
-    background: #E2F5E9;
-    border-color: #339765;
-    box-shadow: 0 2px 8px rgba(51, 151, 101, 0.15);
+    background: #E8F7ED;
+    border-color: #5D9E78;
+    box-shadow: 0 2px 9px rgba(93, 158, 120, 0.13);
 }
 
 /* Accessibilité clavier */
 .due-status-tab:focus-visible {
-    outline: 3px solid #2563EB;
-    outline-offset: 3px;
-}
-
-/* ==========================================
-   MODE SOMBRE
-   ========================================== */
-
-@media (prefers-color-scheme: dark) {
-
-    .due-status-tab[data-due-status="start"] {
-        background: #202B3B;
-        color: #ACC9EE;
-        border-color: #35445B;
-    }
-
-    .due-status-tab[data-due-status="start"][aria-selected="true"] {
-        background: #294569;
-        border-color: #72AEFF;
-    }
-
-    .due-status-tab[data-due-status="progress"] {
-        background: #302A22;
-        color: #E8C48D;
-        border-color: #50412F;
-    }
-
-    .due-status-tab[data-due-status="progress"][aria-selected="true"] {
-        background: #594125;
-        border-color: #E6AB52;
-    }
-
-    .due-status-tab[data-due-status="done"] {
-        background: #202E27;
-        color: #A7DDBA;
-        border-color: #344E3D;
-    }
-
-    .due-status-tab[data-due-status="done"][aria-selected="true"] {
-        background: #28543A;
-        border-color: #67C98D;
-    }
-
-    .due-status-tab small {
-        background: rgba(255, 255, 255, 0.09);
-    }
+    outline: 3px solid #397AD3;
+    outline-offset: 2px;
 }
       
 </style>
