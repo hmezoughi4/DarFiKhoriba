@@ -760,6 +760,162 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
 }
+
+/* ==========================================
+   ONGLETS STATUT - STYLE FLUENT UI PASTEL
+   ========================================== */
+
+/* Conteneur */
+.due-status-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+}
+
+/* Style général des boutons */
+.due-status-tab {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 15px 4px;
+    border: 2px solid transparent;
+    border-radius: 11px;
+
+    cursor: pointer;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+/* Icônes */
+.due-status-tab > span {
+    font-size: 28px;
+    line-height: 1;
+}
+
+/* Compteurs */
+.due-status-tab small {
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 12px;
+    padding: 3px 11px;
+    color: inherit;
+}
+
+/* ==========================================
+   À DÉBUTER - BLEU
+   ========================================== */
+
+.due-status-tab[data-due-status="start"] {
+    background: #F8FAFF;
+    color: #48668F;
+    border-color: #E8EEF8;
+}
+
+.due-status-tab[data-due-status="start"]
+[aria-selected="true"] {
+    /* Sélecteur remplacé ci-dessous */
+}
+
+/* Sélection active */
+.due-status-tab[data-due-status="start"][aria-selected="true"] {
+    background: #E6F0FF;
+    border-color: #3278D3;
+    box-shadow: 0 2px 8px rgba(50, 120, 211, 0.15);
+}
+
+/* ==========================================
+   EN COURS - ORANGE
+   ========================================== */
+
+.due-status-tab[data-due-status="progress"] {
+    background: #FFFAF4;
+    color: #926D39;
+    border-color: #F5EEE3;
+}
+
+.due-status-tab[data-due-status="progress"][aria-selected="true"] {
+    background: #FFF0D9;
+    border-color: #CF9238;
+    box-shadow: 0 2px 8px rgba(207, 146, 56, 0.15);
+}
+
+/* ==========================================
+   TERMINÉ - VERT
+   ========================================== */
+
+.due-status-tab[data-due-status="done"] {
+    background: #F7FCF9;
+    color: #427B59;
+    border-color: #E7F1EA;
+}
+
+.due-status-tab[data-due-status="done"][aria-selected="true"] {
+    background: #E2F5E9;
+    border-color: #339765;
+    box-shadow: 0 2px 8px rgba(51, 151, 101, 0.15);
+}
+
+/* Accessibilité clavier */
+.due-status-tab:focus-visible {
+    outline: 3px solid #2563EB;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   MODE SOMBRE
+   ========================================== */
+
+@media (prefers-color-scheme: dark) {
+
+    .due-status-tab[data-due-status="start"] {
+        background: #202B3B;
+        color: #ACC9EE;
+        border-color: #35445B;
+    }
+
+    .due-status-tab[data-due-status="start"][aria-selected="true"] {
+        background: #294569;
+        border-color: #72AEFF;
+    }
+
+    .due-status-tab[data-due-status="progress"] {
+        background: #302A22;
+        color: #E8C48D;
+        border-color: #50412F;
+    }
+
+    .due-status-tab[data-due-status="progress"][aria-selected="true"] {
+        background: #594125;
+        border-color: #E6AB52;
+    }
+
+    .due-status-tab[data-due-status="done"] {
+        background: #202E27;
+        color: #A7DDBA;
+        border-color: #344E3D;
+    }
+
+    .due-status-tab[data-due-status="done"][aria-selected="true"] {
+        background: #28543A;
+        border-color: #67C98D;
+    }
+
+    .due-status-tab small {
+        background: rgba(255, 255, 255, 0.09);
+    }
+}
+      
 </style>
 </head>
 <body>
@@ -960,11 +1116,60 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 <strong id="remainingTotal">0,000 DZD</strong>
 </div>
 </div>
-<div class="section-title"><h2>Détail</h2></div>
-<div aria-label="Statut des sommes dues" class="due-status-tabs" id="dueStatusTabs" role="tablist">
-<button aria-controls="commitmentList" aria-selected="true" class="due-status-tab" data-due-status="start" id="due-tab-start" role="tab" type="button"><span aria-hidden="true">☐</span><strong>À débuter</strong><small id="dueCountStart">0</small></button>
-<button aria-controls="commitmentList" aria-selected="false" class="due-status-tab" data-due-status="progress" id="due-tab-progress" role="tab" type="button"><span aria-hidden="true">◐</span><strong>En cours</strong><small id="dueCountProgress">0</small></button>
-<button aria-controls="commitmentList" aria-selected="false" class="due-status-tab" data-due-status="done" id="due-tab-done" role="tab" type="button"><span aria-hidden="true">☑</span><strong>Terminé</strong><small id="dueCountDone">0</small></button>
+<div class="section-title">
+  <h2>Détail</h2>
+</div>
+
+<div class="due-status-tabs"
+     id="dueStatusTabs"
+     role="tablist"
+     aria-label="Statut des sommes dues">
+
+  <!-- À DÉBUTER -->
+  <button
+    class="due-status-tab"
+    type="button"
+    role="tab"
+    data-due-status="start"
+    aria-selected="true"
+    aria-controls="commitmentList"
+    id="due-tab-start">
+
+    <span aria-hidden="true">☐</span>
+    <strong>À débuter</strong>
+    <small id="dueCountStart">0</small>
+  </button>
+
+  <!-- EN COURS -->
+  <button
+    class="due-status-tab"
+    type="button"
+    role="tab"
+    data-due-status="progress"
+    aria-selected="false"
+    aria-controls="commitmentList"
+    id="due-tab-progress">
+
+    <span aria-hidden="true">◐</span>
+    <strong>En cours</strong>
+    <small id="dueCountProgress">0</small>
+  </button>
+
+  <!-- TERMINÉ -->
+  <button
+    class="due-status-tab"
+    type="button"
+    role="tab"
+    data-due-status="done"
+    aria-selected="false"
+    aria-controls="commitmentList"
+    id="due-tab-done">
+
+    <span aria-hidden="true">☑</span>
+    <strong>Terminé</strong>
+    <small id="dueCountDone">0</small>
+  </button>
+
 </div>
 <div class="list" id="commitmentList"></div>
 </section>
