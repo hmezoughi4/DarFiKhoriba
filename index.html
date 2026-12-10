@@ -741,117 +741,48 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 .tabs>.tab .due-count-badge{position:absolute;top:0;left:50%;transform:translateX(9px);font-size:10px;line-height:1;width:21px;height:21px;min-width:21px;z-index:9}
 @media(max-width:350px){.tabs>.tab>span{font-size:25px}.tabs>.tab{min-height:47px}}
 
-/* ==========================================
-   CARTES STATUT - VERSION COMPACTE PASTEL
-   ========================================== */
-
-.due-status-tabs {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 9px;
-}
-
-.due-status-tab {
-    min-width: 0;
-    min-height: 91px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-
-    padding: 10px 5px;
-    border: 2px solid transparent;
-    border-radius: 12px;
-
-    cursor: pointer;
-
-    font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-
-    transition:
-        background 0.15s ease,
-        border-color 0.15s ease,
-        box-shadow 0.15s ease;
-}
-
-/* Icônes */
-.due-status-tab > span {
-    font-size: 25px;
-    line-height: 1;
-}
-
-/* Libellés */
-.due-status-tab strong {
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-/* Compteurs */
-.due-status-tab small {
-    font-size: 11px;
-    font-weight: 700;
-    background: rgba(255, 255, 255, 0.85);
-    border-radius: 999px;
-    padding: 2px 10px;
-    color: inherit;
-}
-
-/* ==========================================
-   À DÉBUTER - ROUGE PASTEL
-   ========================================== */
+/* À DÉBUTER - ROUGE PASTEL */
 
 .due-status-tab[data-due-status="start"] {
-    background: #FFF8F8;
-    border-color: #F6E9EA;
-    color: #95565C;
+    background: #FBE5E6;
+    border-color: #E9B5BA;
+    color: #8B3E46;
 }
 
 .due-status-tab[data-due-status="start"][aria-selected="true"] {
-    background: #FFEDED;
-    border-color: #C7777C;
-    box-shadow: 0 2px 9px rgba(199, 119, 124, 0.13);
+    background: #F5C6C9;
+    border-color: #B94F5A;
+    box-shadow: 0 2px 9px rgba(185, 79, 90, 0.18);
 }
 
-/* ==========================================
-   EN COURS - JAUNE PASTEL
-   ========================================== */
+
+/* EN COURS - JAUNE PASTEL */
 
 .due-status-tab[data-due-status="progress"] {
-    background: #FFFDF5;
-    border-color: #F5EFDF;
-    color: #886C31;
+    background: #FFF1CC;
+    border-color: #EBD79D;
+    color: #80601F;
 }
 
 .due-status-tab[data-due-status="progress"][aria-selected="true"] {
-    background: #FFF5D9;
-    border-color: #BD963D;
-    box-shadow: 0 2px 9px rgba(189, 150, 61, 0.13);
+    background: #FFE3A0;
+    border-color: #B68A29;
+    box-shadow: 0 2px 9px rgba(182, 138, 41, 0.18);
 }
 
-/* ==========================================
-   TERMINÉ - VERT PASTEL
-   ========================================== */
+
+/* TERMINÉ - VERT PASTEL */
 
 .due-status-tab[data-due-status="done"] {
-    background: #F7FCF9;
-    border-color: #E5F1E9;
-    color: #427B59;
+    background: #DDF3E4;
+    border-color: #ADD9BE;
+    color: #286B45;
 }
 
 .due-status-tab[data-due-status="done"][aria-selected="true"] {
-    background: #E8F7ED;
-    border-color: #5D9E78;
-    box-shadow: 0 2px 9px rgba(93, 158, 120, 0.13);
-}
-
-/* Accessibilité clavier */
-.due-status-tab:focus-visible {
-    outline: 3px solid #397AD3;
-    outline-offset: 2px;
+    background: #BCE5CB;
+    border-color: #39865A;
+    box-shadow: 0 2px 9px rgba(57, 134, 90, 0.18);
 }
       
 </style>
