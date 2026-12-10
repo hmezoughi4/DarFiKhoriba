@@ -704,6 +704,34 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 .ch-tabs button[aria-selected="true"],.ch-tabs button[aria-pressed="true"]{background:#0f766e;color:white;border-color:#0f766e}
 .ch-tabs button:focus-visible,.ch-panel button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 .ch-panel[hidden]{display:none!important}.ch-panel .card{margin-bottom:12px}.ch-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ch-actions{display:flex;gap:8px;flex-wrap:wrap}.ch-result{background:#0f766e;color:#fff}.ch-result strong{display:block;font-size:27px;margin:8px 0}.ch-track{height:10px;border-radius:10px;background:#cbd5e1;overflow:hidden}.ch-track i{display:block;height:100%;width:0;background:#0d9488}.ch-row{margin-bottom:10px}.ch-rowhead{display:flex;align-items:center;justify-content:space-between;gap:8px}.ch-row .ch-actions button{font-size:12px;padding:7px 10px}.ch-filters button{min-height:44px}.ch-check{display:flex;gap:10px;align-items:flex-start}.ch-check input{width:20px;height:20px;flex-shrink:0}.ch-panel .field input[type=range]{width:100%;accent-color:#0d9488}
+
+/* V4 : sept rubriques sur une ligne, même sur téléphone */
+.tabs{grid-template-columns:repeat(7,minmax(0,1fr));gap:0;padding-left:2px;padding-right:2px}
+.tabs>.tab{font-size:clamp(7px,1.9vw,9px);padding:5px 0;letter-spacing:-.15px;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.tabs>.tab>span{font-size:clamp(15px,4vw,20px);display:block;margin-bottom:2px}
+.tabs>.tab .due-count-badge{font-size:9px}
+/* V4 : réduire uniquement les cartes internes de Chantier */
+#chantier .section-title{margin-bottom:8px}
+#chantier .section-title h2{font-size:18px}
+#chantier .section-title p{font-size:11px}
+#chantier .ch-tabs{margin:8px 0 10px;gap:5px}
+#chantier .ch-tabs button{min-height:52px;padding:6px 3px;gap:3px;font-size:11px;line-height:1.15}
+#chantier .ch-filters button{min-height:34px;font-size:11px}
+#chantier .ch-panel>.card,#chantier .ch-panel>.ch-row,#chantier .ch-row{padding:10px 11px;margin-bottom:8px;border-radius:11px}
+#chantier .ch-panel h3{font-size:14px;line-height:1.25;margin:0 0 7px}
+#chantier .ch-panel h2{font-size:19px;margin:3px 0}
+#chantier .ch-panel p{font-size:11px;line-height:1.35;margin:5px 0}
+#chantier .ch-panel .small,#chantier .ch-panel label{font-size:11px;line-height:1.3}
+#chantier .ch-panel .field{margin-bottom:8px}
+#chantier .ch-panel .field input:not([type=range]),#chantier .ch-panel .field select{font-size:12px;min-height:35px;padding:6px 8px}
+#chantier .ch-panel .button{font-size:11px;padding:7px 9px;min-height:33px}
+#chantier .ch-two{gap:8px}
+#chantier .ch-result strong{font-size:21px;margin:4px 0}
+#chantier .ch-rowhead strong{font-size:12px}
+#chantier .ch-track{height:7px}
+#chantier .ch-actions{gap:5px;margin-top:6px}
+#chantier .ch-check input{width:17px;height:17px}
+@media(max-width:380px){.tabs>.tab{font-size:7px;letter-spacing:-.25px}.tabs>.tab>span{font-size:15px}#chantier .ch-tabs button{font-size:10px}}
 </style>
   </head>
   <body>
@@ -1019,6 +1047,7 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
       <nav class="tabs">
         <button class="tab active" data-page="home"><span>🏠</span>Accueil</button>
         <button class="tab" data-page="expenses"><span>💰</span>Dépenses</button>
+        <button class="tab" data-page="chantier"><span>🏗️</span>Chantier</button>
         <button class="tab" data-page="charts"><span>📊</span>Analyse</button>
         <button class="tab" data-page="commitments">
           <span>🤝</span>Dûes<b
@@ -1028,8 +1057,7 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
             >0</b
           >
         </button>
-        <button class="tab" data-page="chantier"><span>🏗️</span>Chantier</button>
-        <button class="tab" data-page="photos"><span>📸</span>Plans/Photos</button>
+        <button class="tab" data-page="photos"><span>📸</span>Photos</button>
         <button class="tab" data-page="settings"><span>⚙️</span>Réglages</button>
       </nav>
     </main>
