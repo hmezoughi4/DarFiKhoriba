@@ -740,6 +740,25 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 .tabs>.tab:focus-visible{outline:3px solid #f59e0b;outline-offset:-3px}
 .tabs>.tab .due-count-badge{position:absolute;top:0;left:50%;transform:translateX(9px);font-size:10px;line-height:1;width:21px;height:21px;min-width:21px;z-index:9}
 @media(max-width:350px){.tabs>.tab>span{font-size:25px}.tabs>.tab{min-height:47px}}
+
+/* Taille des icônes Chantier */
+#chantier .ch-tabs .ch-icon {
+    font-size: 28px;
+    line-height: 1;
+}
+
+/* Taille des textes */
+#chantier .ch-tabs strong {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Hauteur des cartes-onglets */
+#chantier .ch-tabs button {
+    min-height: 70px;
+    gap: 5px;
+}
+
 </style>
   </head>
   <body>
@@ -1019,9 +1038,20 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
         <section class="page" id="chantier">
  <div class="section-title"><h2>🏗️ Chantier</h2><p>Calculs rapides, avancement et interventions</p></div>
  <div class="ch-tabs" role="tablist" aria-label="Modules Chantier">
-  <button type="button" role="tab" data-ch-tab="calc" aria-selected="true">🧮<strong>Calculateur</strong></button>
-  <button type="button" role="tab" data-ch-tab="works" aria-selected="false">🏗️<strong>Travaux</strong></button>
-  <button type="button" role="tab" data-ch-tab="plan" aria-selected="false">📅<strong>Planning</strong></button>
+<button type="button" role="tab" data-ch-tab="calc" aria-selected="true">
+  <span class="ch-icon">🧮</span>
+  <strong>Calculateur</strong>
+</button>
+
+<button type="button" role="tab" data-ch-tab="works" aria-selected="false">
+  <span class="ch-icon">🏗️</span>
+  <strong>Travaux</strong>
+</button>
+
+<button type="button" role="tab" data-ch-tab="plan" aria-selected="false">
+  <span class="ch-icon">📅</span>
+  <strong>Planning</strong>
+</button>
  </div>
  <div class="ch-panel" data-ch-panel="calc">
   <div class="card"><h3>🧮 Calculateur de matériaux</h3><p class="small muted">Calcul indépendant des dépenses et du budget.</p>
