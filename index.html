@@ -1,15 +1,15 @@
-<!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0f766e" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <title>DarFiKhoriba</title>
-    <link rel="manifest" href="./manifest.json" />
-    <link rel="apple-touch-icon" href="./home-192.png" />
+<!DOCTYPE html>
 
-    <style>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#0f766e" name="theme-color"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<title>DarFiKhoriba</title>
+<link href="./manifest.json" rel="manifest"/>
+<link href="./home-192.png" rel="apple-touch-icon"/>
+<style>
       :root { --background: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; --line: #e2e8f0; --primary: #0f766e; --primary-light: #14b8a6; --danger: #dc2626; --start-t: #b91c1c; --start-b: #fee2e2; --progress-t: #a16207; --progress-b: #fef3c7; --done-t: #15803d; --done-b: #dcfce7; --shadow: 0 8px 25px rgba(15, 23, 42, 0.08); }
 
       * { box-sizing: border-box; }
@@ -699,42 +699,42 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
 html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="dark"] .due-status-tab[aria-selected="true"]{background:#0f766e;color:#fff;border-color:#5eead4}
 
 /* Chantier : cartes-onglets compactes */
-.ch-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 14px}
-.ch-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:66px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font-size:clamp(11px,2.7vw,14px);font-weight:700;padding:9px 4px;text-align:center}
-.ch-tabs button[aria-selected="true"],.ch-tabs button[aria-pressed="true"]{background:#0f766e;color:white;border-color:#0f766e}
-.ch-tabs button:focus-visible,.ch-panel button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
-.ch-panel[hidden]{display:none!important}.ch-panel .card{margin-bottom:12px}.ch-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ch-actions{display:flex;gap:8px;flex-wrap:wrap}.ch-result{background:#0f766e;color:#fff}.ch-result strong{display:block;font-size:27px;margin:8px 0}.ch-track{height:10px;border-radius:10px;background:#cbd5e1;overflow:hidden}.ch-track i{display:block;height:100%;width:0;background:#0d9488}.ch-row{margin-bottom:10px}.ch-rowhead{display:flex;align-items:center;justify-content:space-between;gap:8px}.ch-row .ch-actions button{font-size:12px;padding:7px 10px}.ch-filters button{min-height:44px}.ch-check{display:flex;gap:10px;align-items:flex-start}.ch-check input{width:20px;height:20px;flex-shrink:0}.ch-panel .field input[type=range]{width:100%;accent-color:#0d9488}
 
-/* V4 : sept rubriques sur une ligne, même sur téléphone */
-.tabs{grid-template-columns:repeat(7,minmax(0,1fr));gap:0;padding-left:2px;padding-right:2px}
+
+
+
+
+
+/* V4 : six rubriques sur une ligne, même sur téléphone */
+.tabs{grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding-left:2px;padding-right:2px}
 .tabs>.tab{font-size:clamp(7px,1.9vw,9px);padding:5px 0;letter-spacing:-.15px;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .tabs>.tab>span{font-size:clamp(15px,4vw,20px);display:block;margin-bottom:2px}
 .tabs>.tab .due-count-badge{font-size:9px}
 /* V4 : réduire uniquement les cartes internes de Chantier */
-#chantier .section-title{margin-bottom:8px}
-#chantier .section-title h2{font-size:18px}
-#chantier .section-title p{font-size:11px}
-#chantier .ch-tabs{margin:8px 0 10px;gap:5px}
-#chantier .ch-tabs button{min-height:52px;padding:6px 3px;gap:3px;font-size:11px;line-height:1.15}
-#chantier .ch-filters button{min-height:34px;font-size:11px}
-#chantier .ch-panel>.card,#chantier .ch-panel>.ch-row,#chantier .ch-row{padding:10px 11px;margin-bottom:8px;border-radius:11px}
-#chantier .ch-panel h3{font-size:14px;line-height:1.25;margin:0 0 7px}
-#chantier .ch-panel h2{font-size:19px;margin:3px 0}
-#chantier .ch-panel p{font-size:11px;line-height:1.35;margin:5px 0}
-#chantier .ch-panel .small,#chantier .ch-panel label{font-size:11px;line-height:1.3}
-#chantier .ch-panel .field{margin-bottom:8px}
-#chantier .ch-panel .field input:not([type=range]),#chantier .ch-panel .field select{font-size:12px;min-height:35px;padding:6px 8px}
-#chantier .ch-panel .button{font-size:11px;padding:7px 9px;min-height:33px}
-#chantier .ch-two{gap:8px}
-#chantier .ch-result strong{font-size:21px;margin:4px 0}
-#chantier .ch-rowhead strong{font-size:12px}
-#chantier .ch-track{height:7px}
-#chantier .ch-actions{gap:5px;margin-top:6px}
-#chantier .ch-check input{width:17px;height:17px}
-@media(max-width:380px){.tabs>.tab{font-size:7px;letter-spacing:-.25px}.tabs>.tab>span{font-size:15px}#chantier .ch-tabs button{font-size:10px}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media(max-width:380px){.tabs>.tab{font-size:7px;letter-spacing:-.25px}.tabs>.tab>span{font-size:15px}}
 
 /* V5 : navigation principale en icônes seules */
-.tabs{grid-template-columns:repeat(7,minmax(0,1fr));align-items:stretch;padding:5px 3px calc(5px + env(safe-area-inset-bottom))}
+.tabs{grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;padding:5px 3px calc(5px + env(safe-area-inset-bottom))}
 .tabs>.tab{display:flex;align-items:center;justify-content:center;position:relative;min-width:0;min-height:51px;padding:6px 0;overflow:visible;border-radius:12px;line-height:1}
 .tabs>.tab>span{display:block;font-size:clamp(25px,7vw,34px);line-height:1.1;margin:0}
 .tabs>.tab:focus-visible{outline:3px solid #f59e0b;outline-offset:-3px}
@@ -742,22 +742,13 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 @media(max-width:350px){.tabs>.tab>span{font-size:25px}.tabs>.tab{min-height:47px}}
 
 /* Taille des icônes Chantier */
-#chantier .ch-tabs .ch-icon {
-    font-size: 28px;
-    line-height: 1;
-}
+
 
 /* Taille des textes */
-#chantier .ch-tabs strong {
-    font-size: 13px;
-    font-weight: 700;
-}
+
 
 /* Hauteur des cartes-onglets */
-#chantier .ch-tabs button {
-    min-height: 70px;
-    gap: 5px;
-}
+
 /* Dock inférieur */
 .tabs {
     border-top: 2px solid #ef4444;
@@ -770,242 +761,215 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
     -webkit-backdrop-filter: blur(12px);
 }
 </style>
-  </head>
-  <body>
-    <div class="launch-screen" id="launchScreen" role="status" aria-label="Chargement de ">
-      <div class="launch-content">
-        <h1 class="launch-title">DarFiKhoriba</h1>
-        <p class="launch-subtitle">Suivi de votre projet de construction</p>
-        <div class="construction-window" aria-hidden="true">
-          <div class="construction-track">
-            <span class="construction-icon">📐</span>
-            <span class="construction-icon">🧱</span>
-            <span class="construction-icon">🛠️</span>
-            <span class="construction-icon">🏗️</span>
-            <span class="construction-icon">🚧</span>
-            <span class="construction-icon">👷</span>
-            <span class="construction-icon">🏠</span>
-            <span class="construction-icon">📐</span>
-            <span class="construction-icon">🧱</span>
-            <span class="construction-icon">🛠️</span>
-            <span class="construction-icon">🏗️</span>
-            <span class="construction-icon">🚧</span>
-            <span class="construction-icon">👷</span>
-            <span class="construction-icon">🧱</span>
-            <span class="construction-icon">🏠</span>
-          </div>
-        </div>
-        <div class="launch-progress" aria-hidden="true"><span></span></div>
-        <p class="launch-subtitle2"><br />Hocine & Djamila<br /><br />Khoriba - City - خوريبة</p>
-      </div>
-    </div>
-
-    <main class="app">
-      <header class="top">
-        <div>
-          <div class="arabe2">خوريبة بناء</div>
-          <div class="small muted" id="saveStatus">Saved : jamais</div>
-        </div>
-        <div class="top-actions">
-          <button
-            class="theme-button"
-            id="themeToggle"
-            type="button"
-            aria-label="Basculer mode clair ou sombre"
-          >
+</head>
+<body>
+<div aria-label="Chargement de " class="launch-screen" id="launchScreen" role="status">
+<div class="launch-content">
+<h1 class="launch-title">DarFiKhoriba</h1>
+<p class="launch-subtitle">Suivi de votre projet de construction</p>
+<div aria-hidden="true" class="construction-window">
+<div class="construction-track">
+<span class="construction-icon">📐</span>
+<span class="construction-icon">🧱</span>
+<span class="construction-icon">🛠️</span>
+<span class="construction-icon">🏗️</span>
+<span class="construction-icon">🚧</span>
+<span class="construction-icon">👷</span>
+<span class="construction-icon">🏠</span>
+<span class="construction-icon">📐</span>
+<span class="construction-icon">🧱</span>
+<span class="construction-icon">🛠️</span>
+<span class="construction-icon">🏗️</span>
+<span class="construction-icon">🚧</span>
+<span class="construction-icon">👷</span>
+<span class="construction-icon">🧱</span>
+<span class="construction-icon">🏠</span>
+</div>
+</div>
+<div aria-hidden="true" class="launch-progress"><span></span></div>
+<p class="launch-subtitle2"><br/>Hocine &amp; Djamila<br/><br/>Khoriba - City - خوريبة</p>
+</div>
+</div>
+<main class="app">
+<header class="top">
+<div>
+<div class="arabe2">خوريبة بناء</div>
+<div class="small muted" id="saveStatus">Saved : jamais</div>
+</div>
+<div class="top-actions">
+<button aria-label="Basculer mode clair ou sombre" class="theme-button" id="themeToggle" type="button">
             🌙
           </button>
-          <div class="logo" aria-label="Algérie">🇩🇿</div>
-        </div>
-      </header>
-
-      <section class="page active" id="home">
-        <div class="card hero">
-          <div class="hero-expense-count" aria-label="Nombre total de dépenses">
-            <strong id="homeExpenseCount">0</strong>
-            <span>💰</span>
-          </div>
-          <div class="small muted">TOTAL DES DÉPENSES</div>
-          <div class="big" id="totalDzd">0,000 DZD</div>
-          <div id="totalEur">0,00 €</div>
-        </div>
-        <div class="grid3 mt">
-          <div class="card stat">
+<div aria-label="Algérie" class="logo">🇩🇿</div>
+</div>
+</header>
+<section class="page active" id="home">
+<div class="card hero">
+<div aria-label="Nombre total de dépenses" class="hero-expense-count">
+<strong id="homeExpenseCount">0</strong>
+<span>💰</span>
+</div>
+<div class="small muted">TOTAL DES DÉPENSES</div>
+<div class="big" id="totalDzd">0,000 DZD</div>
+<div id="totalEur">0,00 €</div>
+</div>
+<div class="grid3 mt">
+<div class="card stat">
             🏡
             <div class="small muted">Terrain</div>
-            <strong id="homeTerrain">0,000 DZD</strong>
-          </div>
-          <div class="card stat">
+<strong id="homeTerrain">0,000 DZD</strong>
+</div>
+<div class="card stat">
             🧱
             <div class="small muted">Fournitures</div>
-            <strong id="homeSupplies">0,000 DZD</strong>
-          </div>
-          <div class="card stat">
+<strong id="homeSupplies">0,000 DZD</strong>
+</div>
+<div class="card stat">
             👷
             <div class="small muted">Main-d'œuvre</div>
-            <strong id="homeLabor">0,000 DZD</strong>
-          </div>
-        </div>
-        <div class="section-title">
-          <h2>Dernières dépenses (2)</h2>
-          <button class="button button-soft" type="button" onclick="showPage('expenses')">
+<strong id="homeLabor">0,000 DZD</strong>
+</div>
+</div>
+<div class="section-title">
+<h2>Dernières dépenses (2)</h2>
+<button class="button button-soft" onclick="showPage('expenses')" type="button">
             Tout voir
           </button>
-        </div>
-        <div class="list" id="recentExpenses"></div>
-        <div class="section-title">
-          <h2>Reste à payer</h2>
-          <button class="button button-soft" type="button" onclick="showPage('commitments')">
+</div>
+<div class="list" id="recentExpenses"></div>
+<div class="section-title">
+<h2>Reste à payer</h2>
+<button class="button button-soft" onclick="showPage('commitments')" type="button">
             Détail
           </button>
-        </div>
-        <div class="card grid2">
-          <div>
-            <div class="small muted">Total convenu</div>
-            <strong id="homeDue">0,000 DZD</strong>
-          </div>
-          <div>
-            <div class="small muted">Reste</div>
-            <strong id="homeRemaining">0,000 DZD</strong>
-          </div>
-        </div>
-      </section>
-
-      <section class="page" id="expenses">
-        <div class="section-title">
-          <h2>Dépenses</h2>
-          <strong id="expenseCount">0</strong>
-        </div>
-
-        <div class="toolbar">
-          <input id="search" type="search" placeholder="Rechercher…" />
-
-          <select id="filter" aria-label="Filtrer par catégorie">
-            <option value="">Toutes les catégories</option>
-            <option>Terrain</option>
-            <option>Fournitures</option>
-            <option>Main-d'œuvre</option>
-            <option>Autres</option>
-          </select>
-
-          <select id="expenseSort" aria-label="Trier les dépenses">
-            <option value="date-desc">Plus récent</option>
-            <option value="date-asc">Plus ancien</option>
-            <option value="amount-desc">Montant décroissant</option>
-            <option value="amount-asc">Montant croissant</option>
-          </select>
-        </div>
-
-        <div class="filter-dates">
-          <div>
-            <label for="expenseDateFrom">Du</label>
-            <input id="expenseDateFrom" type="date" />
-          </div>
-          <div>
-            <label for="expenseDateTo">Au</label>
-            <input id="expenseDateTo" type="date" />
-          </div>
-        </div>
-
-        <button class="button button-line wide" id="resetExpenseFilters" type="button">
+</div>
+<div class="card grid2">
+<div>
+<div class="small muted">Total convenu</div>
+<strong id="homeDue">0,000 DZD</strong>
+</div>
+<div>
+<div class="small muted">Reste</div>
+<strong id="homeRemaining">0,000 DZD</strong>
+</div>
+</div>
+</section>
+<section class="page" id="expenses">
+<div class="section-title">
+<h2>Dépenses</h2>
+<strong id="expenseCount">0</strong>
+</div>
+<div class="toolbar">
+<input id="search" placeholder="Rechercher…" type="search"/>
+<select aria-label="Filtrer par catégorie" id="filter">
+<option value="">Toutes les catégories</option>
+<option>Terrain</option>
+<option>Fournitures</option>
+<option>Main-d'œuvre</option>
+<option>Autres</option>
+</select>
+<select aria-label="Trier les dépenses" id="expenseSort">
+<option value="date-desc">Plus récent</option>
+<option value="date-asc">Plus ancien</option>
+<option value="amount-desc">Montant décroissant</option>
+<option value="amount-asc">Montant croissant</option>
+</select>
+</div>
+<div class="filter-dates">
+<div>
+<label for="expenseDateFrom">Du</label>
+<input id="expenseDateFrom" type="date"/>
+</div>
+<div>
+<label for="expenseDateTo">Au</label>
+<input id="expenseDateTo" type="date"/>
+</div>
+</div>
+<button class="button button-line wide" id="resetExpenseFilters" type="button">
           Réinitialiser les filtres
         </button>
-
-        <div class="list mt" id="expenseList"></div>
-      </section>
-
-      <section class="page" id="charts">
-        <div class="section-title"><h2>🔎 Analyse</h2></div>
-        <div class="period-buttons" id="chartPeriodButtons">
-          <button class="period-button active" data-period="all" type="button">Tout</button
-          ><button class="period-button" data-period="30" type="button">30 jours</button
-          ><button class="period-button" data-period="90" type="button">3 mois</button
-          ><button class="period-button" data-period="180" type="button">6 mois</button
-          ><button class="period-button" data-period="365" type="button">1 an</button>
-        </div>
-        <div class="filter-dates">
-          <div><label for="chartDateFrom">Du</label><input id="chartDateFrom" type="date" /></div>
-          <div><label for="chartDateTo">Au</label><input id="chartDateTo" type="date" /></div>
-        </div>
-        <div id="chartPeriodSummary" class="information">Toutes les dépenses</div>
-        <div class="exchange-rate-stats" id="exchangeRateStats" aria-label="Statistiques du taux de change">
-            <div class="exchange-rate-stat rate-min"><span class="rate-icon">📉</span><small>TAUX MIN</small><strong id="exchangeRateMin">—</strong></div>
-            <div class="exchange-rate-stat rate-avg"><span class="rate-icon">⚖️</span><small>TAUX AVG</small><strong id="exchangeRateAvg">—</strong></div>
-            <div class="exchange-rate-stat rate-max"><span class="rate-icon">📈</span><small>TAUX MAX</small><strong id="exchangeRateMax">—</strong></div>
-          </div>
-          <div class="card mt" id="analysisRingCard">
-          <div class="chart-header">
-            <div>
-              <strong>Répartition</strong>
-              <div class="small muted">Part de chaque catégorie</div>
-            </div>
-            <div class="chart-unit">DZD</div>
-          </div>
-          <div class="analysis-ring-layout">
-            <div class="analysis-ring" id="analysisRing">
-              <div class="analysis-ring-center">
-                <strong id="analysisRingTotal">0,000</strong><span>DZD</span>
-              </div>
-            </div>
-            <div class="analysis-legend" id="analysisLegend"></div>
-          </div>
-        </div>
-        <div class="section-title"><h2>📚 Catégories</h2></div>
-        <div class="analysis-category-grid" id="analysisCategoryCards"></div>
-        <div class="card mt" id="analysisSupplyCard"><div class="chart-header"><div><strong>🧱 Fournitures par sous-catégorie</strong><div class="small muted">Ciment, ferraille, ourdis, électricité, etc.</div></div></div><div class="analysis-breakdown" id="analysisSupplyBreakdown"></div></div>
-        <div class="card mt" id="analysisLaborCard"><div class="chart-header"><div><strong>👷 Main-d'œuvre by type</strong><div class="small muted">Maçon, chef de chantier, électricien, plombier, carreleur, etc.</div></div></div><div class="analysis-breakdown" id="analysisLaborBreakdown"></div></div>
-        <div class="card mt" id="analysisMonthlyCard">
-          <div class="chart-header">
-            <div>
-              <strong>💶 Dépenses dans le temps</strong>
-              <div class="small muted">Totaux mensuels, maximum 10 mois</div>
-            </div>
-          </div>
-          <div class="monthly-bars" id="analysisMonthlyBars"></div>
-          <div class="analysis-month-highlight" id="analysisBestMonth">Aucun mois analysé</div>
-        </div>
-        <div class="card mt" id="analysisInsightsCard">
-          <strong>📌 À retenir</strong>
-          <div class="analysis-insights mt" id="analysisInsights"></div>
-        </div>
-      </section>
-
-      <section class="page" id="commitments">
-        <div class="section-title">
-          <h2>Sommes dues</h2>
-          <button class="button button-primary" id="newCommitment" type="button">+ Ajouter</button>
-        </div>
-        <div class="grid3">
-          <div class="card stat">
-            <div class="small muted">Convenu</div>
-            <strong id="dueTotal">0,000 DZD</strong>
-          </div>
-          <div class="card stat">
-            <div class="small muted">Versé</div>
-            <strong id="paidTotal">0,000 DZD</strong>
-          </div>
-          <div class="card stat">
-            <div class="small muted">Reste</div>
-            <strong id="remainingTotal">0,000 DZD</strong>
-          </div>
-        </div>
-        <div class="section-title"><h2>Détail</h2></div>
-                  <div class="due-status-tabs" role="tablist" aria-label="Statut des sommes dues" id="dueStatusTabs">
-            <button class="due-status-tab" type="button" role="tab" data-due-status="start" aria-selected="true" aria-controls="commitmentList" id="due-tab-start"><span aria-hidden="true">🔴</span><strong>À débuter</strong><small id="dueCountStart">0</small></button>
-            <button class="due-status-tab" type="button" role="tab" data-due-status="progress" aria-selected="false" aria-controls="commitmentList" id="due-tab-progress"><span aria-hidden="true">🟠</span><strong>En cours</strong><small id="dueCountProgress">0</small></button>
-            <button class="due-status-tab" type="button" role="tab" data-due-status="done" aria-selected="false" aria-controls="commitmentList" id="due-tab-done"><span aria-hidden="true">🟢</span><strong>Terminé</strong><small id="dueCountDone">0</small></button>
-          </div>
+<div class="list mt" id="expenseList"></div>
+</section>
+<section class="page" id="charts">
+<div class="section-title"><h2>🔎 Analyse</h2></div>
+<div class="period-buttons" id="chartPeriodButtons">
+<button class="period-button active" data-period="all" type="button">Tout</button><button class="period-button" data-period="30" type="button">30 jours</button><button class="period-button" data-period="90" type="button">3 mois</button><button class="period-button" data-period="180" type="button">6 mois</button><button class="period-button" data-period="365" type="button">1 an</button>
+</div>
+<div class="filter-dates">
+<div><label for="chartDateFrom">Du</label><input id="chartDateFrom" type="date"/></div>
+<div><label for="chartDateTo">Au</label><input id="chartDateTo" type="date"/></div>
+</div>
+<div class="information" id="chartPeriodSummary">Toutes les dépenses</div>
+<div aria-label="Statistiques du taux de change" class="exchange-rate-stats" id="exchangeRateStats">
+<div class="exchange-rate-stat rate-min"><span class="rate-icon">📉</span><small>TAUX MIN</small><strong id="exchangeRateMin">—</strong></div>
+<div class="exchange-rate-stat rate-avg"><span class="rate-icon">⚖️</span><small>TAUX AVG</small><strong id="exchangeRateAvg">—</strong></div>
+<div class="exchange-rate-stat rate-max"><span class="rate-icon">📈</span><small>TAUX MAX</small><strong id="exchangeRateMax">—</strong></div>
+</div>
+<div class="card mt" id="analysisRingCard">
+<div class="chart-header">
+<div>
+<strong>Répartition</strong>
+<div class="small muted">Part de chaque catégorie</div>
+</div>
+<div class="chart-unit">DZD</div>
+</div>
+<div class="analysis-ring-layout">
+<div class="analysis-ring" id="analysisRing">
+<div class="analysis-ring-center">
+<strong id="analysisRingTotal">0,000</strong><span>DZD</span>
+</div>
+</div>
+<div class="analysis-legend" id="analysisLegend"></div>
+</div>
+</div>
+<div class="section-title"><h2>📚 Catégories</h2></div>
+<div class="analysis-category-grid" id="analysisCategoryCards"></div>
+<div class="card mt" id="analysisSupplyCard"><div class="chart-header"><div><strong>🧱 Fournitures par sous-catégorie</strong><div class="small muted">Ciment, ferraille, ourdis, électricité, etc.</div></div></div><div class="analysis-breakdown" id="analysisSupplyBreakdown"></div></div>
+<div class="card mt" id="analysisLaborCard"><div class="chart-header"><div><strong>👷 Main-d'œuvre by type</strong><div class="small muted">Maçon, chef de chantier, électricien, plombier, carreleur, etc.</div></div></div><div class="analysis-breakdown" id="analysisLaborBreakdown"></div></div>
+<div class="card mt" id="analysisMonthlyCard">
+<div class="chart-header">
+<div>
+<strong>💶 Dépenses dans le temps</strong>
+<div class="small muted">Totaux mensuels, maximum 10 mois</div>
+</div>
+</div>
+<div class="monthly-bars" id="analysisMonthlyBars"></div>
+<div class="analysis-month-highlight" id="analysisBestMonth">Aucun mois analysé</div>
+</div>
+<div class="card mt" id="analysisInsightsCard">
+<strong>📌 À retenir</strong>
+<div class="analysis-insights mt" id="analysisInsights"></div>
+</div>
+</section>
+<section class="page" id="commitments">
+<div class="section-title">
+<h2>Sommes dues</h2>
+<button class="button button-primary" id="newCommitment" type="button">+ Ajouter</button>
+</div>
+<div class="grid3">
+<div class="card stat">
+<div class="small muted">Convenu</div>
+<strong id="dueTotal">0,000 DZD</strong>
+</div>
+<div class="card stat">
+<div class="small muted">Versé</div>
+<strong id="paidTotal">0,000 DZD</strong>
+</div>
+<div class="card stat">
+<div class="small muted">Reste</div>
+<strong id="remainingTotal">0,000 DZD</strong>
+</div>
+</div>
+<div class="section-title"><h2>Détail</h2></div>
+<div aria-label="Statut des sommes dues" class="due-status-tabs" id="dueStatusTabs" role="tablist">
+<button aria-controls="commitmentList" aria-selected="true" class="due-status-tab" data-due-status="start" id="due-tab-start" role="tab" type="button"><span aria-hidden="true">🔴</span><strong>À débuter</strong><small id="dueCountStart">0</small></button>
+<button aria-controls="commitmentList" aria-selected="false" class="due-status-tab" data-due-status="progress" id="due-tab-progress" role="tab" type="button"><span aria-hidden="true">🟠</span><strong>En cours</strong><small id="dueCountProgress">0</small></button>
+<button aria-controls="commitmentList" aria-selected="false" class="due-status-tab" data-due-status="done" id="due-tab-done" role="tab" type="button"><span aria-hidden="true">🟢</span><strong>Terminé</strong><small id="dueCountDone">0</small></button>
+</div>
 <div class="list" id="commitmentList"></div>
-      </section>
-
-      <section class="page" id="settings">
+</section>
+<section class="page" id="settings">
 <div class="section-title"><h2>Réglages / Suivi</h2></div><div aria-label="Rubriques des réglages" class="settings-subtabs" role="tablist"><button aria-controls="settings-panel-milestones" aria-selected="true" class="settings-subtab" data-settings-tab="milestones" id="settings-tab-milestones" role="tab" type="button"><span aria-hidden="true" class="settings-subtab-icon">🎯</span><span>Les grandes étapes</span></button><button aria-controls="settings-panel-contacts" aria-selected="false" class="settings-subtab" data-settings-tab="contacts" id="settings-tab-contacts" role="tab" type="button"><span aria-hidden="true" class="settings-subtab-icon">☎️</span><span>Contacts Chantier</span></button><button aria-controls="settings-panel-preferences" aria-selected="false" class="settings-subtab" data-settings-tab="preferences" id="settings-tab-preferences" role="tab" type="button"><span aria-hidden="true" class="settings-subtab-icon">⚙️</span><span>Préférences</span></button></div>
-
-
-
-
-
-
 <div aria-labelledby="settings-tab-milestones" class="settings-subpanel" id="settings-panel-milestones" role="tabpanel"><div class="card">
 <div class="section-title" style="margin:0"><h2 style="font-size:16px; vertical-align:middle"><span style="font-size:26px; display:inline-block; vertical-align:middle; margin-right:6px;">🎯</span> Grandes étapes</h2><button class="button button-primary" id="newMilestone" type="button">+ Ajouter</button></div>
 <div class="milestone-table-wrap"><table class="milestone-table"><thead><tr><th>DATE</th><th>FAITS</th><th class="milestone-actions">ACTIONS</th></tr></thead><tbody id="milestoneList"></tbody></table></div>
@@ -1043,177 +1007,113 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
               Tout effacer
             </button>
 </div>
-<input accept=".json,application/json" class="hidden" id="importJsonFile" type="file">
-</input></div></div></section>
-        <section class="page" id="chantier">
- <div class="section-title"><h2>🏗️ Chantier</h2><p>Calculs rapides, avancement et interventions</p></div>
- <div class="ch-tabs" role="tablist" aria-label="Modules Chantier">
-<button type="button" role="tab" data-ch-tab="calc" aria-selected="true">
-  <span class="ch-icon">🧮</span>
-  <strong>Calculateur</strong>
-</button>
+<input accept=".json,application/json" class="hidden" id="importJsonFile" type="file"/>
+</div></div></section>
 
-<button type="button" role="tab" data-ch-tab="works" aria-selected="false">
-  <span class="ch-icon">🏗️</span>
-  <strong>Travaux</strong>
-</button>
-
-<button type="button" role="tab" data-ch-tab="plan" aria-selected="false">
-  <span class="ch-icon">📅</span>
-  <strong>Planning</strong>
-</button>
- </div>
- <div class="ch-panel" data-ch-panel="calc">
-  <div class="card"><h3>🧮 Calculateur de matériaux</h3><p class="small muted">Calcul indépendant des dépenses et du budget.</p>
-   <div class="field"><label for="chMaterial">Matériau</label><select id="chMaterial"><option value="sac">Ciment (sac)</option><option value="pièce">Briques (pièce)</option><option value="kg">Ferraille (kg)</option><option value="m³">Sable / Gravier (m³)</option><option value="m²">Carrelage (m²)</option><option value="L">Peinture (L)</option><option value="unité">Autre (unité)</option></select></div>
-   <div class="ch-two"><div class="field"><label for="chQty">Quantité</label><input id="chQty" type="number" min="0" step="any" value="100"></div><div class="field"><label for="chPrice">Prix / unité (DZD)</label><input id="chPrice" type="number" min="0" step="any" value="0"></div></div>
-   <button type="button" class="button" id="chCalculate">Calculer le coût</button><p class="small" id="chCalcError" role="status"></p>
-  </div><div class="card ch-result" aria-live="polite"><div class="small">💰 Coût total estimé</div><strong id="chTotal">0 DZD</strong><p id="chFormula">100 × 0 DZD</p></div>
- </div>
- <div class="ch-panel" data-ch-panel="works" hidden>
-  <div class="card"><h3>🏗️ Avancement des travaux</h3><div class="ch-two"><div><span class="small muted">Avancement moyen indicatif</span><h2 id="chProgress">0 %</h2></div><div><span class="small muted">Étapes terminées</span><h2 id="chWorkDone">0 / 0</h2></div></div><div class="ch-track"><i id="chProgressBar"></i></div><p class="small muted">Moyenne simple des étapes enregistrées.</p></div>
-  <form id="chWorkForm" class="card"><h3 id="chWorkFormTitle">➕ Nouvelle étape</h3><input type="hidden" id="chWorkId"><div class="field"><label for="chWorkName">Nom des travaux</label><input id="chWorkName" required maxlength="100" placeholder="Ex. Fondations"></div><div class="field"><label for="chWorkPct">Avancement : <span id="chWorkPctLabel">0 %</span></label><input id="chWorkPct" type="range" min="0" max="100" step="5" value="0"></div><div class="ch-actions"><button class="button" type="submit">Enregistrer l'étape</button><button type="button" class="button button-line" id="chWorkCancel" hidden>Annuler</button></div></form>
-  <div id="chWorkList" aria-live="polite"></div>
- </div>
- <div class="ch-panel" data-ch-panel="plan" hidden>
-  <div class="card"><h3>📅 Planning du chantier</h3><div class="ch-two"><div><span class="small muted">À faire</span><h2 id="chTodo">0</h2></div><div><span class="small muted">Terminées</span><h2 id="chDone">0</h2></div></div></div>
-  <form class="card" id="chTaskForm"><h3 id="chTaskFormTitle">➕ Nouvelle intervention</h3><input type="hidden" id="chTaskId"><div class="field"><label for="chTaskName">Travaux prévus</label><input id="chTaskName" required maxlength="100" placeholder="Ex. Livraison des briques"></div><div class="ch-two"><div class="field"><label for="chTaskDate">Date prévue</label><input id="chTaskDate" type="date" required></div><div class="field"><label for="chTaskOwner">Responsable</label><input id="chTaskOwner" maxlength="80" placeholder="Ex. Maçon"></div></div><div class="ch-actions"><button class="button" type="submit">Enregistrer</button><button class="button button-line" type="button" id="chTaskCancel" hidden>Annuler</button></div></form>
-  <div class="ch-tabs ch-filters" role="group" aria-label="Filtrer les interventions"><button type="button" data-ch-filter="todo" aria-pressed="true">À faire</button><button type="button" data-ch-filter="done" aria-pressed="false">Terminées</button><button type="button" data-ch-filter="all" aria-pressed="false">Toutes</button></div>
-  <div id="chTaskList" aria-live="polite"></div>
- </div>
-</section>
-<section class="page" id="photos"><div class="section-title"><h2>🗺️ Plan / Photos</h2></div><div class="card mt" id="plansSection"><div class="section-title" style="margin:0"><h2 style="font-size:16px"><span style="font-size:26px;vertical-align:middle;margin-right:6px">🗺️</span>Plans du chantier</h2><button class="button button-primary" id="addPlan" type="button">+ Ajouter</button></div><div class="photo-status" id="planStatus">Chargement…</div><div class="photo-grid" id="planGrid"></div><input class="hidden" id="planInput" type="file" accept="image/*,application/pdf,.pdf" multiple></div><div class="card mt" id="photoSection"><div class="section-title" style="margin:0"><h2 style="font-size:16px">📸 Photos chantier</h2><button class="button button-primary" type="button" id="addPhoto">+ Ajouter</button></div><div class="photo-status" id="photoStatus">Chargement…</div><div class="photo-grid" id="photoGrid"></div><input class="hidden" id="photoInput" type="file" accept="image/*" multiple></div></section>
-
-      <button
-        class="floating-button"
-        id="addExpense"
-        type="button"
-        aria-label="Ajouter une dépense"
-      >
+<section class="page" id="photos"><div class="section-title"><h2>🗺️ Plan / Photos</h2></div><div class="card mt" id="plansSection"><div class="section-title" style="margin:0"><h2 style="font-size:16px"><span style="font-size:26px;vertical-align:middle;margin-right:6px">🗺️</span>Plans du chantier</h2><button class="button button-primary" id="addPlan" type="button">+ Ajouter</button></div><div class="photo-status" id="planStatus">Chargement…</div><div class="photo-grid" id="planGrid"></div><input accept="image/*,application/pdf,.pdf" class="hidden" id="planInput" multiple="" type="file"/></div><div class="card mt" id="photoSection"><div class="section-title" style="margin:0"><h2 style="font-size:16px">📸 Photos chantier</h2><button class="button button-primary" id="addPhoto" type="button">+ Ajouter</button></div><div class="photo-status" id="photoStatus">Chargement…</div><div class="photo-grid" id="photoGrid"></div><input accept="image/*" class="hidden" id="photoInput" multiple="" type="file"/></div></section>
+<button aria-label="Ajouter une dépense" class="floating-button" id="addExpense" type="button">
         +
       </button>
-      <nav class="tabs">
+<nav class="tabs">
 <button aria-label="Accueil" class="tab active" data-page="home" title="Accueil" type="button"><span aria-hidden="true">🏠</span></button>
 <button aria-label="Dépenses" class="tab" data-page="expenses" title="Dépenses" type="button"><span aria-hidden="true">💰</span></button>
-<button aria-label="Chantier" class="tab" data-page="chantier" title="Chantier" type="button"><span aria-hidden="true">🏗️</span></button>
+
 <button aria-label="Analyse" class="tab" data-page="charts" title="Analyse" type="button"><span aria-hidden="true">📊</span></button>
 <button aria-label="Dûes" class="tab" data-page="commitments" title="Dûes" type="button"><span aria-hidden="true">🤝</span><b aria-label="0 somme due non soldée" class="due-count-badge" id="dueCountBadge">0</b></button>
 <button aria-label="Photos" class="tab" data-page="photos" title="Photos" type="button"><span aria-hidden="true">📸</span></button>
 <button aria-label="Réglages" class="tab" data-page="settings" title="Réglages" type="button"><span aria-hidden="true">⚙️</span></button>
 </nav>
-    </main>
-
-    <div class="modal" id="expenseModal">
-      <form class="sheet" id="expenseForm">
-        <div class="sheet-head">
-          <h2 id="expenseTitle">Ajouter une dépense</h2>
-          <button class="close" id="closeExpense" type="button">×</button>
-        </div>
-        <input id="expenseId" type="hidden" />
-        <div class="field">
-          <label for="expenseDate">Date</label><input id="expenseDate" type="date" required />
-        </div>
-        <div class="grid2">
-          <div class="field">
-            <label for="expenseCategory">Catégorie</label
-            ><select id="expenseCategory">
-              <option>Terrain</option>
-              <option>Fournitures</option>
-              <option>Main-d'œuvre</option>
-              <option>Autres</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="expenseSubcategory">Sous-catégorie</label
-            ><select id="expenseSubcategory"></select>
-          </div>
-        </div>
-        <div class="field">
-          <label for="expenseDescription">Description</label
-          ><input id="expenseDescription" required />
-        </div>
-        <div class="field">
-          <label for="expenseSupplier">Fournisseur / bénéficiaire</label
-          ><input id="expenseSupplier" />
-        </div>
-        <div class="field">
-          <label for="expenseCommitment">Somme due associée</label
-          ><select id="expenseCommitment"></select>
-        </div>
-        <div class="information hidden" id="paymentLimit"></div>
-        <div class="grid2">
-          <div class="field">
-            <label for="expenseAmount">Montant</label
-            ><input id="expenseAmount" type="number" min="0.000001" step="0.000001" required />
-          </div>
-          <div class="field">
-            <label for="expenseCurrency">Devise</label
-            ><select id="expenseCurrency">
-              <option value="DZD">DZD</option>
-              <option value="EUR">EUR</option>
-            </select>
-          </div>
-        </div>
-        <div class="field">
-          <label for="exchangeRate">Taux de conversion</label
-          ><input id="exchangeRate" type="number" min="0.000001" step="0.000001" required />
-        </div>
-        <div class="information" id="conversionInfo">Saisissez le montant et le taux.</div>
-        <div class="field">
-          <label for="expenseComment">Commentaire</label
-          ><textarea id="expenseComment" rows="2"></textarea>
-        </div>
-        <button class="button button-primary wide" type="submit">Enregistrer</button>
-      </form>
-    </div>
-
-    <div class="modal" id="milestoneModal"><form class="sheet" id="milestoneForm"><div class="sheet-head"><h2 id="milestoneTitle">Ajouter un fait marquant</h2><button class="close" id="closeMilestone" type="button">×</button></div><input id="milestoneId" type="hidden" /><div class="field"><label for="milestoneDate">Date</label><input id="milestoneDate" type="date" required /></div><div class="field"><label for="milestoneFact">Fait marquant</label><textarea id="milestoneFact" rows="3" required></textarea></div><button class="button button-primary wide" type="submit">Enregistrer</button></form></div>
-          <div class="modal" id="contactModal"><form class="sheet" id="contactForm"><div class="sheet-head"><h2 id="contactTitle">Ajouter un contact</h2><button class="close" id="closeContact" type="button">×</button></div><input id="contactId" type="hidden" /><div class="field"><label for="contactTrade">Métier</label><select id="contactTrade"><option>Chef de chantier</option><option>Maçon</option><option>Électricien</option><option>Plombier</option><option>Carreleur</option><option>Peintre</option><option>Menuisier</option><option>Fournisseur</option><option>Eaux</option><option>Autre</option></select></div><div class="grid2"><div class="field"><label for="contactLastName">Nom</label><input id="contactLastName" required /></div><div class="field"><label for="contactFirstName">Prénom</label><input id="contactFirstName" required /></div></div><div class="field"><label for="contactPhone">Téléphone</label><input id="contactPhone" type="tel" inputmode="tel" required /></div><div class="field"><label for="contactComment">Commentaire</label><textarea id="contactComment" rows="2"></textarea></div><button class="button button-primary wide" type="submit">Enregistrer</button></form></div>
-      <div class="modal" id="commitmentModal">
-      <form class="sheet" id="commitmentForm">
-        <div class="sheet-head">
-          <h2 id="commitmentTitle">Ajouter une somme due</h2>
-          <button class="close" id="closeCommitment" type="button">×</button>
-        </div>
-        <input id="commitmentId" type="hidden" />
-        <div class="field">
-          <label for="commitmentLabel">Objet</label><input id="commitmentLabel" required />
-        </div>
-        <div class="grid2">
-          <div class="field">
-            <label for="commitmentCategory">Catégorie</label
-            ><select id="commitmentCategory">
-              <option>Terrain</option>
-              <option>Main-d'œuvre</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="commitmentBeneficiary">Bénéficiaire / métier</label
-            ><select id="commitmentBeneficiary"></select>
-          </div>
-        </div>
-        <div class="field hidden" id="customBeneficiaryField">
-          <label for="customBeneficiary">Nom du bénéficiaire</label><input id="customBeneficiary" />
-        </div>
-        <div class="field">
-          <label for="commitmentAmount">Somme totale en DZD</label
-          ><input
-            id="commitmentAmount"
-            type="text"
-            inputmode="decimal"
-            placeholder="Ex. 0,670"
-            required
-          />
-          <div class="small muted mt">Exactement 3 décimales.</div>
-        </div>
-        <div class="field">
-          <label for="commitmentComment">Commentaire</label
-          ><textarea id="commitmentComment" rows="3"></textarea>
-        </div>
-        <button class="button button-primary wide" type="submit">Enregistrer</button>
-      </form>
-    </div>
-
+</main>
+<div class="modal" id="expenseModal">
+<form class="sheet" id="expenseForm">
+<div class="sheet-head">
+<h2 id="expenseTitle">Ajouter une dépense</h2>
+<button class="close" id="closeExpense" type="button">×</button>
+</div>
+<input id="expenseId" type="hidden">
+<div class="field">
+<label for="expenseDate">Date</label><input id="expenseDate" required="" type="date">
+</input></div>
+<div class="grid2">
+<div class="field">
+<label for="expenseCategory">Catégorie</label><select id="expenseCategory">
+<option>Terrain</option>
+<option>Fournitures</option>
+<option>Main-d'œuvre</option>
+<option>Autres</option>
+</select>
+</div>
+<div class="field">
+<label for="expenseSubcategory">Sous-catégorie</label><select id="expenseSubcategory"></select>
+</div>
+</div>
+<div class="field">
+<label for="expenseDescription">Description</label><input id="expenseDescription" required="">
+</input></div>
+<div class="field">
+<label for="expenseSupplier">Fournisseur / bénéficiaire</label><input id="expenseSupplier">
+</input></div>
+<div class="field">
+<label for="expenseCommitment">Somme due associée</label><select id="expenseCommitment"></select>
+</div>
+<div class="information hidden" id="paymentLimit"></div>
+<div class="grid2">
+<div class="field">
+<label for="expenseAmount">Montant</label><input id="expenseAmount" min="0.000001" required="" step="0.000001" type="number">
+</input></div>
+<div class="field">
+<label for="expenseCurrency">Devise</label><select id="expenseCurrency">
+<option value="DZD">DZD</option>
+<option value="EUR">EUR</option>
+</select>
+</div>
+</div>
+<div class="field">
+<label for="exchangeRate">Taux de conversion</label><input id="exchangeRate" min="0.000001" required="" step="0.000001" type="number">
+</input></div>
+<div class="information" id="conversionInfo">Saisissez le montant et le taux.</div>
+<div class="field">
+<label for="expenseComment">Commentaire</label><textarea id="expenseComment" rows="2"></textarea>
+</div>
+<button class="button button-primary wide" type="submit">Enregistrer</button>
+</input></form>
+</div>
+<div class="modal" id="milestoneModal"><form class="sheet" id="milestoneForm"><div class="sheet-head"><h2 id="milestoneTitle">Ajouter un fait marquant</h2><button class="close" id="closeMilestone" type="button">×</button></div><input id="milestoneId" type="hidden"><div class="field"><label for="milestoneDate">Date</label><input id="milestoneDate" required="" type="date"/></div><div class="field"><label for="milestoneFact">Fait marquant</label><textarea id="milestoneFact" required="" rows="3"></textarea></div><button class="button button-primary wide" type="submit">Enregistrer</button></input></form></div>
+<div class="modal" id="contactModal"><form class="sheet" id="contactForm"><div class="sheet-head"><h2 id="contactTitle">Ajouter un contact</h2><button class="close" id="closeContact" type="button">×</button></div><input id="contactId" type="hidden"><div class="field"><label for="contactTrade">Métier</label><select id="contactTrade"><option>Chef de chantier</option><option>Maçon</option><option>Électricien</option><option>Plombier</option><option>Carreleur</option><option>Peintre</option><option>Menuisier</option><option>Fournisseur</option><option>Eaux</option><option>Autre</option></select></div><div class="grid2"><div class="field"><label for="contactLastName">Nom</label><input id="contactLastName" required=""/></div><div class="field"><label for="contactFirstName">Prénom</label><input id="contactFirstName" required=""/></div></div><div class="field"><label for="contactPhone">Téléphone</label><input id="contactPhone" inputmode="tel" required="" type="tel"/></div><div class="field"><label for="contactComment">Commentaire</label><textarea id="contactComment" rows="2"></textarea></div><button class="button button-primary wide" type="submit">Enregistrer</button></input></form></div>
+<div class="modal" id="commitmentModal">
+<form class="sheet" id="commitmentForm">
+<div class="sheet-head">
+<h2 id="commitmentTitle">Ajouter une somme due</h2>
+<button class="close" id="closeCommitment" type="button">×</button>
+</div>
+<input id="commitmentId" type="hidden"/>
+<div class="field">
+<label for="commitmentLabel">Objet</label><input id="commitmentLabel" required=""/>
+</div>
+<div class="grid2">
+<div class="field">
+<label for="commitmentCategory">Catégorie</label><select id="commitmentCategory">
+<option>Terrain</option>
+<option>Main-d'œuvre</option>
+</select>
+</div>
+<div class="field">
+<label for="commitmentBeneficiary">Bénéficiaire / métier</label><select id="commitmentBeneficiary"></select>
+</div>
+</div>
+<div class="field hidden" id="customBeneficiaryField">
+<label for="customBeneficiary">Nom du bénéficiaire</label><input id="customBeneficiary"/>
+</div>
+<div class="field">
+<label for="commitmentAmount">Somme totale en DZD</label><input id="commitmentAmount" inputmode="decimal" placeholder="Ex. 0,670" required="" type="text"/>
+<div class="small muted mt">Exactement 3 décimales.</div>
+</div>
+<div class="field">
+<label for="commitmentComment">Commentaire</label><textarea id="commitmentComment" rows="3"></textarea>
+</div>
+<button class="button button-primary wide" type="submit">Enregistrer</button>
+</form>
+</div>
 <script>
 /* DarFiKhoriba: galerie unifiee, migration non destructive depuis les anciennes bases */
 (()=>{'use strict';
@@ -1243,14 +1143,13 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
 (async()=>{try{await migrate();await Promise.all(kinds.map(render));}catch(e){$('planStatus').textContent='Migration interrompue : '+e.message;$('photoStatus').textContent='Migration interrompue : '+e.message;alert('Migration des fichiers impossible : '+e.message);}})();
 })();
 </script>
-
-    <script>
+<script>
       (() => {
         "use strict";
 
         const STORAGE_KEY = "suivi_maison_v1";
         const SAVE_TIME_KEY = "suivi_maison_last_save";
-        const DEFAULT_STATE = { expenses: [], commitments: [], milestones: [], contacts: [], chantierWorks: [], chantierTasks: [] };
+        const DEFAULT_STATE = { expenses: [], commitments: [], milestones: [], contacts: [] };
         const SUBCATEGORIES = {
           Terrain: ["Achat du terrain", "Notaire", "Bornage", "Autres"],
           Fournitures: [
@@ -1346,8 +1245,6 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
                 commitments: Array.isArray(saved.commitments) ? saved.commitments : [],
                 milestones: Array.isArray(saved.milestones) ? saved.milestones : [],
                 contacts: Array.isArray(saved.contacts) ? saved.contacts : [],
-                chantierWorks: Array.isArray(saved.chantierWorks) ? saved.chantierWorks : [],
-                chantierTasks: Array.isArray(saved.chantierTasks) ? saved.chantierTasks : [],
               };
           } catch (error) {
             console.error(error);
@@ -1366,11 +1263,9 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
         let chartPeriod = "all";
 
         function save() {
-          // Préserver les changements des modules Chantier déjà enregistrés.
-          const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-          if (Array.isArray(current.chantierWorks)) state.chantierWorks = current.chantierWorks;
-          if (Array.isArray(current.chantierTasks)) state.chantierTasks = current.chantierTasks;
-          const date = new Date();
+                      // Conserver les anciennes données Chantier sans les charger dans l'application.
+            const legacy = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+const date = new Date();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           localStorage.setItem(SAVE_TIME_KEY, date.toISOString());
           $("#saveStatus").textContent = `Saved : ${nowDisplay()}`;
@@ -1409,7 +1304,7 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
           if (pageId === "charts")
             requestAnimationFrame(() => {
               drawExpenseChart();
-              drawBars();
+
             });
         }
         window.showPage = showPage;
@@ -1452,9 +1347,7 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
               .join("");
         }
 
-        function updateExpenseFilterOptions() {
-          // Aucun filtre secondaire à alimenter dans la vue simplifiée.
-        }
+        
 
         function status(progress) {
           if (progress <= 0) return { label: "À débuter", cls: "status-start", value: "start" };
@@ -1641,24 +1534,9 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
           return { categories: [...categories, "Total"], points };
         }
 
-        function niceMaximum(value) {
-          if (value <= 0) return 1e6;
-          const magnitude = 10 ** Math.floor(Math.log10(value));
-          const normalized = value / magnitude;
-          return (normalized <= 1 ? 1 : normalized <= 2 ? 2 : normalized <= 5 ? 5 : 10) * magnitude;
-        }
-        function shortDzd(value) {
-          if (value >= 1e9) return `${fmt(value / 1e9, 0)} Md`;
-          if (value >= 1e6) return `${fmt(value / 1e6, 0)} M`;
-          if (value >= 1e3) return `${fmt(value / 1e3, 0)} k`;
-          return fmt(value, 0);
-        }
-        function shortDate(value) {
-          const date = new Date(`${value}T00:00:00`);
-          return Number.isNaN(date.getTime())
-            ? value
-            : date.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" });
-        }
+        
+        
+        
 
         function getAnalysisExpenses() {
           const { from, to } = getChartExpenseRange();
@@ -1778,7 +1656,7 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
           $("#analysisInsights").innerHTML =
             `<div class="analysis-insight"><span>🔥</span><small>Catégorie principale</small><strong>${total ? `${ICONS[top]} ${esc(top)} · ${fmt(topShare, 1)} %` : "—"}</strong></div><div class="analysis-insight"><span>🧾</span><small>Dépense moyenne</small><strong>${dzd(avg)}</strong></div><div class="analysis-insight"><span>🏆</span><small>Plus grosse dépense</small><strong>${largest ? dzd(largest.dzd) : "—"}</strong></div><div class="analysis-insight"><span>📈</span><small>Mois le plus coûteux</small><strong>${bestMonth ? `${esc(monthLabel(bestMonth[0]))} · ${dzd(bestMonth[1])}` : "—"}</strong></div>`;
         }
-        function drawBars() {}
+        
         function renderMilestones(){const rows=[...state.milestones].sort((a,b)=>toIsoDate(b.date).localeCompare(toIsoDate(a.date)));$("#milestoneList").innerHTML=rows.length?rows.map(x=>`<tr><td class="milestone-date">${esc(toDisplayDate(x.date))}</td><td>${esc(x.fact)}</td><td class="milestone-actions"><button class="icon-button" type="button" data-edit-milestone="${x.id}" aria-label="Modifier">✏️</button><button class="icon-button" type="button" data-delete-milestone="${x.id}" aria-label="Supprimer">🗑️</button></td></tr>`).join(""):'<tr><td colspan="3" class="empty">Aucun fait marquant.</td></tr>';}
         function openMilestone(mid=""){ $("#milestoneForm").reset();$("#milestoneId").value="";$("#milestoneDate").value=new Date().toISOString().slice(0,10);$("#milestoneTitle").textContent="Ajouter un fait marquant";if(mid){const x=state.milestones.find(i=>i.id===mid);if(!x)return;$("#milestoneId").value=x.id;$("#milestoneDate").value=toIsoDate(x.date);$("#milestoneFact").value=x.fact;$("#milestoneTitle").textContent="Modifier le fait marquant";}$("#milestoneModal").classList.add("open");}
         function contactIcon(trade){return ({"Chef de chantier":"👷","Maçon":"🧱","Électricien":"⚡","Plombier":"🔧","Carreleur":"◻️","Peintre":"🎨","Menuisier":"🪵","Fournisseur":"📦","Eaux":"💧","Autre":"📇"})[trade]||"📇";}
@@ -1817,7 +1695,7 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
           renderContacts();
           applyAnalysisPreferences();
           drawExpenseChart();
-          drawBars();
+
         }
 
         function openExpense(expenseId = "", commitmentId = "") {
@@ -2123,7 +2001,7 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
           $("#chartDateTo").value = "";
           $$(".period-button").forEach((item) => item.classList.toggle("active", item === button));
           drawExpenseChart();
-          drawBars();
+
         });
         ["chartDateFrom", "chartDateTo"].forEach((idValue) =>
           $(`#${idValue}`).addEventListener("change", () => {
@@ -2132,7 +2010,7 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
               item.classList.toggle("active", item.dataset.period === "all"),
             );
             drawExpenseChart();
-            drawBars();
+
           }),
         );
         $("#expenseCategory").addEventListener("change", () => updateSubs());
@@ -2173,7 +2051,7 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
         });
         $("#newMilestone").addEventListener("click",()=>openMilestone());$("#closeMilestone").addEventListener("click",()=>$("#milestoneModal").classList.remove("open"));$("#milestoneForm").addEventListener("submit",e=>{e.preventDefault();const mid=$("#milestoneId").value,old=state.milestones.find(x=>x.id===mid),obj={id:mid||id(),date:toDisplayDate($("#milestoneDate").value),fact:$("#milestoneFact").value.trim(),createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};state.milestones=old?state.milestones.map(x=>x.id===mid?obj:x):[...state.milestones,obj];save();$("#milestoneModal").classList.remove("open");});$("#milestoneList").addEventListener("click",e=>{const edit=e.target.closest("[data-edit-milestone]")?.dataset.editMilestone,del=e.target.closest("[data-delete-milestone]")?.dataset.deleteMilestone;if(edit)openMilestone(edit);if(del&&confirm("Supprimer ce fait marquant ?")){state.milestones=state.milestones.filter(x=>x.id!==del);save();}});
                 $("#newContact").addEventListener("click",()=>openContact());$("#closeContact").addEventListener("click",()=>$("#contactModal").classList.remove("open"));$("#contactForm").addEventListener("submit",e=>{e.preventDefault();const cid=$("#contactId").value,old=state.contacts.find(x=>x.id===cid),obj={id:cid||id(),trade:$("#contactTrade").value,lastName:$("#contactLastName").value.trim(),firstName:$("#contactFirstName").value.trim(),phone:$("#contactPhone").value.trim(),comment:$("#contactComment").value.trim(),createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};state.contacts=old?state.contacts.map(x=>x.id===cid?obj:x):[...state.contacts,obj];save();$("#contactModal").classList.remove("open");});
-        async function exportJson() {try{const stored=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');state.chantierWorks=Array.isArray(stored.chantierWorks)?stored.chantierWorks:[];state.chantierTasks=Array.isArray(stored.chantierTasks)?stored.chantierTasks:[];const now=new Date(),photos=await window.darfikPhotos.exportPhotos(),plans=await window.darfikPlans.exportPlans();download(`DarFiKhoriba_${now.toISOString().slice(0,16).replace('T','_').replace(':','h')}.json`,JSON.stringify({backupDate:nowDisplay(),backupReason:'export_manuel',expenses:state.expenses,commitments:state.commitments,milestones:state.milestones,contacts:state.contacts,chantierWorks:state.chantierWorks,chantierTasks:state.chantierTasks,photos,plans},null,2),'application/json');}catch(e){alert('Export impossible : '+e.message);}}
+        async function exportJson() {try{const stored=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');const now=new Date(),photos=await window.darfikPhotos.exportPhotos(),plans=await window.darfikPlans.exportPlans();download(`DarFiKhoriba_${now.toISOString().slice(0,16).replace('T','_').replace(':','h')}.json`,JSON.stringify({backupDate:nowDisplay(),backupReason:'export_manuel',expenses:state.expenses,commitments:state.commitments,milestones:state.milestones,contacts:state.contacts,chantierWorks:stored.chantierWorks||[],chantierTasks:stored.chantierTasks||[],photos,plans},null,2),'application/json');}catch(e){alert('Export impossible : '+e.message);}}
           function download(name, text, type) {
           const url = URL.createObjectURL(new Blob([text], { type }));
           const anchor = document.createElement("a");
@@ -2184,7 +2062,7 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
           anchor.remove();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
-        async function createSafetyBackup(reason='securite'){const stored=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');state.chantierWorks=Array.isArray(stored.chantierWorks)?stored.chantierWorks:[];state.chantierTasks=Array.isArray(stored.chantierTasks)?stored.chantierTasks:[];const photos=await window.darfikPhotos.exportPhotos(),plans=await window.darfikPlans.exportPlans();if(!state.expenses.length&&!state.commitments.length&&!state.milestones.length&&!state.contacts.length&&!state.chantierWorks.length&&!state.chantierTasks.length&&!photos.length&&!plans.length)return false;const now=new Date();download(`DarFiKhoriba_${reason}_${now.toISOString().slice(0,19).replace(/:/g,'-')}.json`,JSON.stringify({backupDate:nowDisplay(),backupReason:reason,expenses:state.expenses,commitments:state.commitments,milestones:state.milestones,contacts:state.contacts,chantierWorks:state.chantierWorks,chantierTasks:state.chantierTasks,photos,plans},null,2),'application/json');return true;}
+        async function createSafetyBackup(reason='securite'){const stored=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');const photos=await window.darfikPhotos.exportPhotos(),plans=await window.darfikPlans.exportPlans();if(!state.expenses.length&&!state.commitments.length&&!state.milestones.length&&!state.contacts.length&&!photos.length&&!plans.length)return false;const now=new Date();download(`DarFiKhoriba_${reason}_${now.toISOString().slice(0,19).replace(/:/g,'-')}.json`,JSON.stringify({backupDate:nowDisplay(),backupReason:reason,expenses:state.expenses,commitments:state.commitments,milestones:state.milestones,contacts:state.contacts,chantierWorks:stored.chantierWorks||[],chantierTasks:stored.chantierTasks||[],photos,plans},null,2),'application/json');return true;}
           $("#exportJsonButton").addEventListener("click", exportJson);
         $("#exportCsvButton").addEventListener("click", () => {
           const rows = state.expenses.map((expense) =>
@@ -2224,10 +2102,9 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
             const backupCreated = await createSafetyBackup("avant_import");
               await window.darfikMedia.restoreBoth(imported.photos ?? [], imported.plans ?? []);
             if (backupCreated) await new Promise((resolve) => setTimeout(resolve, 350));
-            state = { expenses: imported.expenses, commitments: imported.commitments, milestones: Array.isArray(imported.milestones) ? imported.milestones : [], contacts: Array.isArray(imported.contacts) ? imported.contacts : [], chantierWorks: Array.isArray(imported.chantierWorks) ? imported.chantierWorks : [], chantierTasks: Array.isArray(imported.chantierTasks) ? imported.chantierTasks : [] };
+            state = { expenses: imported.expenses, commitments: imported.commitments, milestones: Array.isArray(imported.milestones) ? imported.milestones : [], contacts: Array.isArray(imported.contacts) ? imported.contacts : [] };
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             save();
-            window.dispatchEvent(new Event('darfik-chantier-refresh'));
             alert(
               backupCreated
                 ? "Import terminé. La sauvegarde des anciennes données a été téléchargée."
@@ -2241,7 +2118,7 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
           }
         });
         $("#clearDataButton").addEventListener("click", async () => {
-          if (!state.expenses.length && !state.commitments.length && !state.milestones.length && !state.contacts.length && !state.chantierWorks.length && !state.chantierTasks.length) {
+          if (!state.expenses.length && !state.commitments.length && !state.milestones.length && !state.contacts.length ) {
             alert("Il n'y a aucune donnée à effacer.");
             return;
           }
@@ -2281,8 +2158,7 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
         render();
       })();
     </script>
-
-    <script>
+<script>
       (() => {
         const KEY = "darfikhoriba_theme";
         const root = document.documentElement;
@@ -2309,7 +2185,7 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
         button?.addEventListener("click",()=>{const next=root.dataset.theme==="dark"?"light":"dark";localStorage.setItem(MODE_KEY,next);apply(next);document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('active',b.dataset.themeChoice===next));});
       })();
     </script>
-    <script>
+<script>
       (() => {
         "use strict";
         const SOUND_KEY = "darfikhoriba_sounds";
@@ -2400,15 +2276,14 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
         updateSoundControls();
       })();
     </script>
-    <script>
+<script>
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () =>
           navigator.serviceWorker.register("./sw.js").catch(console.error),
         );
       }
     </script>
-
-    <script>
+<script>
       (() => {
         "use strict";
 
@@ -2452,7 +2327,7 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
         window.setTimeout(closeSplash, reduced ? 1000 : 3200);
       })();
     </script>
-  <script>
+<script>
 (()=>{'use strict';
 const root=document.getElementById('settings');if(!root)return;
 const buttons=[...root.querySelectorAll('[data-settings-tab]')];
@@ -2477,31 +2352,6 @@ buttons.forEach((button,index)=>{
 });selectTab('milestones');
 })();
 </script>
-<script>(()=>{'use strict';
-const root=document.getElementById('chantier');if(!root)return;
-const $=id=>root.querySelector('#'+id), $$=sel=>[...root.querySelectorAll(sel)];
-const KEY='suivi_maison_v1', format=n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2}).format(n);
-const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
-function read(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');return d&&typeof d==='object'?d:{}}catch{return {}}}
-function list(key){const value=read()[key];return Array.isArray(value)?value:[]}
-function update(key,value){try{const data=read();data[key]=value;localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem('suivi_maison_last_save',new Date().toISOString());renderAll();return true}catch(error){alert('Enregistrement impossible : '+error.message);return false}}
-function element(tag,text,className){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el}
-$$('[data-ch-tab]').forEach(button=>button.addEventListener('click',()=>{$$('[data-ch-tab]').forEach(b=>b.setAttribute('aria-selected',String(b===button)));$$('[data-ch-panel]').forEach(p=>p.hidden=p.dataset.chPanel!==button.dataset.chTab)}));
-function calc(){const qtyRaw=$('chQty').value.trim(),priceRaw=$('chPrice').value.trim(),qty=Number(qtyRaw),price=Number(priceRaw);if(!qtyRaw||!priceRaw||![qty,price].every(Number.isFinite)||qty<0||price<0||qty>1e9||price>1e12||qty*price>1e15){$('chCalcError').textContent='Saisis une quantité et un prix valides et positifs.';$('chTotal').textContent='Calcul indisponible';$('chFormula').textContent='';return}$('chCalcError').textContent='';$('chTotal').textContent=format(qty*price)+' DZD';$('chFormula').textContent=format(qty)+' '+$('chMaterial').value+' × '+format(price)+' DZD'}
-$('chCalculate').addEventListener('click',calc);$('chMaterial').addEventListener('change',calc);calc();
-function resetWork(){$('chWorkForm').reset();$('chWorkId').value='';$('chWorkPctLabel').textContent='0 %';$('chWorkFormTitle').textContent='➕ Nouvelle étape';$('chWorkCancel').hidden=true}
-$('chWorkCancel').addEventListener('click',resetWork);$('chWorkPct').addEventListener('input',()=>{$('chWorkPctLabel').textContent=$('chWorkPct').value+' %'});
-$('chWorkForm').addEventListener('submit',e=>{e.preventDefault();const name=$('chWorkName').value.trim(),pct=Number($('chWorkPct').value),id=$('chWorkId').value;if(!name||!Number.isFinite(pct))return;const works=list('chantierWorks');const next=id?works.map(w=>w.id===id?{...w,name,pct}:w):[...works,{id:uid(),name,pct}];if(update('chantierWorks',next))resetWork()});
-function renderWorks(){const works=list('chantierWorks'),box=$('chWorkList');box.replaceChildren();const avg=works.length?Math.round(works.reduce((sum,w)=>sum+(Number(w.pct)||0),0)/works.length):0;$('chProgress').textContent=avg+' %';$('chProgressBar').style.width=Math.max(0,Math.min(100,avg))+'%';$('chWorkDone').textContent=works.filter(w=>Number(w.pct)===100).length+' / '+works.length;if(!works.length){box.append(element('div','Aucune étape enregistrée.','card'));return}works.forEach(w=>{const card=element('article',undefined,'card ch-row'),head=element('div',undefined,'ch-rowhead'),name=element('strong',w.name),status=element('span',w.pct===100?'✅ Terminé':w.pct===0?'⚪ À commencer':'🟠 En cours','small'),bar=element('div',undefined,'ch-track'),fill=element('i');fill.style.width=Math.max(0,Math.min(100,Number(w.pct)||0))+'%';bar.append(fill);head.append(name,status);const label=element('p',w.pct+' %','small'),actions=element('div',undefined,'ch-actions'),edit=element('button','✏️ Modifier','button button-line'),del=element('button','🗑️ Supprimer','button button-line');edit.type=del.type='button';edit.addEventListener('click',()=>{$('chWorkId').value=w.id;$('chWorkName').value=w.name;$('chWorkPct').value=w.pct;$('chWorkPctLabel').textContent=w.pct+' %';$('chWorkFormTitle').textContent='Modifier une étape';$('chWorkCancel').hidden=false;$('chWorkForm').scrollIntoView({behavior:'smooth',block:'center'})});del.addEventListener('click',()=>{if(confirm('Supprimer cette étape ?'))update('chantierWorks',list('chantierWorks').filter(x=>x.id!==w.id))});actions.append(edit,del);card.append(head,label,bar,actions);box.append(card)})}
-let taskFilter='todo';function resetTask(){$('chTaskForm').reset();$('chTaskId').value='';$('chTaskFormTitle').textContent='➕ Nouvelle intervention';$('chTaskCancel').hidden=true}
-$('chTaskCancel').addEventListener('click',resetTask);$('chTaskForm').addEventListener('submit',e=>{e.preventDefault();const name=$('chTaskName').value.trim(),date=$('chTaskDate').value,owner=$('chTaskOwner').value.trim(),id=$('chTaskId').value;if(!name||!/^\d{4}-\d{2}-\d{2}$/.test(date))return;const tasks=list('chantierTasks');const next=id?tasks.map(t=>t.id===id?{...t,name,date,owner}:t):[...tasks,{id:uid(),name,date,owner,done:false}];if(update('chantierTasks',next))resetTask()});
-$$('[data-ch-filter]').forEach(button=>button.addEventListener('click',()=>{taskFilter=button.dataset.chFilter;renderTasks()}));
-function renderTasks(){const tasks=list('chantierTasks'),box=$('chTaskList');$('chTodo').textContent=tasks.filter(t=>!t.done).length;$('chDone').textContent=tasks.filter(t=>t.done).length;$$('[data-ch-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.chFilter===taskFilter)));box.replaceChildren();const visible=tasks.filter(t=>taskFilter==='all'||(taskFilter==='done'?t.done:!t.done)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));if(!visible.length){box.append(element('div','Aucune intervention dans cet onglet.','card'));return}visible.forEach(t=>{const card=element('article',undefined,'card ch-row'),row=element('label',undefined,'ch-check'),check=element('input');check.type='checkbox';check.checked=!!t.done;check.setAttribute('aria-label','Marquer terminée : '+t.name);check.addEventListener('change',()=>update('chantierTasks',list('chantierTasks').map(x=>x.id===t.id?{...x,done:check.checked}:x)));const content=element('div'),title=element('strong',t.name),meta=element('p',(t.date||'').split('-').reverse().join('/')+' · '+(t.owner||'Non attribué'),'small muted');if(t.done)title.style.textDecoration='line-through';content.append(title,meta);row.append(check,content);const actions=element('div',undefined,'ch-actions'),edit=element('button','✏️ Modifier','button button-line'),del=element('button','🗑️ Supprimer','button button-line');edit.type=del.type='button';edit.addEventListener('click',()=>{$('chTaskId').value=t.id;$('chTaskName').value=t.name;$('chTaskDate').value=t.date;$('chTaskOwner').value=t.owner||'';$('chTaskFormTitle').textContent='Modifier une intervention';$('chTaskCancel').hidden=false;$('chTaskForm').scrollIntoView({behavior:'smooth',block:'center'})});del.addEventListener('click',()=>{if(confirm('Supprimer cette intervention ?'))update('chantierTasks',list('chantierTasks').filter(x=>x.id!==t.id))});actions.append(edit,del);card.append(row,actions);box.append(card)})}
-function renderAll(){renderWorks();renderTasks()};renderAll();
-// Import et effacement peuvent modifier le stockage sans passer par ce module.
-window.addEventListener('storage',renderAll);window.addEventListener('darfik-chantier-refresh',renderAll);
-const importFile=document.getElementById('importJsonFile');importFile?.addEventListener('change',()=>setTimeout(renderAll,1500));
-})();
-</script>
+
 </body>
 </html>
