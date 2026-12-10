@@ -701,34 +701,12 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 /* Chantier : cartes-onglets compactes */
 
 
-
-
-
-
 /* V4 : six rubriques sur une ligne, même sur téléphone */
 .tabs{grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding-left:2px;padding-right:2px}
 .tabs>.tab{font-size:clamp(7px,1.9vw,9px);padding:5px 0;letter-spacing:-.15px;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .tabs>.tab>span{font-size:clamp(15px,4vw,20px);display:block;margin-bottom:2px}
 .tabs>.tab .due-count-badge{font-size:9px}
 /* V4 : réduire uniquement les cartes internes de Chantier */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 @media(max-width:380px){.tabs>.tab{font-size:7px;letter-spacing:-.25px}.tabs>.tab>span{font-size:15px}}
@@ -741,7 +719,32 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 .tabs>.tab .due-count-badge{position:absolute;top:0;left:50%;transform:translateX(9px);font-size:10px;line-height:1;width:21px;height:21px;min-width:21px;z-index:9}
 @media(max-width:350px){.tabs>.tab>span{font-size:25px}.tabs>.tab{min-height:47px}}
 
-/* À DÉBUTER - ROUGE PASTEL */
+/* ===================================
+   DOCK NAVIGATION DARFIKHORIBA 🇩🇿
+   Dégradé vert - blanc - rouge
+   =================================== */
+      
+.tabs {
+    border-top: none;
+    border-radius: 14px 14px 0 0;
+
+    background-image: linear-gradient(
+        to right,
+        #006233,
+        #FFFFFF,
+        #D21034
+    );
+
+    background-size: 100% 3px;
+    background-position: top;
+    background-repeat: no-repeat;
+
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+}
+      
+/* À DÉBUTER - ROUGE PASTEL
+===========================================================================
+===========================================================================*/
 
 .due-status-tab[data-due-status="start"] {
     background: #FBE5E6;
@@ -810,6 +813,7 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
     font-size: 10px;
     padding: 2px 8px;
 }
+
       
 </style>
 </head>
