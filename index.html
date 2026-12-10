@@ -129,11 +129,6 @@
       .settings-details { display: grid; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
       .settings-detail { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
       .settings-detail strong { text-align: right; font-size: 14px; }
-      .commitment-toolbar { display: flex; width: 100%; align-items: center; gap: 8px; margin-bottom: 12px; }
-      .commitment-toolbar select { flex: 1; padding: 11px 38px 11px 12px; font-size: 14px; font-weight: 700; }
-      .commitment-toolbar .button { flex: 0 0 auto; padding: 11px 12px; font-size: 14px; white-space: nowrap; }
-      .commitment-card.collapsed { padding: 14px; border-color: #bbf7d0; background: #f8fffa; }
-      .commitment-card.collapsed .commitment-collapsible { display: none; }
       .tabs { position: fixed; z-index: 4; bottom: 0; left: 50%; display: grid; width: min(100%, 560px); grid-template-columns: repeat(6, minmax(0, 1fr)); transform: translateX(-50%); border-top: 1px solid var(--line); background: rgba(255, 255, 255, 0.97); padding: 7px 4px calc(7px + env(safe-area-inset-bottom)); }
       .tab { min-width: 0; padding: 6px 1px; overflow: hidden; border: 0; background: transparent; color: var(--muted); font-size: clamp(8px, 2.5vw, 10px); font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
       .tab span { display: block; font-size: 19px; }
@@ -167,8 +162,6 @@
         .stat { padding: 12px 8px; }
         .stat strong { font-size: 15px; }
         .status-badge { padding: 5px 8px; font-size: 11px; }
-        .commitment-toolbar select,
-        .commitment-toolbar .button { font-size: 13px; }
         .chart-container { min-height: 270px; }
         .expense-chart-svg { min-width: 470px; }
         .toolbar { grid-template-columns: minmax(0, 1.25fr) minmax(105px, 0.8fr) minmax(105px, 0.8fr); gap: 6px; }
@@ -180,9 +173,7 @@
         .grid2,
         .grid3,
         .filter-dates,
-        .settings-grid,
-        .commitment-toolbar { display: grid; grid-template-columns: 1fr; }
-        .commitment-toolbar .button { width: 100%; }
+        .settings-grid { display: grid; grid-template-columns: 1fr; }
       }
 
       /* Mode sombre + rubrique active */
@@ -210,7 +201,6 @@
       html[data-theme="dark"] .information { background: #134e4a; color: #ccfbf1; }
       html[data-theme="dark"] .summary-cell { background: #0f172a; }
       html[data-theme="dark"] .settings-notice { background: #431407; color: #fed7aa; }
-      html[data-theme="dark"] .commitment-card.collapsed { background: #10251c; border-color: #166534; }
       html[data-theme="dark"] .bar { background: #263244; }
       html[data-theme="dark"] .chart-container { background: #111827; }
       html[data-theme="dark"] .chart-grid-line { stroke: #334155; }
@@ -697,15 +687,16 @@ html[data-theme="dark"] .milestone-table tbody tr:nth-child(even) {
 
 .photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.photo-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);min-width:0}.photo-card img{width:100%;height:125px;object-fit:cover;display:block}.photo-card p{font-size:12px;margin:7px;overflow-wrap:anywhere}.photo-card button{margin:5px;padding:7px;font-size:12px}.photo-status{font-size:12px;color:var(--muted);margin-top:8px}@media(max-width:350px){.photo-grid{grid-template-columns:1fr}}
 
-/* Sous-onglets de Réglages : cartes compactes, sans défilement vertical des rubriques */
-.settings-subtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 14px}
-.settings-subtab{display:flex;min-width:0;min-height:72px;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:9px 4px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--text);font-size:clamp(10px,2.7vw,13px);font-weight:800;line-height:1.2;text-align:center;overflow-wrap:anywhere}
-.settings-subtab-icon{font-size:22px;line-height:1.1}
-.settings-subtab[aria-selected="true"]{background:#0f766e;color:#fff;border-color:#0f766e;box-shadow:0 4px 12px rgba(15,118,110,.18)}
-.settings-subtab:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+/* Réglages : sous-onglets à cartes */
+.settings-subtabs,.due-status-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 14px}
+.settings-subtab,.due-status-tab{display:flex;min-width:0;min-height:72px;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:9px 4px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--text);font-size:clamp(10px,2.7vw,13px);font-weight:800;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.settings-subtab-icon,.due-status-tab>span{font-size:22px;line-height:1.1}
+.due-status-tab small{font-size:11px;font-weight:900;opacity:.8}
+.settings-subtab[aria-selected="true"],.due-status-tab[aria-selected="true"]{background:#0f766e;color:#fff;border-color:#0f766e;box-shadow:0 4px 12px rgba(15,118,110,.18)}
+.settings-subtab:focus-visible,.due-status-tab:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 .settings-subpanel[hidden]{display:none!important}
 .settings-subpanel>.card:first-child{margin-top:0}
-html[data-theme="dark"] .settings-subtab[aria-selected="true"]{background:#0f766e;color:#fff;border-color:#5eead4}
+html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="dark"] .due-status-tab[aria-selected="true"]{background:#0f766e;color:#fff;border-color:#5eead4}
 </style>
   </head>
   <body>
@@ -927,23 +918,12 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"]{background:#0f766
           </div>
         </div>
         <div class="section-title"><h2>Détail</h2></div>
-        <div class="commitment-toolbar">
-          <select id="commitmentStatusFilter" aria-label="Filtrer les sommes dues par statut">
-            <option value="">Tous les statuts</option>
-            <option value="done">Terminé</option>
-            <option value="progress">En cours</option>
-            <option value="start">À débuter</option>
-          </select>
-          <button
-            class="button button-soft"
-            id="toggleFinishedCommitments"
-            type="button"
-            aria-expanded="true"
-          >
-            Masquer terminées
-          </button>
-        </div>
-        <div class="list" id="commitmentList"></div>
+                  <div class="due-status-tabs" role="tablist" aria-label="Statut des sommes dues" id="dueStatusTabs">
+            <button class="due-status-tab" type="button" role="tab" data-due-status="start" aria-selected="true" aria-controls="commitmentList" id="due-tab-start"><span aria-hidden="true">🔴</span><strong>À débuter</strong><small id="dueCountStart">0</small></button>
+            <button class="due-status-tab" type="button" role="tab" data-due-status="progress" aria-selected="false" aria-controls="commitmentList" id="due-tab-progress"><span aria-hidden="true">🟠</span><strong>En cours</strong><small id="dueCountProgress">0</small></button>
+            <button class="due-status-tab" type="button" role="tab" data-due-status="done" aria-selected="false" aria-controls="commitmentList" id="due-tab-done"><span aria-hidden="true">🟢</span><strong>Terminé</strong><small id="dueCountDone">0</small></button>
+          </div>
+<div class="list" id="commitmentList"></div>
       </section>
 
       <section class="page" id="settings">
@@ -1276,7 +1256,7 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
         $("#saveStatus").textContent=`Saved : ${label}`;
       }
       let state = load();
-        let finishedCommitmentsCollapsed = false;
+        let activeDueStatus = "start";
         let chartResizeTimer;
         let chartPeriod = "all";
 
@@ -1459,34 +1439,28 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
           $("#remainingTotal").textContent = dzd(balance);
           $("#homeDue").textContent = dzd(due);
           $("#homeRemaining").textContent = dzd(balance);
-          const filter = $("#commitmentStatusFilter").value;
-          const priority = { start: 0, progress: 1, done: 2 };
-          const list = state.commitments
-            .filter((item) => {
-              const progress =
-                num(item.amountDzd) > 0
-                  ? Math.max(0, Math.min(100, (paid(item.id) / num(item.amountDzd)) * 100))
-                  : 0;
-              return !filter || status(progress).value === filter;
-            })
-            .map((item, index) => ({
-              item,
-              index,
-              currentStatus: status(
-                num(item.amountDzd) > 0
-                  ? Math.max(0, Math.min(100, (paid(item.id) / num(item.amountDzd)) * 100))
-                  : 0,
-              ),
-            }))
-            .sort(
-              (a, b) =>
-                (priority[a.currentStatus.value] ?? 9) - (priority[b.currentStatus.value] ?? 9) ||
-                a.index - b.index,
-            )
-            .map(({ item }) => item);
+          const counts = {start:0, progress:0, done:0};
+          state.commitments.forEach(item => {
+            const amount = num(item.amountDzd);
+            const progress = amount > 0 ? Math.max(0,Math.min(100,paid(item.id)/amount*100)) : 0;
+            counts[status(progress).value]++;
+          });
+          $("#dueCountStart").textContent = counts.start;
+          $("#dueCountProgress").textContent = counts.progress;
+          $("#dueCountDone").textContent = counts.done;
+          $$("[data-due-status]").forEach(button => {
+            const selected = button.dataset.dueStatus === activeDueStatus;
+            button.setAttribute("aria-selected",String(selected));
+            button.tabIndex = selected ? 0 : -1;
+          });
+          const list = state.commitments.filter(item => {
+            const amount = num(item.amountDzd);
+            const progress = amount > 0 ? Math.max(0, Math.min(100, paid(item.id) / amount * 100)) : 0;
+            return status(progress).value === activeDueStatus;
+          });
           if (!list.length) {
             $("#commitmentList").innerHTML =
-              `<div class="card empty">${state.commitments.length ? "Aucune somme due pour ce statut." : "Aucune somme due."}</div>`;
+              `<div class="card empty">${state.commitments.length ? "Aucune somme due dans cet onglet." : "Aucune somme due."}</div>`;
             updateCommitmentOptions();
             return;
           }
@@ -1500,7 +1474,7 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
               const currentStatus = status(progress);
               const done = progress >= 100;
               const history = payments(item.id);
-              return `<article class="card commitment-card swipe-card status-card-${currentStatus.value} ${done && finishedCommitmentsCollapsed ? "collapsed" : ""}" data-swipe-kind="commitment" data-swipe-id="${item.id}"><div class="commitment-top"><div class="commitment-title"><strong>${item.category === "Terrain" ? "🏡" : "👷"} ${esc(item.label)}</strong><div class="small muted mt">${esc(item.category)} · ${esc(item.beneficiary)}</div></div><span class="status-badge ${currentStatus.cls}">${currentStatus.label}</span></div><div class="commitment-collapsible"><div class="progress-section"><div class="progress-header"><span class="progress-label">Progression des remboursements</span><span class="progress-percentage">${fmt(progress, 1)} %</span></div><div class="bar" style="--progress-color:${color(progress)}"><i style="width:${progress}%"></i></div></div><div class="grid3 mt"><div><div class="small muted">Dû</div><b>${dzd(dueAmount)}</b></div><div><div class="small muted">Versé</div><b>${dzd(paidAmount)}</b></div><div><div class="small muted">Reste</div><b class="remaining-amount">${dzd(balanceAmount)}</b></div></div><div class="row-actions">${done ? "" : `<button data-add-payment="${item.id}">+ Versement</button>`}<button data-toggle-history="${item.id}">Historique (${history.length})</button></div><div id="history-${item.id}" class="history hidden">${history.length ? history.map((expense) => `<div class="payment-row swipe-card" data-swipe-kind="expense" data-swipe-id="${expense.id}"><span>${esc(toDisplayDate(expense.date))}</span><span>${esc(expense.description)}</span><b>${dzd(expense.dzd)}</b></div>`).join("") : '<div class="small muted">Aucun versement.</div>'}</div></div></article>`;
+              return `<article class="card commitment-card swipe-card status-card-${currentStatus.value} " data-swipe-kind="commitment" data-swipe-id="${item.id}"><div class="commitment-top"><div class="commitment-title"><strong>${item.category === "Terrain" ? "🏡" : "👷"} ${esc(item.label)}</strong><div class="small muted mt">${esc(item.category)} · ${esc(item.beneficiary)}</div></div><span class="status-badge ${currentStatus.cls}">${currentStatus.label}</span></div><div class="commitment-collapsible"><div class="progress-section"><div class="progress-header"><span class="progress-label">Progression des remboursements</span><span class="progress-percentage">${fmt(progress, 1)} %</span></div><div class="bar" style="--progress-color:${color(progress)}"><i style="width:${progress}%"></i></div></div><div class="grid3 mt"><div><div class="small muted">Dû</div><b>${dzd(dueAmount)}</b></div><div><div class="small muted">Versé</div><b>${dzd(paidAmount)}</b></div><div><div class="small muted">Reste</div><b class="remaining-amount">${dzd(balanceAmount)}</b></div></div><div class="row-actions">${done ? "" : `<button data-add-payment="${item.id}">+ Versement</button>`}<button data-toggle-history="${item.id}">Historique (${history.length})</button></div><div id="history-${item.id}" class="history hidden">${history.length ? history.map((expense) => `<div class="payment-row swipe-card" data-swipe-kind="expense" data-swipe-id="${expense.id}"><span>${esc(toDisplayDate(expense.date))}</span><span>${esc(expense.description)}</span><b>${dzd(expense.dzd)}</b></div>`).join("") : '<div class="small muted">Aucun versement.</div>'}</div></div></article>`;
             })
             .join("");
           updateCommitmentOptions();
@@ -1887,6 +1861,7 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
           state.commitments = old
             ? state.commitments.map((item) => (item.id === commitmentId ? object : item))
             : [...state.commitments, object];
+          if (!old) activeDueStatus = "start";
           save();
           $("#commitmentModal").classList.remove("open");
         });
@@ -2066,17 +2041,27 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
         $("#closeCommitment").addEventListener("click", () =>
           $("#commitmentModal").classList.remove("open"),
         );
-        $("#commitmentStatusFilter").addEventListener("change", renderCommitments);
-        $("#toggleFinishedCommitments").addEventListener("click", () => {
-          finishedCommitmentsCollapsed = !finishedCommitmentsCollapsed;
-          const button = $("#toggleFinishedCommitments");
-          button.textContent = finishedCommitmentsCollapsed
-            ? "Afficher terminées"
-            : "Masquer terminées";
-          button.setAttribute("aria-expanded", String(!finishedCommitmentsCollapsed));
+        // Onglets des sommes dues : le statut est recalculé depuis les versements.
+        $("#dueStatusTabs").addEventListener("click", event => {
+          const button = event.target.closest("[data-due-status]");
+          if (!button) return;
+          activeDueStatus = button.dataset.dueStatus;
           renderCommitments();
         });
-
+        $("#dueStatusTabs").addEventListener("keydown", event => {
+          const buttons = $$("[data-due-status]");
+          const index = buttons.findIndex(button => button.dataset.dueStatus === activeDueStatus);
+          let next = index;
+          if (event.key === "ArrowRight") next = (index + 1) % buttons.length;
+          else if (event.key === "ArrowLeft") next = (index + buttons.length - 1) % buttons.length;
+          else if (event.key === "Home") next = 0;
+          else if (event.key === "End") next = buttons.length - 1;
+          else return;
+          event.preventDefault();
+          activeDueStatus = buttons[next].dataset.dueStatus;
+          renderCommitments();
+          buttons[next].focus();
+        });
         $("#newMilestone").addEventListener("click",()=>openMilestone());$("#closeMilestone").addEventListener("click",()=>$("#milestoneModal").classList.remove("open"));$("#milestoneForm").addEventListener("submit",e=>{e.preventDefault();const mid=$("#milestoneId").value,old=state.milestones.find(x=>x.id===mid),obj={id:mid||id(),date:toDisplayDate($("#milestoneDate").value),fact:$("#milestoneFact").value.trim(),createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};state.milestones=old?state.milestones.map(x=>x.id===mid?obj:x):[...state.milestones,obj];save();$("#milestoneModal").classList.remove("open");});$("#milestoneList").addEventListener("click",e=>{const edit=e.target.closest("[data-edit-milestone]")?.dataset.editMilestone,del=e.target.closest("[data-delete-milestone]")?.dataset.deleteMilestone;if(edit)openMilestone(edit);if(del&&confirm("Supprimer ce fait marquant ?")){state.milestones=state.milestones.filter(x=>x.id!==del);save();}});
                 $("#newContact").addEventListener("click",()=>openContact());$("#closeContact").addEventListener("click",()=>$("#contactModal").classList.remove("open"));$("#contactForm").addEventListener("submit",e=>{e.preventDefault();const cid=$("#contactId").value,old=state.contacts.find(x=>x.id===cid),obj={id:cid||id(),trade:$("#contactTrade").value,lastName:$("#contactLastName").value.trim(),firstName:$("#contactFirstName").value.trim(),phone:$("#contactPhone").value.trim(),comment:$("#contactComment").value.trim(),createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};state.contacts=old?state.contacts.map(x=>x.id===cid?obj:x):[...state.contacts,obj];save();$("#contactModal").classList.remove("open");});
         async function exportJson() {try{const now=new Date(),photos=await window.darfikPhotos.exportPhotos(),plans=await window.darfikPlans.exportPlans();download(`DarFiKhoriba_${now.toISOString().slice(0,16).replace('T','_').replace(':','h')}.json`,JSON.stringify({backupDate:nowDisplay(),backupReason:'export_manuel',expenses:state.expenses,commitments:state.commitments,milestones:state.milestones,contacts:state.contacts,photos,plans},null,2),'application/json');}catch(e){alert('Export impossible : '+e.message);}}
@@ -2355,19 +2340,16 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
       })();
     </script>
   <script>
-/* Navigation interne des Réglages, sans toucher aux données ni aux formulaires */
 (()=>{'use strict';
 const root=document.getElementById('settings');if(!root)return;
 const buttons=[...root.querySelectorAll('[data-settings-tab]')];
-function selectTab(key,focus=false){
- buttons.forEach(button=>{
-  const active=button.dataset.settingsTab===key;
-  button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;
-  const panel=document.getElementById('settings-panel-'+button.dataset.settingsTab);
-  if(panel)panel.hidden=!active;
-  if(active&&focus)button.focus();
- });
-}
+function selectTab(key,focus=false){buttons.forEach(button=>{
+ const active=button.dataset.settingsTab===key;
+ button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;
+ const panel=document.getElementById('settings-panel-'+button.dataset.settingsTab);
+ if(panel)panel.hidden=!active;
+ if(active&&focus)button.focus();
+});}
 buttons.forEach((button,index)=>{
  button.addEventListener('click',()=>selectTab(button.dataset.settingsTab));
  button.addEventListener('keydown',event=>{
@@ -2379,8 +2361,7 @@ buttons.forEach((button,index)=>{
   else return;
   event.preventDefault();selectTab(buttons[next].dataset.settingsTab,true);
  });
-});
-selectTab('milestones');
+});selectTab('milestones');
 })();
 </script>
 </body>
