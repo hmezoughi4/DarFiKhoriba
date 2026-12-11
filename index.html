@@ -802,7 +802,26 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
     font-size: 16px;
     padding: 2px 8px;
 }
+/* Texte et compteur sur la même ligne */
+.due-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+}
 
+/* Taille du titre */
+.due-label-row strong {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Taille du compteur */
+.due-label-row small {
+    font-size: 12px;
+    font-weight: 800;
+}
       
 </style>
 </head>
@@ -1023,9 +1042,11 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
     aria-controls="commitmentList"
     id="due-tab-start">
 
-    <span aria-hidden="true">☐</span>
-    <strong>À débuter</strong>
-    <small id="dueCountStart">0</small>
+    <span aria-hidden="true">⏳</span>
+    <div class="due-label-row">
+          <strong>À débuter</strong>
+          <small id="dueCountStart">0</small>
+    </div>
   </button>
 
   <!-- EN COURS -->
@@ -1038,9 +1059,11 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
     aria-controls="commitmentList"
     id="due-tab-progress">
 
-    <span aria-hidden="true">◐</span>
-    <strong>En cours</strong>
-    <small id="dueCountProgress">0</small>
+    <span aria-hidden="true">🔄</span>
+    <div class="due-label-row">
+          <strong>En cours</strong>
+          <small id="dueCountProgress">0</small>
+    </div>
   </button>
 
   <!-- TERMINÉ -->
@@ -1053,9 +1076,11 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
     aria-controls="commitmentList"
     id="due-tab-done">
 
-    <span aria-hidden="true">☑</span>
-    <strong>Terminé</strong>
-    <small id="dueCountDone">0</small>
+    <span aria-hidden="true">✅</span>
+    <div class="due-label-row">
+          <strong>Terminé</strong>
+          <small id="dueCountDone">0</small>
+    </div>
   </button>
 
 </div>
