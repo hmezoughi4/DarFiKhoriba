@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 
 <html lang="fr">
-<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
-<meta charset="utf-8"/>
+<head><meta content="Made with AI" name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure"/>
+<meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="#0f766e" name="theme-color"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -841,16 +841,20 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 .ch-alert-summary{padding:10px 12px!important;margin:0 0 8px;border-left:4px solid #eab308}.ch-alert-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.ch-alert-top strong{font-size:14px}.ch-alert-top .button{font-size:11px;padding:6px 8px}.ch-alert-line{font-size:12px;padding:3px 0}.ch-task-status{display:inline-block;padding:2px 7px;border-radius:20px;font-size:11px;font-weight:800}.ch-late{color:#b91c1c;background:#fee2e2}.ch-soon{color:#92400e;background:#fef3c7}.ch-future{color:#1d4ed8;background:#dbeafe}.ch-complete{color:#166534;background:#dcfce7}
 html[data-theme="dark"] .ch-alert-summary{background:#1e293b}
 
-#df-report{display:none}
-#df-report.df-preview{display:block;position:fixed;inset:0;z-index:100001;overflow:auto;background:#f1f5f9;color:#17352b;padding:15px;font:14px Arial,sans-serif}
-#df-report .df-sheet{background:white;max-width:750px;margin:auto;padding:24px;border-radius:12px}
-#df-report .df-controls{display:flex;gap:8px;justify-content:space-between;max-width:750px;margin:0 auto 10px}
-#df-report .df-controls button{background:#0f766e;color:white;border:0;border-radius:8px;padding:12px}
-#df-report h1{color:#006233}#df-report h2{color:#006233;font-size:18px;margin-top:22px}
-#df-report table{width:100%;border-collapse:collapse;font-size:12px}#df-report th,#df-report td{padding:8px;border:1px solid #dbe5e5;text-align:left;overflow-wrap:anywhere}#df-report th{background:#e6f3ec}
-@media print{@page{size:A4;margin:15mm}body>*:not(#df-report){display:none!important}#df-report{display:block!important;position:static!important;overflow:visible!important;padding:0!important;background:white!important}#df-report .df-controls{display:none!important}#df-report .df-sheet{padding:0!important;max-width:none!important}#df-report tr{break-inside:avoid}#df-report thead{display:table-header-group}}
+
+/* Option C : deux méthodes automatiques + mode manuel */
+.settings-subtabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.settings-subtab{font-size:clamp(9px,2.4vw,12px);padding:7px 2px;min-height:72px}
+#settings-panel-calculator .card{padding:12px;margin-bottom:10px}
+#settings-panel-calculator h3{font-size:15px;margin:0 0 8px}
+#settings-panel-calculator label{font-size:12px}
+#settings-panel-calculator input,#settings-panel-calculator select{padding:8px;font-size:13px}
+#settings-panel-calculator .ch-result{background:#0f766e;color:white}
+#settings-panel-calculator .ch-result strong{font-size:23px}
+#chManualProgressField[hidden]{display:none!important}
+#chantier .ch-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
 </style>
-</head>
+</meta></head>
 <body>
 <div aria-label="Chargement de " class="launch-screen" id="launchScreen" role="status">
 <div class="launch-content">
@@ -981,21 +985,19 @@ html[data-theme="dark"] .ch-alert-summary{background:#1e293b}
 </section>
 <section class="page" id="chantier">
 <div class="section-title"><h2>🏗️ Chantier</h2></div>
-<div id="chAlertSummary" class="card ch-alert-summary" aria-live="polite" hidden>
-<div class="ch-alert-top"><strong>🔔 Alertes chantier</strong><button type="button" id="chGoPlanning" class="button button-soft">Voir planning</button></div>
+<div aria-live="polite" class="card ch-alert-summary" hidden="" id="chAlertSummary">
+<div class="ch-alert-top"><strong>🔔 Alertes chantier</strong><button class="button button-soft" id="chGoPlanning" type="button">Voir planning</button></div>
 <div id="chAlertText"></div></div>
-<div class="ch-tabs" role="tablist" aria-label="Modules Chantier">
-<button type="button" role="tab" data-ch-tab="calc" aria-selected="true"><span>🧮</span><strong>Calculateur</strong></button>
-<button type="button" role="tab" data-ch-tab="works" aria-selected="false"><span>🏗️</span><strong>Travaux</strong></button>
-<button type="button" role="tab" data-ch-tab="plan" aria-selected="false"><span>📅</span><strong>Planning</strong></button></div>
-<div class="ch-panel" data-ch-panel="calc"><div class="card"><h3>🧮 Calculateur de matériaux</h3><p class="small muted">Calcul indépendant du budget et des dépenses.</p>
-<div class="field"><label for="chMaterial">Matériau</label><select id="chMaterial"><option value="sac">Ciment (sac)</option><option value="pièce">Briques (pièce)</option><option value="kg">Ferraille (kg)</option><option value="m³">Sable / Gravier (m³)</option><option value="m²">Carrelage (m²)</option><option value="L">Peinture (L)</option><option value="unité">Autre</option></select></div>
-<div class="ch-two"><div class="field"><label for="chQty">Quantité</label><input id="chQty" type="number" min="0" step="any" value="100"></div><div class="field"><label for="chPrice">Prix / unité (DZD)</label><input id="chPrice" type="number" min="0" step="any" value="0"></div></div><button type="button" class="button button-primary wide" id="chCalculate">Calculer le coût</button><p id="chCalcError" class="small" role="status"></p></div><div class="card ch-result" aria-live="polite"><div class="small">Coût total estimé</div><strong id="chTotal">0 DZD</strong><p id="chFormula">100 × 0 DZD</p></div></div>
-<div class="ch-panel" data-ch-panel="works" hidden><div class="card"><h3>🏗️ Avancement des travaux</h3><div class="ch-two"><div><span class="small muted">Avancement moyen indicatif</span><h2 id="chProgress">0 %</h2></div><div><span class="small muted">Étapes terminées</span><h2 id="chWorkDone">0 / 0</h2></div></div><div class="ch-track"><i id="chProgressBar"></i></div></div>
-<form id="chWorkForm" class="card"><h3 id="chWorkFormTitle">➕ Nouvelle étape</h3><input type="hidden" id="chWorkId"><div class="field"><label for="chWorkName">Nom des travaux</label><input id="chWorkName" required maxlength="100" placeholder="Ex. Fondations"></div><div class="field"><label for="chWorkPct">Avancement : <span id="chWorkPctLabel">0 %</span></label><input id="chWorkPct" type="range" min="0" max="100" step="5" value="0"></div><div class="ch-actions"><button class="button button-primary" type="submit">Enregistrer</button><button type="button" class="button button-line" id="chWorkCancel" hidden>Annuler</button></div></form><div id="chWorkList" aria-live="polite"></div></div>
-<div class="ch-panel" data-ch-panel="plan" hidden><div class="card"><h3>📅 Planning du chantier</h3><div class="ch-two"><div><span class="small muted">À faire</span><h2 id="chTodo">0</h2></div><div><span class="small muted">Terminées</span><h2 id="chDone">0</h2></div></div></div>
-<form class="card" id="chTaskForm"><h3 id="chTaskFormTitle">➕ Nouvelle intervention</h3><input type="hidden" id="chTaskId"><div class="field"><label for="chTaskName">Travaux prévus</label><input id="chTaskName" required maxlength="100" placeholder="Ex. Livraison des briques"></div><div class="ch-two"><div class="field"><label for="chTaskDate">Date prévue</label><input id="chTaskDate" type="date" required></div><div class="field"><label for="chTaskOwner">Responsable</label><input id="chTaskOwner" maxlength="80" placeholder="Ex. Maçon"></div></div><div class="ch-actions"><button class="button button-primary" type="submit">Enregistrer</button><button class="button button-line" type="button" id="chTaskCancel" hidden>Annuler</button></div></form>
-<div class="ch-tabs ch-filters" role="group" aria-label="Filtrer les interventions"><button type="button" data-ch-filter="todo" aria-pressed="true">À faire</button><button type="button" data-ch-filter="done" aria-pressed="false">Terminées</button><button type="button" data-ch-filter="all" aria-pressed="false">Toutes</button></div><div id="chTaskList" aria-live="polite"></div></div>
+<div aria-label="Modules Chantier" class="ch-tabs" role="tablist">
+
+<button aria-selected="true" data-ch-tab="works" role="tab" type="button"><span>🏗️</span><strong>Travaux</strong></button>
+<button aria-selected="false" data-ch-tab="plan" role="tab" type="button"><span>📅</span><strong>Planning</strong></button></div>
+
+<div class="ch-panel" data-ch-panel="works"><div class="card"><h3>🏗️ Avancement des travaux</h3><div class="ch-two"><div><span class="small muted">Avancement moyen indicatif</span><h2 id="chProgress">0 %</h2></div><div><span class="small muted">Étapes terminées</span><h2 id="chWorkDone">0 / 0</h2></div></div><div class="ch-track"><i id="chProgressBar"></i></div></div>
+<form class="card" id="chWorkForm"><h3 id="chWorkFormTitle">➕ Nouvelle étape</h3><input id="chWorkId" type="hidden"/><div class="field"><label for="chWorkName">Nom des travaux</label><input id="chWorkName" maxlength="100" placeholder="Ex. Fondations" required=""/></div><div class="field"><label for="chWorkMode">Mode de calcul de l’avancement</label><select id="chWorkMode"><option value="manual">✏️ Manuel</option><option value="simple">🔄 Automatique simple</option><option value="weighted">⚖️ Automatique pondéré</option></select><p class="small muted">En automatique, les interventions associées déterminent le pourcentage.</p></div><div class="field" id="chManualProgressField"><label for="chWorkPct">Avancement : <span id="chWorkPctLabel">0 %</span></label><input id="chWorkPct" max="100" min="0" step="5" type="range" value="0"/></div><div class="ch-actions"><button class="button button-primary" type="submit">Enregistrer</button><button class="button button-line" hidden="" id="chWorkCancel" type="button">Annuler</button></div></form><div aria-live="polite" id="chWorkList"></div></div>
+<div class="ch-panel" data-ch-panel="plan" hidden=""><div class="card"><h3>📅 Planning du chantier</h3><div class="ch-two"><div><span class="small muted">À faire</span><h2 id="chTodo">0</h2></div><div><span class="small muted">Terminées</span><h2 id="chDone">0</h2></div></div></div>
+<form class="card" id="chTaskForm"><h3 id="chTaskFormTitle">➕ Nouvelle intervention</h3><input id="chTaskId" type="hidden"/><div class="field"><label for="chTaskName">Travaux prévus</label><input id="chTaskName" maxlength="100" placeholder="Ex. Livraison des briques" required=""/></div><div class="ch-two"><div class="field"><label for="chTaskDate">Date prévue</label><input id="chTaskDate" required="" type="date"/></div><div class="field"><label for="chTaskOwner">Responsable</label><input id="chTaskOwner" maxlength="80" placeholder="Ex. Maçon"/></div></div><div class="ch-two"><div class="field"><label for="chTaskWork">🏗️ Étape associée</label><select id="chTaskWork"><option value="">Aucune étape</option></select></div><div class="field"><label for="chTaskWeight">⚖️ Importance (points)</label><input id="chTaskWeight" max="10000" min="0.1" step="0.1" type="number" value="1"/></div></div><p class="small muted">En mode pondéré, l’avancement = poids terminés / poids totaux × 100. Les poids sont relatifs et ne doivent pas obligatoirement totaliser 100.</p><div class="ch-actions"><button class="button button-primary" type="submit">Enregistrer</button><button class="button button-line" hidden="" id="chTaskCancel" type="button">Annuler</button></div></form>
+<div aria-label="Filtrer les interventions" class="ch-tabs ch-filters" role="group"><button aria-pressed="true" data-ch-filter="todo" type="button">À faire</button><button aria-pressed="false" data-ch-filter="done" type="button">Terminées</button><button aria-pressed="false" data-ch-filter="all" type="button">Toutes</button></div><div aria-live="polite" id="chTaskList"></div></div>
 </section>
 <section class="page" id="charts">
 <div class="section-title"><h2>🔎 Analyse</h2></div>
@@ -1068,77 +1070,47 @@ html[data-theme="dark"] .ch-alert-summary{background:#1e293b}
 </div>
 </div>
 <div class="section-title">
-  <h2>Détail</h2>
+<h2>Détail</h2>
 </div>
-
-<div class="due-status-tabs"
-     id="dueStatusTabs"
-     role="tablist"
-     aria-label="Statut des sommes dues">
-
-  <!-- À DÉBUTER -->
-  <button
-    class="due-status-tab"
-    type="button"
-    role="tab"
-    data-due-status="start"
-    aria-selected="true"
-    aria-controls="commitmentList"
-    id="due-tab-start">
-
-    <span aria-hidden="true">⏳</span>
-    <div class="due-label-row">
-          <strong>À débuter</strong>
-          <small id="dueCountStart">0</small>
-    </div>
-  </button>
-
-  <!-- EN COURS -->
-  <button
-    class="due-status-tab"
-    type="button"
-    role="tab"
-    data-due-status="progress"
-    aria-selected="false"
-    aria-controls="commitmentList"
-    id="due-tab-progress">
-
-    <span aria-hidden="true">🔄</span>
-    <div class="due-label-row">
-          <strong>En cours</strong>
-          <small id="dueCountProgress">0</small>
-    </div>
-  </button>
-
-  <!-- TERMINÉ -->
-  <button
-    class="due-status-tab"
-    type="button"
-    role="tab"
-    data-due-status="done"
-    aria-selected="false"
-    aria-controls="commitmentList"
-    id="due-tab-done">
-
-    <span aria-hidden="true">✅</span>
-    <div class="due-label-row">
-          <strong>Terminé</strong>
-          <small id="dueCountDone">0</small>
-    </div>
-  </button>
-
+<div aria-label="Statut des sommes dues" class="due-status-tabs" id="dueStatusTabs" role="tablist">
+<!-- À DÉBUTER -->
+<button aria-controls="commitmentList" aria-selected="true" class="due-status-tab" data-due-status="start" id="due-tab-start" role="tab" type="button">
+<span aria-hidden="true">⏳</span>
+<div class="due-label-row">
+<strong>À débuter</strong>
+<small id="dueCountStart">0</small>
+</div>
+</button>
+<!-- EN COURS -->
+<button aria-controls="commitmentList" aria-selected="false" class="due-status-tab" data-due-status="progress" id="due-tab-progress" role="tab" type="button">
+<span aria-hidden="true">🔄</span>
+<div class="due-label-row">
+<strong>En cours</strong>
+<small id="dueCountProgress">0</small>
+</div>
+</button>
+<!-- TERMINÉ -->
+<button aria-controls="commitmentList" aria-selected="false" class="due-status-tab" data-due-status="done" id="due-tab-done" role="tab" type="button">
+<span aria-hidden="true">✅</span>
+<div class="due-label-row">
+<strong>Terminé</strong>
+<small id="dueCountDone">0</small>
+</div>
+</button>
 </div>
 <div class="list" id="commitmentList"></div>
 </section>
 <section class="page" id="settings">
-<div class="section-title"><h2>Réglages / Suivi</h2></div><div aria-label="Rubriques des réglages" class="settings-subtabs" role="tablist"><button aria-controls="settings-panel-milestones" aria-selected="true" class="settings-subtab" data-settings-tab="milestones" id="settings-tab-milestones" role="tab" type="button"><span aria-hidden="true" class="settings-subtab-icon">🎯</span><span>Grandes étapes</span></button><button aria-controls="settings-panel-contacts" aria-selected="false" class="settings-subtab" data-settings-tab="contacts" id="settings-tab-contacts" role="tab" type="button"><span aria-hidden="true" class="settings-subtab-icon">☎️</span><span>Contacts Chantier</span></button><button aria-controls="settings-panel-preferences" aria-selected="false" class="settings-subtab" data-settings-tab="preferences" id="settings-tab-preferences" role="tab" type="button"><span aria-hidden="true" class="settings-subtab-icon">⚙️</span><span>Préférences</span></button></div>
+<div class="section-title"><h2>Réglages / Suivi</h2></div><div aria-label="Rubriques des réglages" class="settings-subtabs" role="tablist"><button aria-controls="settings-panel-milestones" aria-selected="true" class="settings-subtab" data-settings-tab="milestones" id="settings-tab-milestones" role="tab" type="button"><span aria-hidden="true" class="settings-subtab-icon">🎯</span><span>Grandes étapes</span></button><button aria-controls="settings-panel-contacts" aria-selected="false" class="settings-subtab" data-settings-tab="contacts" id="settings-tab-contacts" role="tab" type="button"><span aria-hidden="true" class="settings-subtab-icon">☎️</span><span>Contacts Chantier</span></button><button aria-controls="settings-panel-calculator" aria-selected="false" class="settings-subtab" data-settings-tab="calculator" id="settings-tab-calculator" role="tab" type="button"><span aria-hidden="true" class="settings-subtab-icon">🧮</span><span>Calculateur</span></button><button aria-controls="settings-panel-preferences" aria-selected="false" class="settings-subtab" data-settings-tab="preferences" id="settings-tab-preferences" role="tab" type="button"><span aria-hidden="true" class="settings-subtab-icon">⚙️</span><span>Préférences</span></button></div>
 <div aria-labelledby="settings-tab-milestones" class="settings-subpanel" id="settings-panel-milestones" role="tabpanel"><div class="card">
 <div class="section-title" style="margin:0"><h2 style="font-size:16px; vertical-align:middle"><span style="font-size:26px; display:inline-block; vertical-align:middle; margin-right:6px;">🎯</span> Grandes étapes</h2><button class="button button-primary" id="newMilestone" type="button">+ Ajouter</button></div>
 <div class="milestone-table-wrap"><table class="milestone-table"><thead><tr><th>DATE</th><th>FAITS</th><th class="milestone-actions">ACTIONS</th></tr></thead><tbody id="milestoneList"></tbody></table></div>
 </div></div><div aria-labelledby="settings-tab-contacts" class="settings-subpanel" hidden="" id="settings-panel-contacts" role="tabpanel"><div class="card mt">
 <div class="section-title" style="margin:0"><h2 style="font-size:16px; vertical-align:middle"><span style="font-size:26px; display:inline-block; vertical-align:middle; margin-right:6px;">☎️</span> Contacts chantier</h2><button class="button button-primary" id="newContact" type="button">+ Ajouter</button></div>
 <div class="contact-list" id="contactList"></div>
-</div></div><div aria-labelledby="settings-tab-preferences" class="settings-subpanel" hidden="" id="settings-panel-preferences" role="tabpanel"><div class="card mt">
+</div></div><div aria-labelledby="settings-tab-calculator" class="settings-subpanel" hidden="" id="settings-panel-calculator" role="tabpanel"><div class="card"><h3>🧮 Calculateur de matériaux</h3><p class="small muted">Calcul indépendant du budget et des dépenses.</p>
+<div class="field"><label for="chMaterial">Matériau</label><select id="chMaterial"><option value="sac">Ciment (sac)</option><option value="pièce">Briques (pièce)</option><option value="kg">Ferraille (kg)</option><option value="m³">Sable / Gravier (m³)</option><option value="m²">Carrelage (m²)</option><option value="L">Peinture (L)</option><option value="unité">Autre</option></select></div>
+<div class="ch-two"><div class="field"><label for="chQty">Quantité</label><input id="chQty" min="0" step="any" type="number" value="100"/></div><div class="field"><label for="chPrice">Prix / unité (DZD)</label><input id="chPrice" min="0" step="any" type="number" value="0"/></div></div><button class="button button-primary wide" id="chCalculate" type="button">Calculer le coût</button><p class="small" id="chCalcError" role="status"></p></div><div aria-live="polite" class="card ch-result"><div class="small">Coût total estimé</div><strong id="chTotal">0 DZD</strong><p id="chFormula">100 × 0 DZD</p></div></div><div aria-labelledby="settings-tab-preferences" class="settings-subpanel" hidden="" id="settings-panel-preferences" role="tabpanel"><div class="card mt">
 <div class="settings-title" style="margin-top:0"><h2 style="font-size:16px; vertical-align:middle"><span style="font-size:26px; display:inline-block; vertical-align:middle; margin-right:6px;">📊</span> Préférences Analyse</h2></div>
 <div class="settings-pref-row"><span class="settings-pref-label">Période par défaut</span><div class="settings-choice-bar" id="analysisPeriodChoices"><button class="settings-choice" data-analysis-period="all" type="button">All</button><button class="settings-choice" data-analysis-period="30" type="button">1 mois</button><button class="settings-choice" data-analysis-period="90" type="button">3 mois</button><button class="settings-choice" data-analysis-period="180" type="button">6 mois</button><button class="settings-choice" data-analysis-period="365" type="button">1 an</button></div></div>
 <div class="settings-toggle-list"><div class="settings-toggle-row"><label for="analysisShowRing">Répartition</label><input checked="" class="settings-toggle" id="analysisShowRing" type="checkbox"/></div><div class="settings-toggle-row"><label for="analysisShowSupplies">Fournitures par sous-catégorie</label><input checked="" class="settings-toggle" id="analysisShowSupplies" type="checkbox"/></div><div class="settings-toggle-row"><label for="analysisShowLabor">Main-d'œuvre par type</label><input checked="" class="settings-toggle" id="analysisShowLabor" type="checkbox"/></div><div class="settings-toggle-row"><label for="analysisShowMonthly">Dépenses dans le temps</label><input checked="" class="settings-toggle" id="analysisShowMonthly" type="checkbox"/></div><div class="settings-toggle-row"><label for="analysisShowInsights">À retenir</label><input checked="" class="settings-toggle" id="analysisShowInsights" type="checkbox"/></div></div>
@@ -1151,10 +1123,10 @@ html[data-theme="dark"] .ch-alert-summary{background:#1e293b}
 <div class="settings-detail" style="margin:0"><strong style="text-align:left">🔊 Sons</strong><button aria-pressed="true" class="button button-soft" id="soundToggle" type="button">🔊 On</button></div>
 <div class="field" style="margin:12px 0 0"><label for="soundVolume">Volume <span id="soundVolumeValue">35 %</span></label><input aria-label="Volume des sons" id="soundVolume" max="100" min="0" step="5" type="range" value="35"/></div>
 </div><div class="card mt" id="chAlertPreferences"><h2 style="font-size:16px">🔔 Préférences des alertes Chantier</h2>
-<div class="settings-toggle-row"><label for="chAlertsEnabled">Afficher les alertes</label><input type="checkbox" class="settings-toggle" id="chAlertsEnabled" checked></div>
-<div class="settings-toggle-row"><label for="chAlertsLate">Afficher les retards</label><input type="checkbox" class="settings-toggle" id="chAlertsLate" checked></div>
-<div class="settings-toggle-row"><label for="chAlertsBadge">Pastille sur l’icône 🏗️</label><input type="checkbox" class="settings-toggle" id="chAlertsBadge" checked></div>
-<div class="field mt"><label for="chAlertDays">Prévenir avant une intervention</label><select id="chAlertDays"><option value="0">Le jour même</option><option value="1">1 jour avant</option><option value="3" selected>3 jours avant</option><option value="7">7 jours avant</option><option value="14">14 jours avant</option></select></div>
+<div class="settings-toggle-row"><label for="chAlertsEnabled">Afficher les alertes</label><input checked="" class="settings-toggle" id="chAlertsEnabled" type="checkbox"/></div>
+<div class="settings-toggle-row"><label for="chAlertsLate">Afficher les retards</label><input checked="" class="settings-toggle" id="chAlertsLate" type="checkbox"/></div>
+<div class="settings-toggle-row"><label for="chAlertsBadge">Pastille sur l’icône 🏗️</label><input checked="" class="settings-toggle" id="chAlertsBadge" type="checkbox"/></div>
+<div class="field mt"><label for="chAlertDays">Prévenir avant une intervention</label><select id="chAlertDays"><option value="0">Le jour même</option><option value="1">1 jour avant</option><option selected="" value="3">3 jours avant</option><option value="7">7 jours avant</option><option value="14">14 jours avant</option></select></div>
 <p class="small muted">Alertes locales calculées à l’ouverture de l’application. Pas de notification hors application.</p></div>
 <div class="card mt">
 <strong>Sauvegarde et transfert</strong>
@@ -1165,7 +1137,6 @@ html[data-theme="dark"] .ch-alert-summary{background:#1e293b}
 <button class="button button-line" id="exportJsonButton" type="button">
               Exporter JSON
             </button>
-<button class="button button-primary" id="exportPdfButton" type="button">📄 Rapport PDF</button>
 <button class="button button-line" id="exportCsvButton" type="button">
               Exporter CSV
             </button>
@@ -1176,9 +1147,8 @@ html[data-theme="dark"] .ch-alert-summary{background:#1e293b}
               Tout effacer
             </button>
 </div>
-<input accept=".json,application/json" class="hidden" id="importJsonFile" type="file"/>
-</div></div></section>
-
+<input accept=".json,application/json" class="hidden" id="importJsonFile" type="file">
+</input></div></div></section>
 <section class="page" id="photos"><div class="section-title"><h2>🗺️ Plan / Photos</h2></div><div class="card mt" id="plansSection"><div class="section-title" style="margin:0"><h2 style="font-size:16px"><span style="font-size:26px;vertical-align:middle;margin-right:6px">🗺️</span>Plans du chantier</h2><button class="button button-primary" id="addPlan" type="button">+ Ajouter</button></div><div class="photo-status" id="planStatus">Chargement…</div><div class="photo-grid" id="planGrid"></div><input accept="image/*,application/pdf,.pdf" class="hidden" id="planInput" multiple="" type="file"/></div><div class="card mt" id="photoSection"><div class="section-title" style="margin:0"><h2 style="font-size:16px">📸 Photos chantier</h2><button class="button button-primary" id="addPhoto" type="button">+ Ajouter</button></div><div class="photo-status" id="photoStatus">Chargement…</div><div class="photo-grid" id="photoGrid"></div><input accept="image/*" class="hidden" id="photoInput" multiple="" type="file"/></div></section>
 <button aria-label="Ajouter une dépense" class="floating-button" id="addExpense" type="button">
         +
@@ -1186,8 +1156,7 @@ html[data-theme="dark"] .ch-alert-summary{background:#1e293b}
 <nav class="tabs">
 <button aria-label="Accueil" class="tab active" data-page="home" title="Accueil" type="button"><span aria-hidden="true">🏠</span></button>
 <button aria-label="Dépenses" class="tab" data-page="expenses" title="Dépenses" type="button"><span aria-hidden="true">💰</span></button>
-
-<button aria-label="Chantier" class="tab" data-page="chantier" title="Chantier" type="button"><span aria-hidden="true">🏗️</span><b id="chAlertBadge" class="ch-alert-badge" hidden>0</b></button>
+<button aria-label="Chantier" class="tab" data-page="chantier" title="Chantier" type="button"><span aria-hidden="true">🏗️</span><b class="ch-alert-badge" hidden="" id="chAlertBadge">0</b></button>
 <button aria-label="Analyse" class="tab" data-page="charts" title="Analyse" type="button"><span aria-hidden="true">📊</span></button>
 <button aria-label="Dûes" class="tab" data-page="commitments" title="Dûes" type="button"><span aria-hidden="true">🤝</span><b aria-label="0 somme due non soldée" class="due-count-badge" id="dueCountBadge">0</b></button>
 <button aria-label="Photos" class="tab" data-page="photos" title="Photos" type="button"><span aria-hidden="true">📸</span></button>
@@ -1200,10 +1169,10 @@ html[data-theme="dark"] .ch-alert-summary{background:#1e293b}
 <h2 id="expenseTitle">Ajouter une dépense</h2>
 <button class="close" id="closeExpense" type="button">×</button>
 </div>
-<input id="expenseId" type="hidden">
+<input id="expenseId" type="hidden"/>
 <div class="field">
-<label for="expenseDate">Date</label><input id="expenseDate" required="" type="date">
-</input></div>
+<label for="expenseDate">Date</label><input id="expenseDate" required="" type="date"/>
+</div>
 <div class="grid2">
 <div class="field">
 <label for="expenseCategory">Catégorie</label><select id="expenseCategory">
@@ -1218,19 +1187,19 @@ html[data-theme="dark"] .ch-alert-summary{background:#1e293b}
 </div>
 </div>
 <div class="field">
-<label for="expenseDescription">Description</label><input id="expenseDescription" required="">
-</input></div>
+<label for="expenseDescription">Description</label><input id="expenseDescription" required=""/>
+</div>
 <div class="field">
-<label for="expenseSupplier">Fournisseur / bénéficiaire</label><input id="expenseSupplier">
-</input></div>
+<label for="expenseSupplier">Fournisseur / bénéficiaire</label><input id="expenseSupplier"/>
+</div>
 <div class="field">
 <label for="expenseCommitment">Somme due associée</label><select id="expenseCommitment"></select>
 </div>
 <div class="information hidden" id="paymentLimit"></div>
 <div class="grid2">
 <div class="field">
-<label for="expenseAmount">Montant</label><input id="expenseAmount" min="0.000001" required="" step="0.000001" type="number">
-</input></div>
+<label for="expenseAmount">Montant</label><input id="expenseAmount" min="0.000001" required="" step="0.000001" type="number"/>
+</div>
 <div class="field">
 <label for="expenseCurrency">Devise</label><select id="expenseCurrency">
 <option value="DZD">DZD</option>
@@ -1239,17 +1208,17 @@ html[data-theme="dark"] .ch-alert-summary{background:#1e293b}
 </div>
 </div>
 <div class="field">
-<label for="exchangeRate">Taux de conversion</label><input id="exchangeRate" min="0.000001" required="" step="0.000001" type="number">
-</input></div>
+<label for="exchangeRate">Taux de conversion</label><input id="exchangeRate" min="0.000001" required="" step="0.000001" type="number"/>
+</div>
 <div class="information" id="conversionInfo">Saisissez le montant et le taux.</div>
 <div class="field">
 <label for="expenseComment">Commentaire</label><textarea id="expenseComment" rows="2"></textarea>
 </div>
 <button class="button button-primary wide" type="submit">Enregistrer</button>
-</input></form>
+</form>
 </div>
-<div class="modal" id="milestoneModal"><form class="sheet" id="milestoneForm"><div class="sheet-head"><h2 id="milestoneTitle">Ajouter un fait marquant</h2><button class="close" id="closeMilestone" type="button">×</button></div><input id="milestoneId" type="hidden"><div class="field"><label for="milestoneDate">Date</label><input id="milestoneDate" required="" type="date"/></div><div class="field"><label for="milestoneFact">Fait marquant</label><textarea id="milestoneFact" required="" rows="3"></textarea></div><button class="button button-primary wide" type="submit">Enregistrer</button></input></form></div>
-<div class="modal" id="contactModal"><form class="sheet" id="contactForm"><div class="sheet-head"><h2 id="contactTitle">Ajouter un contact</h2><button class="close" id="closeContact" type="button">×</button></div><input id="contactId" type="hidden"><div class="field"><label for="contactTrade">Métier</label><select id="contactTrade"><option>Chef de chantier</option><option>Maçon</option><option>Électricien</option><option>Plombier</option><option>Carreleur</option><option>Peintre</option><option>Menuisier</option><option>Fournisseur</option><option>Eaux</option><option>Autre</option></select></div><div class="grid2"><div class="field"><label for="contactLastName">Nom</label><input id="contactLastName" required=""/></div><div class="field"><label for="contactFirstName">Prénom</label><input id="contactFirstName" required=""/></div></div><div class="field"><label for="contactPhone">Téléphone</label><input id="contactPhone" inputmode="tel" required="" type="tel"/></div><div class="field"><label for="contactComment">Commentaire</label><textarea id="contactComment" rows="2"></textarea></div><button class="button button-primary wide" type="submit">Enregistrer</button></input></form></div>
+<div class="modal" id="milestoneModal"><form class="sheet" id="milestoneForm"><div class="sheet-head"><h2 id="milestoneTitle">Ajouter un fait marquant</h2><button class="close" id="closeMilestone" type="button">×</button></div><input id="milestoneId" type="hidden"/><div class="field"><label for="milestoneDate">Date</label><input id="milestoneDate" required="" type="date"/></div><div class="field"><label for="milestoneFact">Fait marquant</label><textarea id="milestoneFact" required="" rows="3"></textarea></div><button class="button button-primary wide" type="submit">Enregistrer</button></form></div>
+<div class="modal" id="contactModal"><form class="sheet" id="contactForm"><div class="sheet-head"><h2 id="contactTitle">Ajouter un contact</h2><button class="close" id="closeContact" type="button">×</button></div><input id="contactId" type="hidden"/><div class="field"><label for="contactTrade">Métier</label><select id="contactTrade"><option>Chef de chantier</option><option>Maçon</option><option>Électricien</option><option>Plombier</option><option>Carreleur</option><option>Peintre</option><option>Menuisier</option><option>Fournisseur</option><option>Eaux</option><option>Autre</option></select></div><div class="grid2"><div class="field"><label for="contactLastName">Nom</label><input id="contactLastName" required=""/></div><div class="field"><label for="contactFirstName">Prénom</label><input id="contactFirstName" required=""/></div></div><div class="field"><label for="contactPhone">Téléphone</label><input id="contactPhone" inputmode="tel" required="" type="tel"/></div><div class="field"><label for="contactComment">Commentaire</label><textarea id="contactComment" rows="2"></textarea></div><button class="button button-primary wide" type="submit">Enregistrer</button></form></div>
 <div class="modal" id="commitmentModal">
 <form class="sheet" id="commitmentForm">
 <div class="sheet-head">
@@ -2237,7 +2206,7 @@ const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
           anchor.remove();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
-        async function createSafetyBackup(reason='securite'){const stored=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');const photos=await window.darfikPhotos.exportPhotos(),plans=await window.darfikPlans.exportPlans();if(!state.expenses.length&&!state.commitments.length&&!state.milestones.length&&!state.contacts.length&&!(stored.chantierWorks||[]).length&&!(stored.chantierTasks||[]).length&&!photos.length&&!plans.length)return false;const now=new Date();download(`DarFiKhoriba_${reason}_${now.toISOString().slice(0,19).replace(/:/g,'-')}.json`,JSON.stringify({backupDate:nowDisplay(),backupReason:reason,expenses:state.expenses,commitments:state.commitments,milestones:state.milestones,contacts:state.contacts,chantierWorks:stored.chantierWorks||[],chantierTasks:stored.chantierTasks||[],photos,plans},null,2),'application/json');return true;}
+        async function createSafetyBackup(reason='securite'){const stored=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');const photos=await window.darfikPhotos.exportPhotos(),plans=await window.darfikPlans.exportPlans();if(!state.expenses.length&&!state.commitments.length&&!state.milestones.length&&!state.contacts.length&&!photos.length&&!plans.length)return false;const now=new Date();download(`DarFiKhoriba_${reason}_${now.toISOString().slice(0,19).replace(/:/g,'-')}.json`,JSON.stringify({backupDate:nowDisplay(),backupReason:reason,expenses:state.expenses,commitments:state.commitments,milestones:state.milestones,contacts:state.contacts,chantierWorks:stored.chantierWorks||[],chantierTasks:stored.chantierTasks||[],photos,plans},null,2),'application/json');return true;}
           $("#exportJsonButton").addEventListener("click", exportJson);
         $("#exportCsvButton").addEventListener("click", () => {
           const rows = state.expenses.map((expense) =>
@@ -2277,10 +2246,9 @@ const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
             const backupCreated = await createSafetyBackup("avant_import");
               await window.darfikMedia.restoreBoth(imported.photos ?? [], imported.plans ?? []);
             if (backupCreated) await new Promise((resolve) => setTimeout(resolve, 350));
-            state = { expenses: imported.expenses, commitments: imported.commitments, milestones: Array.isArray(imported.milestones) ? imported.milestones : [], contacts: Array.isArray(imported.contacts) ? imported.contacts : [], chantierWorks: Array.isArray(imported.chantierWorks) ? imported.chantierWorks : [], chantierTasks: Array.isArray(imported.chantierTasks) ? imported.chantierTasks : [] };
+            state = { expenses: imported.expenses, commitments: imported.commitments, milestones: Array.isArray(imported.milestones) ? imported.milestones : [], contacts: Array.isArray(imported.contacts) ? imported.contacts : [] };
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             save();
-            window.dispatchEvent(new Event('storage'));
             alert(
               backupCreated
                 ? "Import terminé. La sauvegarde des anciennes données a été téléchargée."
@@ -2294,7 +2262,7 @@ const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
           }
         });
         $("#clearDataButton").addEventListener("click", async () => {
-          if (!state.expenses.length && !state.commitments.length && !state.milestones.length && !state.contacts.length && !(state.chantierWorks||[]).length && !(state.chantierTasks||[]).length ) {
+          if (!state.expenses.length && !state.commitments.length && !state.milestones.length && !state.contacts.length ) {
             alert("Il n'y a aucune donnée à effacer.");
             return;
           }
@@ -2309,7 +2277,7 @@ const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
           state = structuredClone(DEFAULT_STATE);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           save();
-          window.dispatchEvent(new Event('storage'));
+          window.dispatchEvent(new Event('darfik-chantier-refresh'));
           alert(
             "Toutes les données ont été effacées. La sauvegarde de sécurité a été téléchargée.",
           );
@@ -2528,7 +2496,6 @@ buttons.forEach((button,index)=>{
 });selectTab('milestones');
 })();
 </script>
-
 <script>(()=>{'use strict';
 const root=document.getElementById('chantier');if(!root)return;
 const $=id=>document.getElementById(id), $$=q=>[...document.querySelectorAll(q)];
@@ -2546,39 +2513,39 @@ $$('[data-ch-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.
 $('chGoPlanning').addEventListener('click',()=>showTab('plan'));
 function calc(){const qr=$('chQty').value.trim(),pr=$('chPrice').value.trim(),q=Number(qr),p=Number(pr);if(!qr||!pr||!Number.isFinite(q)||!Number.isFinite(p)||q<0||p<0||q>1e9||p>1e12||q*p>1e15){$('chCalcError').textContent='Saisis une quantité et un prix valides.';$('chTotal').textContent='Calcul indisponible';$('chFormula').textContent='';return}$('chCalcError').textContent='';$('chTotal').textContent=fmt(q*p)+' DZD';$('chFormula').textContent=fmt(q)+' '+$('chMaterial').value+' × '+fmt(p)+' DZD'}
 $('chCalculate').addEventListener('click',calc);$('chMaterial').addEventListener('change',calc);calc();
-function resetWork(){$('chWorkForm').reset();$('chWorkId').value='';$('chWorkPctLabel').textContent='0 %';$('chWorkFormTitle').textContent='➕ Nouvelle étape';$('chWorkCancel').hidden=true}
-$('chWorkCancel').addEventListener('click',resetWork);$('chWorkPct').addEventListener('input',()=>{$('chWorkPctLabel').textContent=$('chWorkPct').value+' %'});
-$('chWorkForm').addEventListener('submit',e=>{e.preventDefault();const name=$('chWorkName').value.trim(),pct=Number($('chWorkPct').value),id=$('chWorkId').value;if(!name)return;const a=list('chantierWorks');if(update('chantierWorks',id?a.map(w=>w.id===id?{...w,name,pct}:w):[...a,{id:uid(),name,pct}]))resetWork()});
-function renderWorks(){const a=list('chantierWorks'),box=$('chWorkList');box.replaceChildren();const avg=a.length?Math.round(a.reduce((s,w)=>s+(Number(w.pct)||0),0)/a.length):0;$('chProgress').textContent=avg+' %';$('chProgressBar').style.width=Math.max(0,Math.min(100,avg))+'%';$('chWorkDone').textContent=a.filter(w=>Number(w.pct)===100).length+' / '+a.length;if(!a.length){box.append(el('div','Aucune étape enregistrée.','card'));return}a.forEach(w=>{const card=el('article',undefined,'card'),head=el('div',undefined,'ch-rowhead'),name=el('strong',w.name),status=el('span',w.pct===100?'✅ Terminé':w.pct===0?'⚪ À commencer':'🟠 En cours','small'),bar=el('div',undefined,'ch-track'),fill=el('i');fill.style.width=Math.max(0,Math.min(100,Number(w.pct)||0))+'%';bar.append(fill);head.append(name,status);const label=el('p',w.pct+' %','small'),actions=el('div',undefined,'ch-actions'),edit=el('button','✏️ Modifier','button button-line'),del=el('button','🗑️ Supprimer','button button-line');edit.type=del.type='button';edit.onclick=()=>{$('chWorkId').value=w.id;$('chWorkName').value=w.name;$('chWorkPct').value=w.pct;$('chWorkPctLabel').textContent=w.pct+' %';$('chWorkFormTitle').textContent='Modifier une étape';$('chWorkCancel').hidden=false;$('chWorkForm').scrollIntoView({behavior:'smooth',block:'center'})};del.onclick=()=>{if(confirm('Supprimer cette étape ?'))update('chantierWorks',list('chantierWorks').filter(x=>x.id!==w.id))};actions.append(edit,del);card.append(head,label,bar,actions);box.append(card)})}
-let filter='todo';function resetTask(){$('chTaskForm').reset();$('chTaskId').value='';$('chTaskFormTitle').textContent='➕ Nouvelle intervention';$('chTaskCancel').hidden=true}
-$('chTaskCancel').addEventListener('click',resetTask);$('chTaskForm').addEventListener('submit',e=>{e.preventDefault();const name=$('chTaskName').value.trim(),date=$('chTaskDate').value,owner=$('chTaskOwner').value.trim(),id=$('chTaskId').value;if(!name||!/^\d{4}-\d{2}-\d{2}$/.test(date))return;const a=list('chantierTasks');if(update('chantierTasks',id?a.map(t=>t.id===id?{...t,name,date,owner}:t):[...a,{id:uid(),name,date,owner,done:false}]))resetTask()});
+function resetWork(){$('chWorkForm').reset();$('chWorkMode').value='manual';syncMode();$('chWorkId').value='';$('chWorkPctLabel').textContent='0 %';$('chWorkFormTitle').textContent='➕ Nouvelle étape';$('chWorkCancel').hidden=true}
+$('chWorkCancel').addEventListener('click',resetWork);$('chWorkMode').addEventListener('change',syncMode);function syncMode(){$('chManualProgressField').hidden=$('chWorkMode').value!=='manual'}$('chWorkPct').addEventListener('input',()=>{$('chWorkPctLabel').textContent=$('chWorkPct').value+' %'});
+$('chWorkForm').addEventListener('submit',e=>{e.preventDefault();const name=$('chWorkName').value.trim(),pct=Number($('chWorkPct').value),mode=$('chWorkMode').value,id=$('chWorkId').value;if(!name)return;const a=list('chantierWorks');if(update('chantierWorks',id?a.map(w=>w.id===id?{...w,name,pct,mode}:w):[...a,{id:uid(),name,pct,mode}]))resetWork()});
+function progressFor(work,tasks){
+ const mode=work.mode||'manual';if(mode==='manual')return Math.max(0,Math.min(100,Number(work.pct)||0));
+ const linked=tasks.filter(t=>t.workId===work.id);if(!linked.length)return 0;
+ if(mode==='simple')return 100*linked.filter(t=>t.done).length/linked.length;
+ const weights=linked.map(t=>Math.max(0,Number(t.weight ?? 1)));const total=weights.reduce((a,b)=>a+b,0);
+ return total>0?100*linked.reduce((sum,t,i)=>sum+(t.done?weights[i]:0),0)/total:0;
+}
+function renderWorks(){const a=list('chantierWorks'),tasks=list('chantierTasks'),box=$('chWorkList');box.replaceChildren();const avg=a.length?Math.round(a.reduce((sum,w)=>sum+progressFor(w,tasks),0)/a.length):0;$('chProgress').textContent=avg+' %';$('chProgressBar').style.width=avg+'%';$('chWorkDone').textContent=a.filter(w=>progressFor(w,tasks)>=99.999).length+' / '+a.length;
+ if(!a.length){box.append(el('div','Aucune étape enregistrée.','card'));return}
+ a.forEach(w=>{const pct=progressFor(w,tasks),linked=tasks.filter(t=>t.workId===w.id),card=el('article',undefined,'card'),head=el('div',undefined,'ch-rowhead'),name=el('strong',w.name),status=el('span',pct>=99.999?'✅ Terminé':pct<=0?'⚪ À commencer':'🟠 En cours','small'),bar=el('div',undefined,'ch-track'),fill=el('i');fill.style.width=pct+'%';bar.append(fill);head.append(name,status);
+ const label=el('p',fmt(pct)+' % · '+(w.mode==='weighted'?'⚖️ Pondéré':w.mode==='simple'?'🔄 Simple':'✏️ Manuel'),'small');
+ const detail=el('p',linked.length+' intervention(s) associée(s), '+linked.filter(t=>t.done).length+' terminée(s)','small muted');
+ const actions=el('div',undefined,'ch-actions'),edit=el('button','✏️ Modifier','button button-line'),del=el('button','🗑️ Supprimer','button button-line');edit.type=del.type='button';
+ edit.onclick=()=>{$('chWorkId').value=w.id;$('chWorkName').value=w.name;$('chWorkMode').value=w.mode||'manual';$('chWorkPct').value=w.pct||0;$('chWorkPctLabel').textContent=(w.pct||0)+' %';syncMode();$('chWorkFormTitle').textContent='Modifier une étape';$('chWorkCancel').hidden=false;$('chWorkForm').scrollIntoView({behavior:'smooth',block:'center'})};
+ del.onclick=()=>{if(!confirm('Supprimer cette étape ? Les interventions associées seront conservées sans étape.'))return;const remaining=list('chantierWorks').filter(x=>x.id!==w.id);if(update('chantierWorks',remaining))update('chantierTasks',list('chantierTasks').map(t=>t.workId===w.id?{...t,workId:''}:t))};actions.append(edit,del);card.append(head,label,bar,detail,actions);box.append(card)})}
+function syncWorkOptions(){const select=$('chTaskWork'),current=select.value;select.replaceChildren();const none=el('option','Aucune étape');none.value='';select.append(none);list('chantierWorks').forEach(w=>{const option=el('option',w.name);option.value=w.id;select.append(option)});select.value=[...select.options].some(o=>o.value===current)?current:''}
+let filter='todo';function resetTask(){$('chTaskForm').reset();$('chTaskId').value='';syncWorkOptions();$('chTaskFormTitle').textContent='➕ Nouvelle intervention';$('chTaskCancel').hidden=true}
+$('chTaskCancel').addEventListener('click',resetTask);$('chTaskForm').addEventListener('submit',e=>{e.preventDefault();const name=$('chTaskName').value.trim(),date=$('chTaskDate').value,owner=$('chTaskOwner').value.trim(),workId=$('chTaskWork').value,weight=Number($('chTaskWeight').value),id=$('chTaskId').value;if(!name||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(weight)||weight<=0||weight>10000){alert('Renseigne une date et un poids strictement positif.');return;}const a=list('chantierTasks');if(update('chantierTasks',id?a.map(t=>t.id===id?{...t,name,date,owner,workId,weight}:t):[...a,{id:uid(),name,date,owner,workId,weight,done:false}]))resetTask()});
 $$('[data-ch-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.chFilter;renderTasks()});
 function daysUntil(date){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(date)))return null;const d=new Date(date+'T12:00:00'),today=new Date();today.setHours(12,0,0,0);return Math.round((d-today)/86400000)}
 function taskStatus(t){if(t.done)return {label:'✅ Terminé',cls:'ch-complete',type:'done'};const d=daysUntil(t.date);if(d===null)return {label:'Date invalide',cls:'ch-future',type:'future'};if(d<0)return {label:'🔴 '+(-d)+' j de retard',cls:'ch-late',type:'late'};if(d<=prefs().days)return {label:d===0?'🟠 Aujourd’hui':d===1?'🟠 Demain':'🟠 Dans '+d+' jours',cls:'ch-soon',type:'soon'};return {label:'🔵 À venir',cls:'ch-future',type:'future'}}
-function renderTasks(){const a=list('chantierTasks'),box=$('chTaskList');$('chTodo').textContent=a.filter(t=>!t.done).length;$('chDone').textContent=a.filter(t=>t.done).length;$$('[data-ch-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.chFilter===filter)));box.replaceChildren();const visible=a.filter(t=>filter==='all'||(filter==='done'?t.done:!t.done)).sort((x,y)=>String(x.date).localeCompare(String(y.date)));if(!visible.length){box.append(el('div','Aucune intervention dans cet onglet.','card'));return}visible.forEach(t=>{const card=el('article',undefined,'card'),row=el('label',undefined,'ch-check'),check=el('input');check.type='checkbox';check.checked=!!t.done;check.setAttribute('aria-label','Terminer '+t.name);check.onchange=()=>update('chantierTasks',list('chantierTasks').map(x=>x.id===t.id?{...x,done:check.checked}:x));const content=el('div'),title=el('strong',t.name),meta=el('p',(t.date||'').split('-').reverse().join('/')+' · '+(t.owner||'Non attribué'),'small muted'),st=taskStatus(t),status=el('span',st.label,'ch-task-status '+st.cls);if(t.done)title.style.textDecoration='line-through';content.append(title,meta,status);row.append(check,content);const actions=el('div',undefined,'ch-actions'),edit=el('button','✏️ Modifier','button button-line'),del=el('button','🗑️ Supprimer','button button-line');edit.type=del.type='button';edit.onclick=()=>{$('chTaskId').value=t.id;$('chTaskName').value=t.name;$('chTaskDate').value=t.date;$('chTaskOwner').value=t.owner||'';$('chTaskFormTitle').textContent='Modifier une intervention';$('chTaskCancel').hidden=false;$('chTaskForm').scrollIntoView({behavior:'smooth',block:'center'})};del.onclick=()=>{if(confirm('Supprimer cette intervention ?'))update('chantierTasks',list('chantierTasks').filter(x=>x.id!==t.id))};actions.append(edit,del);card.append(row,actions);box.append(card)})}
+function renderTasks(){const a=list('chantierTasks'),box=$('chTaskList');$('chTodo').textContent=a.filter(t=>!t.done).length;$('chDone').textContent=a.filter(t=>t.done).length;$$('[data-ch-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.chFilter===filter)));box.replaceChildren();const visible=a.filter(t=>filter==='all'||(filter==='done'?t.done:!t.done)).sort((x,y)=>String(x.date).localeCompare(String(y.date)));if(!visible.length){box.append(el('div','Aucune intervention dans cet onglet.','card'));return}visible.forEach(t=>{const card=el('article',undefined,'card'),row=el('label',undefined,'ch-check'),check=el('input');check.type='checkbox';check.checked=!!t.done;check.setAttribute('aria-label','Terminer '+t.name);check.onchange=()=>update('chantierTasks',list('chantierTasks').map(x=>x.id===t.id?{...x,done:check.checked}:x));const content=el('div'),title=el('strong',t.name),meta=el('p',(t.date||'').split('-').reverse().join('/')+' · '+(t.owner||'Non attribué'),'small muted'),st=taskStatus(t),status=el('span',st.label,'ch-task-status '+st.cls);if(t.done)title.style.textDecoration='line-through';const linked=list('chantierWorks').find(w=>w.id===t.workId);const info=el('p',(linked?'🏗️ '+linked.name+' · ':'')+'Poids : '+fmt(Number(t.weight)||1),'small muted');content.append(title,meta,info,status);row.append(check,content);const actions=el('div',undefined,'ch-actions'),edit=el('button','✏️ Modifier','button button-line'),del=el('button','🗑️ Supprimer','button button-line');edit.type=del.type='button';edit.onclick=()=>{$('chTaskId').value=t.id;$('chTaskName').value=t.name;$('chTaskDate').value=t.date;$('chTaskOwner').value=t.owner||'';syncWorkOptions();$('chTaskWork').value=t.workId||'';$('chTaskWeight').value=t.weight||1;$('chTaskFormTitle').textContent='Modifier une intervention';$('chTaskCancel').hidden=false;$('chTaskForm').scrollIntoView({behavior:'smooth',block:'center'})};del.onclick=()=>{if(confirm('Supprimer cette intervention ?'))update('chantierTasks',list('chantierTasks').filter(x=>x.id!==t.id))};actions.append(edit,del);card.append(row,actions);box.append(card)})}
 function renderAlerts(){const p=prefs(),a=list('chantierTasks').filter(t=>!t.done),late=a.filter(t=>taskStatus(t).type==='late'),soon=a.filter(t=>taskStatus(t).type==='soon');const visibleLate=p.late?late:[],count=visibleLate.length+soon.length;const badge=$('chAlertBadge');badge.hidden=!p.enabled||!p.badge||count===0;badge.textContent=count>99?'99+':String(count);badge.setAttribute('aria-label',count+' alertes chantier');const panel=$('chAlertSummary');panel.hidden=!p.enabled||count===0;const box=$('chAlertText');box.replaceChildren();if(!panel.hidden){if(visibleLate.length)box.append(el('div','🔴 '+visibleLate.length+' intervention(s) en retard','ch-alert-line'));if(soon.length)box.append(el('div','🟠 '+soon.length+' intervention(s) dans les '+p.days+' prochains jours','ch-alert-line'));const names=[...visibleLate,...soon].slice(0,3);names.forEach(t=>box.append(el('div','• '+t.name+' : '+taskStatus(t).label,'ch-alert-line')))}}
 const settings=[['chAlertsEnabled','enabled'],['chAlertsLate','late'],['chAlertsBadge','badge'],['chAlertDays','days']];function savePref(){const p={};settings.forEach(([id,key])=>{const e=$(id);p[key]=e.type==='checkbox'?e.checked:Number(e.value)});localStorage.setItem(PREF,JSON.stringify(p));renderAll()}
 settings.forEach(([id,key])=>{const e=$(id);e[e.type==='checkbox'?'checked':'value']=prefs()[key];e.addEventListener('change',savePref)});
-function renderAll(){renderWorks();renderTasks();renderAlerts()}renderAll();
+function renderAll(){renderWorks();renderTasks();renderAlerts();syncWorkOptions()}syncMode();renderAll();
 window.addEventListener('storage',renderAll);window.addEventListener('focus',renderAll);document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderAll()});
 // Réinitialisation / import JSON dans l'application principale.
 $('importJsonFile')?.addEventListener('change',()=>setTimeout(renderAll,1200));
 })();
 </script>
-<div id="df-report" aria-hidden="true"></div><script>
-(()=>{'use strict';const button=document.getElementById('exportPdfButton'),panel=document.getElementById('df-report');if(!button||!panel)return;
-const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const num=x=>new Intl.NumberFormat('fr-FR').format(Math.round(Number(x)||0));
-const table=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
-function close(){panel.classList.remove('df-preview');panel.innerHTML='';document.body.style.overflow=''}
-button.addEventListener('click',()=>{try{const data=JSON.parse(localStorage.getItem('suivi_maison_v1')||'{}');const expenses=Array.isArray(data.expenses)?data.expenses:[],commitments=Array.isArray(data.commitments)?data.commitments:[],works=Array.isArray(data.chantierWorks)?data.chantierWorks:[],tasks=Array.isArray(data.chantierTasks)?data.chantierTasks:[];
-const total=expenses.reduce((a,e)=>a+(Number(e.dzd)||0),0);let html='<h1>DarFiKhoriba 🇩🇿</h1><p>Rapport de chantier · '+esc(new Date().toLocaleDateString('fr-FR'))+'</p><h2>Bilan financier</h2><p>Dépenses totales : <strong>'+num(total)+' DZD</strong></p>';
-html+='<h2>Dépenses récentes</h2>'+table(['Date','Description','DZD'],expenses.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,25).map(e=>[e.date,e.description,num(e.dzd)]));
-html+='<h2>Sommes dues</h2>'+table(['Objet','Convenu','Versé'],commitments.map(c=>[c.label,num(c.amountDzd),num(expenses.filter(e=>e.commitmentId===c.id).reduce((a,e)=>a+(Number(e.dzd)||0),0))]));
-html+='<h2>Travaux</h2>'+table(['Étape','Avancement'],works.map(w=>[w.name,w.pct+' %']));
-html+='<h2>Planning</h2>'+table(['Date','Intervention','Statut'],tasks.map(t=>[t.date,t.name,t.done?'Terminé':'À faire']));
-html+='<p style="font-size:11px">Rapport local. Les photos ne sont pas intégrées.</p>';
-panel.innerHTML='<div class="df-controls"><button type="button" id="dfClose">✕ Fermer</button><button type="button" id="dfPrint">📄 Imprimer / PDF</button></div><div class="df-sheet">'+html+'</div>';panel.classList.add('df-preview');document.body.style.overflow='hidden';document.getElementById('dfClose').onclick=close;document.getElementById('dfPrint').onclick=()=>window.print()}catch(e){alert('Rapport indisponible : '+e.message)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('df-preview'))close()});})();
-</script></body>
+</body>
 </html>
