@@ -719,24 +719,16 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 .tabs>.tab .due-count-badge{position:absolute;top:0;left:50%;transform:translateX(9px);font-size:10px;line-height:1;width:21px;height:21px;min-width:21px;z-index:9}
 @media(max-width:350px){.tabs>.tab>span{font-size:25px}.tabs>.tab{min-height:47px}}
 
-/* ===================================
-   DOCK NAVIGATION DARFIKHORIBA 🇩🇿
-   Dégradé vert - blanc - rouge
-   =================================== */
-
+/* Dock inférieur */
 .tabs {
-    border-top: 3px solid transparent;
+    border-top: 3px solid #ef4444;
+    border-radius: 16px 16px 0 0;
 
-    border-image: linear-gradient(
-        to right,
-        #006233 0%,
-        #008C45 25%,
-        #FFFFFF 50%,
-        #EF4444 75%,
-        #D21034 100%
-    ) 1;
+    box-shadow:
+        0 -4px 15px rgba(0, 0, 0, 0.18);
 
-    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
       
 /* À DÉBUTER - ROUGE PASTEL
