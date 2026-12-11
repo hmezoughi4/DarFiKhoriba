@@ -823,6 +823,32 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
     font-weight: 800;
 }
       
+
+/* Rapport imprimable A4 : indépendant des écrans de l'application */
+#df-report{display:none}
+@media print{
+ @page{size:A4;margin:14mm 13mm}
+ html,body{width:auto!important;max-width:none!important;overflow:visible!important;background:white!important;color:#172b3a!important}
+ body>*:not(#df-report){display:none!important}
+ #df-report{display:block!important;font:10pt/1.45 Arial,sans-serif;color:#172b3a;background:white}
+ #df-report *{box-sizing:border-box}
+ #df-report .df-head{border-bottom:3px solid #006233;padding-bottom:12px;margin-bottom:15px}
+ #df-report .df-head h1{font-size:21pt;margin:0;color:#075d3d}
+ #df-report .df-sub{font-size:9pt;color:#526273;margin-top:3px}
+ #df-report h2{font-size:13pt;color:#075d3d;border-bottom:1px solid #bcd7ca;margin:19px 0 9px;padding-bottom:4px;break-after:avoid}
+ #df-report .df-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+ #df-report .df-kpi{border:1px solid #cbd5e1;border-radius:6px;padding:9px;break-inside:avoid}
+ #df-report .df-kpi span{display:block;font-size:8pt;color:#475569}
+ #df-report .df-kpi strong{display:block;margin-top:4px;font-size:11pt}
+ #df-report table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.5pt;margin:7px 0 14px}
+ #df-report th{background:#e6f3ec;text-align:left;color:#075d3d}
+ #df-report th,#df-report td{padding:6px 7px;border:1px solid #d7e0e8;overflow-wrap:anywhere;vertical-align:top}
+ #df-report tr{break-inside:avoid}
+ #df-report thead{display:table-header-group}
+ #df-report .df-num{text-align:right;white-space:nowrap}
+ #df-report .df-note{font-size:8pt;color:#526273;margin-top:7px}
+ #df-report .df-empty{color:#64748b;font-style:italic}
+}
 </style>
 </head>
 <body>
@@ -1115,7 +1141,8 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 <button class="button button-line" id="exportJsonButton" type="button">
               Exporter JSON
             </button>
-<button class="button button-line" id="exportCsvButton" type="button">
+<button class="button button-primary" id="exportPdfButton" type="button">📄 Rapport PDF</button>
+  <button class="button button-line" id="exportCsvButton" type="button">
               Exporter CSV
             </button>
 <button class="button button-soft" id="importJsonButton" type="button">
@@ -2471,5 +2498,43 @@ buttons.forEach((button,index)=>{
 })();
 </script>
 
+<script>(()=>{'use strict';
+const button=document.getElementById('exportPdfButton');const target=document.getElementById('df-report');if(!button||!target)return;
+const key='suivi_maison_v1';const money=n=>new Intl.NumberFormat('fr-FR',{minimumFractionDigits:3,maximumFractionDigits:3}).format((Number(n)||0)/1e6)+' DZD';
+const integer=n=>new Intl.NumberFormat('fr-FR').format(Math.round(Number(n)||0));
+const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rows=(headers,items)=>'<table><thead><tr>'+headers.map(h=>'<th>'+escape(h)+'</th>').join('')+'</tr></thead><tbody>'+items.map(row=>'<tr>'+row.map((v,i)=>'<td'+(i===row.length-1?' class="df-num"':'')+'>'+escape(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const heading=s=>'<h2>'+escape(s)+'</h2>';
+const empty='<p class="df-empty">Aucune donnée enregistrée.</p>';
+const normalizeDate=v=>{const x=String(v||'');return /^\d{4}-\d{2}-\d{2}$/.test(x)?x.slice(8)+'-'+x.slice(5,7)+'-'+x.slice(0,4):x};
+function report(){let data;try{data=JSON.parse(localStorage.getItem(key)||'{}')}catch{throw Error('Données locales illisibles.')}if(!data||typeof data!=='object')throw Error('Données locales invalides.');
+ const expenses=Array.isArray(data.expenses)?data.expenses:[],commitments=Array.isArray(data.commitments)?data.commitments:[],milestones=Array.isArray(data.milestones)?data.milestones:[];
+ const works=Array.isArray(data.chantierWorks)?data.chantierWorks:[],tasks=Array.isArray(data.chantierTasks)?data.chantierTasks:[];
+ const n=v=>Number.isFinite(Number(v))?Number(v):0;
+ const total=expenses.reduce((a,e)=>a+n(e.dzd),0),due=commitments.reduce((a,c)=>a+n(c.amountDzd),0);
+ const payments=new Map();expenses.forEach(e=>{if(e.commitmentId)payments.set(e.commitmentId,(payments.get(e.commitmentId)||0)+n(e.dzd))});
+ const paid=commitments.reduce((a,c)=>a+(payments.get(c.id)||0),0),remaining=commitments.reduce((a,c)=>a+Math.max(0,n(c.amountDzd)-(payments.get(c.id)||0)),0);
+ const categories=['Terrain','Fournitures',"Main-d'œuvre",'Autres'];
+ const byCategory=categories.map(cat=>[cat,expenses.filter(e=>e.category===cat).length,money(expenses.filter(e=>e.category===cat).reduce((a,e)=>a+n(e.dzd),0))]);
+ const now=new Date().toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'});
+ const kpi=(label,value)=>'<div class="df-kpi"><span>'+escape(label)+'</span><strong>'+escape(value)+'</strong></div>';
+ let html='<div class="df-head"><h1>DarFiKhoriba | Rapport de chantier</h1><div class="df-sub">Khoriba, Algérie · Édité le '+escape(now)+'</div></div>';
+ html+='<div class="df-kpis">'+kpi('Dépenses totales',money(total))+kpi('Sommes convenues',money(due))+kpi('Reste à payer',money(remaining))+'</div>';
+ html+=heading('Bilan financier par catégorie')+rows(['Catégorie','Opérations','Montant'],byCategory);
+ html+=heading('Sommes dues et remboursements')+'<div class="df-kpis">'+kpi('Versé sur sommes dues',money(paid))+kpi('Engagements',integer(commitments.length))+kpi('Non soldées',integer(commitments.filter(c=>n(c.amountDzd)>(payments.get(c.id)||0)).length))+'</div>';
+ html+=commitments.length?rows(['Objet / bénéficiaire','Statut','Reste'],commitments.map(c=>{const a=n(c.amountDzd),p=payments.get(c.id)||0;return [(c.label||'')+' / '+(c.beneficiary||''),p<=0?'À débuter':p>=a?'Terminé':'En cours',money(Math.max(0,a-p))]})):empty;
+ html+=heading('Dernières dépenses');const latest=[...expenses].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,25);
+ html+=latest.length?rows(['Date','Description / catégorie','Montant'],latest.map(e=>[normalizeDate(e.date),(e.description||'')+' / '+(e.category||''),money(e.dzd)])):empty;
+ if(expenses.length>25)html+='<p class="df-note">25 dernières dépenses affichées sur '+integer(expenses.length)+'. Le total tient compte de toutes les dépenses.</p>';
+ html+=heading('Grandes étapes');html+=milestones.length?rows(['Date','Fait marquant'],[...milestones].sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))).map(m=>[normalizeDate(m.date),m.fact||''])):empty;
+ if(works.length){html+=heading('Avancement des travaux');const avg=works.reduce((a,w)=>a+n(w.pct),0)/works.length;html+='<p class="df-note">Avancement moyen indicatif : '+integer(avg)+' % (moyenne simple).</p>';html+=rows(['Étape','Avancement'],works.map(w=>[w.name||'',integer(w.pct)+' %']))}
+ if(tasks.length){html+=heading('Planning des interventions');html+=rows(['Date','Intervention / responsable','Statut'],[...tasks].sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))).map(t=>[normalizeDate(t.date),(t.name||'')+' / '+(t.owner||'Non attribué'),t.done?'Terminé':'À faire']))}
+ html+='<p class="df-note">Rapport établi à partir des données enregistrées localement dans DarFiKhoriba. Montants en DZD. Les médias (photos et plans) ne sont pas intégrés à cette version du rapport.</p>';
+ target.innerHTML=html;
+}
+let printing=false;button.addEventListener('click',()=>{if(printing)return;try{report();printing=true;window.setTimeout(()=>{try{window.print()}finally{printing=false}},80)}catch(e){printing=false;alert('Rapport indisponible : '+e.message)}});
+})();
+</script>
+<div id="df-report" aria-hidden="true"></div>
 </body>
 </html>
