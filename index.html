@@ -723,21 +723,18 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
    DOCK NAVIGATION DARFIKHORIBA 🇩🇿
    Dégradé vert - blanc - rouge
    =================================== */
-      
+
 .tabs {
-    border-top: none;
-    border-radius: 14px 14px 0 0;
+    border-top: 3px solid transparent;
 
-    background-image: linear-gradient(
+    border-image: linear-gradient(
         to right,
-        #006233,
-        #FFFFFF,
-        #D21034
-    );
-
-    background-size: 100% 6px;
-    background-position: top;
-    background-repeat: no-repeat;
+        #006233 0%,
+        #008C45 25%,
+        #FFFFFF 50%,
+        #EF4444 75%,
+        #D21034 100%
+    ) 1;
 
     box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
 }
