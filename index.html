@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="fr">
-<head>
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="#0f766e" name="theme-color"/>
@@ -1357,7 +1357,6 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
 
         function save() {
                       // Conserver les anciennes données Chantier sans les charger dans l'application.
-            const legacy = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
 const date = new Date();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           localStorage.setItem(SAVE_TIME_KEY, date.toISOString());
@@ -1390,9 +1389,10 @@ const date = new Date();
         function showPage(pageId) {
           $$(".page").forEach((page) => page.classList.toggle("active", page.id === pageId));
           $$(".tab").forEach((tab) => tab.classList.toggle("active", tab.dataset.page === pageId));
+          // Le raccourci de saisie est réservé à Accueil et Dépenses.
           $("#addExpense").classList.toggle(
             "hidden",
-            pageId === "commitments" || pageId === "settings",
+            !["home", "expenses"].includes(pageId),
           );
           if (pageId === "charts")
             requestAnimationFrame(() => {
