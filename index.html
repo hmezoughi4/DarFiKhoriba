@@ -802,117 +802,8 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
     font-size: 16px;
     padding: 2px 8px;
 }
-/* Texte et compteur sur la même ligne */
-.due-label-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    white-space: nowrap;
-}
 
-/* Taille du titre */
-.due-label-row strong {
-    font-size: 13px;
-    font-weight: 700;
-}
-
-/* Taille du compteur */
-.due-label-row small {
-    font-size: 12px;
-    font-weight: 800;
-}
       
-
-/* Rapport imprimable A4 : indépendant des écrans de l'application */
-#df-report{display:none}
-#df-report.df-preview{display:block;position:fixed;inset:0;z-index:100001;overflow:auto;background:#f1f5f9;padding:16px 12px 90px;color:#172b3a;font:14px/1.45 Arial,sans-serif}
-#df-report .df-sheet{max-width:760px;margin:auto;padding:24px;background:white;box-shadow:0 4px 25px #0002;border-radius:12px}
-#df-report .df-controls{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:10px;max-width:760px;margin:0 auto 12px;padding:10px;background:#e5f3ec;border-radius:10px}
-#df-report .df-controls button{border:0;border-radius:8px;padding:11px 13px;background:#0f766e;color:white;font-weight:700;font-size:14px}
-#df-report .df-controls button:first-child{background:#475569}
-#df-report h1{font-size:23px;color:#075d3d}
-#df-report h2{font-size:17px;color:#075d3d;margin:20px 0 8px}
-#df-report .df-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#df-report .df-kpi{padding:10px;border:1px solid #cbd5e1;border-radius:8px;overflow-wrap:anywhere}
-#df-report .df-kpi span{display:block;font-size:11px;color:#475569}
-#df-report .df-kpi strong{font-size:14px}
-#df-report table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}
-#df-report th,#df-report td{border:1px solid #d7e0e8;padding:7px 5px;overflow-wrap:anywhere}
-#df-report th{background:#e6f3ec}
-#df-report .df-num{text-align:right}
-@media(max-width:400px){#df-report .df-sheet{padding:13px}#df-report .df-kpis{grid-template-columns:1fr}#df-report table{font-size:10px}}
-@media print{
- @page{size:A4;margin:14mm 13mm}
- html,body{width:auto!important;max-width:none!important;overflow:visible!important;background:white!important;color:#172b3a!important}
- body>*:not(#df-report){display:none!important}
- #df-report{display:block!important;position:static!important;overflow:visible!important;padding:0!important;font:10pt/1.45 Arial,sans-serif;color:#172b3a;background:white}
- #df-report .df-controls{display:none!important}
- #df-report .df-sheet{max-width:none!important;padding:0!important;box-shadow:none!important;border-radius:0!important}
- #df-report *{box-sizing:border-box}
- #df-report .df-head{border-bottom:3px solid #006233;padding-bottom:12px;margin-bottom:15px}
- #df-report .df-head h1{font-size:21pt;margin:0;color:#075d3d}
- #df-report .df-sub{font-size:9pt;color:#526273;margin-top:3px}
- #df-report h2{font-size:13pt;color:#075d3d;border-bottom:1px solid #bcd7ca;margin:19px 0 9px;padding-bottom:4px;break-after:avoid}
- #df-report .df-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
- #df-report .df-kpi{border:1px solid #cbd5e1;border-radius:6px;padding:9px;break-inside:avoid}
- #df-report .df-kpi span{display:block;font-size:8pt;color:#475569}
- #df-report .df-kpi strong{display:block;margin-top:4px;font-size:11pt}
- #df-report table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.5pt;margin:7px 0 14px}
- #df-report th{background:#e6f3ec;text-align:left;color:#075d3d}
- #df-report th,#df-report td{padding:6px 7px;border:1px solid #d7e0e8;overflow-wrap:anywhere;vertical-align:top}
- #df-report tr{break-inside:avoid}
- #df-report thead{display:table-header-group}
- #df-report .df-num{text-align:right;white-space:nowrap}
- #df-report .df-note{font-size:8pt;color:#526273;margin-top:7px}
- #df-report .df-empty{color:#64748b;font-style:italic}
-}
-
-/* Rapport PDF V2 : identité algérienne, typographie, tableaux et impression A4 */
-#df-report{--df-green:#006233;--df-red:#d21034;--df-ink:#183044;--df-muted:#637589;--df-border:#dbe5e5;--df-soft:#f3f8f6;color:var(--df-ink)}
-#df-report .df-sheet{background:#fff;color:var(--df-ink);max-width:790px;padding:32px 36px;border-radius:14px}
-#df-report .df-head{position:relative;padding:0 0 19px;margin-bottom:20px;border-bottom:0}
-#df-report .df-head:before{content:"";display:block;height:6px;border-radius:6px;margin-bottom:20px;background:linear-gradient(90deg,#006233 0%,#078449 30%,#fff 50%,#e44859 72%,#d21034 100%);border:1px solid #e5e7eb}
-#df-report .df-head h1{font-size:27px;line-height:1.15;letter-spacing:-.6px;font-weight:800;margin:0;color:#075d3d}
-#df-report .df-head .df-sub{color:var(--df-muted);font-size:12px;margin-top:8px}
-#df-report .df-head:after{content:"";display:block;height:1px;background:var(--df-border);margin-top:18px}
-#df-report h2{font-size:16px;line-height:1.3;font-weight:800;margin:23px 0 11px;padding:0 0 7px;border-bottom:2px solid #dbeee5;color:#075d3d;break-after:avoid;page-break-after:avoid}
-#df-report .df-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:10px 0 19px}
-#df-report .df-kpi{background:var(--df-soft);border:1px solid #d8e8df;border-left:4px solid var(--df-green);padding:13px 12px;border-radius:8px;min-width:0;break-inside:avoid}
-#df-report .df-kpi:nth-child(3){border-left-color:var(--df-red)}
-#df-report .df-kpi span{display:block;font-size:11px;letter-spacing:.15px;color:#566a74;font-weight:600}
-#df-report .df-kpi strong{display:block;font-size:16px;line-height:1.3;font-variant-numeric:tabular-nums;margin-top:6px;color:#173c30;overflow-wrap:anywhere}
-#df-report table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:12px;line-height:1.4;margin:9px 0 18px;border:1px solid var(--df-border);border-radius:8px;overflow:hidden}
-#df-report thead{display:table-header-group}
-#df-report th{background:#e6f2eb;color:#075d3d;font-weight:800;text-align:left;border:0;border-bottom:2px solid #b9d8c7;padding:10px 11px;vertical-align:middle}
-#df-report td{padding:9px 11px;vertical-align:middle;border:0;border-bottom:1px solid #e6eded;overflow-wrap:anywhere;word-break:normal}
-#df-report tbody tr:nth-child(even){background:#f6faf8}
-#df-report tbody tr:last-child td{border-bottom:0}
-#df-report tr{break-inside:avoid;page-break-inside:avoid}
-#df-report .df-num{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:normal}
-#df-report th:last-child{text-align:right}
-#df-report .df-table-date th:first-child,#df-report .df-table-date td:first-child{width:22%;white-space:nowrap}
-#df-report .df-table-status th:last-child,#df-report .df-table-status td:last-child{width:27%}
-#df-report .df-note{font-size:11px;line-height:1.5;color:#627382;margin:9px 0 14px}
-#df-report .df-empty{background:#f6faf8;padding:12px 14px;border-radius:8px;color:#6a7882}
-#df-report .df-end{margin-top:26px;padding-top:12px;border-top:1px solid #dbe5e5;font-size:10px;color:#6a7882;text-align:center}
-@media(max-width:480px){#df-report.df-preview{padding:8px 5px 75px}#df-report .df-sheet{padding:18px 12px}#df-report .df-head h1{font-size:22px}#df-report .df-kpis{grid-template-columns:1fr;gap:7px}#df-report .df-kpi{padding:9px 11px}#df-report .df-kpi strong{font-size:15px}#df-report table{font-size:10px}#df-report th,#df-report td{padding:7px 5px}}
-@media print{
- @page{size:A4 portrait;margin:15mm 13mm 17mm}
- #df-report{font:9pt/1.4 Arial,sans-serif!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- #df-report .df-sheet{width:100%!important;max-width:none!important;padding:0!important;margin:0!important;box-shadow:none!important;border-radius:0!important}
- #df-report .df-head h1{font-size:22pt}
- #df-report h2{font-size:12pt;margin:15pt 0 8pt}
- #df-report .df-kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7pt;margin:8pt 0 13pt}
- #df-report .df-kpi{padding:8pt 9pt!important}
- #df-report .df-kpi span{font-size:8pt}
- #df-report .df-kpi strong{font-size:11pt}
- #df-report table{font-size:8.5pt;margin:7pt 0 12pt;border-radius:0;overflow:visible}
- #df-report th,#df-report td{padding:6pt 7pt!important}
- #df-report .df-head:before{height:5pt}
- #df-report .df-note{font-size:8pt}
- #df-report .df-end{font-size:7.5pt}
-}
 </style>
 </head>
 <body>
@@ -1132,11 +1023,9 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
     aria-controls="commitmentList"
     id="due-tab-start">
 
-    <span aria-hidden="true">⏳</span>
-    <div class="due-label-row">
-          <strong>À débuter</strong>
-          <small id="dueCountStart">0</small>
-    </div>
+    <span aria-hidden="true">☐</span>
+    <strong>À débuter</strong>
+    <small id="dueCountStart">0</small>
   </button>
 
   <!-- EN COURS -->
@@ -1149,11 +1038,9 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
     aria-controls="commitmentList"
     id="due-tab-progress">
 
-    <span aria-hidden="true">🔄</span>
-    <div class="due-label-row">
-          <strong>En cours</strong>
-          <small id="dueCountProgress">0</small>
-    </div>
+    <span aria-hidden="true">◐</span>
+    <strong>En cours</strong>
+    <small id="dueCountProgress">0</small>
   </button>
 
   <!-- TERMINÉ -->
@@ -1166,18 +1053,16 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
     aria-controls="commitmentList"
     id="due-tab-done">
 
-    <span aria-hidden="true">✅</span>
-    <div class="due-label-row">
-          <strong>Terminé</strong>
-          <small id="dueCountDone">0</small>
-    </div>
+    <span aria-hidden="true">☑</span>
+    <strong>Terminé</strong>
+    <small id="dueCountDone">0</small>
   </button>
 
 </div>
 <div class="list" id="commitmentList"></div>
 </section>
 <section class="page" id="settings">
-<div class="section-title"><h2>Réglages / Suivi</h2></div><div aria-label="Rubriques des réglages" class="settings-subtabs" role="tablist"><button aria-controls="settings-panel-milestones" aria-selected="true" class="settings-subtab" data-settings-tab="milestones" id="settings-tab-milestones" role="tab" type="button"><span aria-hidden="true" class="settings-subtab-icon">🎯</span><span>Grandes étapes</span></button><button aria-controls="settings-panel-contacts" aria-selected="false" class="settings-subtab" data-settings-tab="contacts" id="settings-tab-contacts" role="tab" type="button"><span aria-hidden="true" class="settings-subtab-icon">☎️</span><span>Contacts Chantier</span></button><button aria-controls="settings-panel-preferences" aria-selected="false" class="settings-subtab" data-settings-tab="preferences" id="settings-tab-preferences" role="tab" type="button"><span aria-hidden="true" class="settings-subtab-icon">⚙️</span><span>Préférences</span></button></div>
+<div class="section-title"><h2>Réglages / Suivi</h2></div><div aria-label="Rubriques des réglages" class="settings-subtabs" role="tablist"><button aria-controls="settings-panel-milestones" aria-selected="true" class="settings-subtab" data-settings-tab="milestones" id="settings-tab-milestones" role="tab" type="button"><span aria-hidden="true" class="settings-subtab-icon">🎯</span><span>Les grandes étapes</span></button><button aria-controls="settings-panel-contacts" aria-selected="false" class="settings-subtab" data-settings-tab="contacts" id="settings-tab-contacts" role="tab" type="button"><span aria-hidden="true" class="settings-subtab-icon">☎️</span><span>Contacts Chantier</span></button><button aria-controls="settings-panel-preferences" aria-selected="false" class="settings-subtab" data-settings-tab="preferences" id="settings-tab-preferences" role="tab" type="button"><span aria-hidden="true" class="settings-subtab-icon">⚙️</span><span>Préférences</span></button></div>
 <div aria-labelledby="settings-tab-milestones" class="settings-subpanel" id="settings-panel-milestones" role="tabpanel"><div class="card">
 <div class="section-title" style="margin:0"><h2 style="font-size:16px; vertical-align:middle"><span style="font-size:26px; display:inline-block; vertical-align:middle; margin-right:6px;">🎯</span> Grandes étapes</h2><button class="button button-primary" id="newMilestone" type="button">+ Ajouter</button></div>
 <div class="milestone-table-wrap"><table class="milestone-table"><thead><tr><th>DATE</th><th>FAITS</th><th class="milestone-actions">ACTIONS</th></tr></thead><tbody id="milestoneList"></tbody></table></div>
@@ -1205,8 +1090,7 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 <button class="button button-line" id="exportJsonButton" type="button">
               Exporter JSON
             </button>
-<button class="button button-primary" id="exportPdfButton" type="button">📄 Rapport PDF</button>
-  <button class="button button-line" id="exportCsvButton" type="button">
+<button class="button button-line" id="exportCsvButton" type="button">
               Exporter CSV
             </button>
 <button class="button button-soft" id="importJsonButton" type="button">
@@ -2559,57 +2443,6 @@ buttons.forEach((button,index)=>{
   event.preventDefault();selectTab(buttons[next].dataset.settingsTab,true);
  });
 });selectTab('milestones');
-})();
-</script>
-
-<div id="df-report" aria-hidden="true"></div>
-<script>(()=>{'use strict';
-const button=document.getElementById('exportPdfButton');const target=document.getElementById('df-report');if(!button||!target)return;
-const key='suivi_maison_v1';const money=n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(Number(n)||0)+' DZD';
-const integer=n=>new Intl.NumberFormat('fr-FR').format(Math.round(Number(n)||0));
-const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rows=(headers,items)=>'<table class="'+(headers[0]==='Date'?'df-table-date ':'')+(headers.includes('Statut')?'df-table-status':'')+'"><thead><tr>'+headers.map(h=>'<th>'+escape(h)+'</th>').join('')+'</tr></thead><tbody>'+items.map(row=>'<tr>'+row.map((v,i)=>'<td'+(i===row.length-1?' class="df-num"':'')+'>'+escape(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
-const heading=s=>'<h2>'+escape(s)+'</h2>';
-const empty='<p class="df-empty">Aucune donnée enregistrée.</p>';
-const normalizeDate=v=>{const x=String(v||'');return /^\d{4}-\d{2}-\d{2}$/.test(x)?x.slice(8)+'-'+x.slice(5,7)+'-'+x.slice(0,4):x};
-function report(){let data;try{data=JSON.parse(localStorage.getItem(key)||'{}')}catch{throw Error('Données locales illisibles.')}if(!data||typeof data!=='object')throw Error('Données locales invalides.');
- const expenses=Array.isArray(data.expenses)?data.expenses:[],commitments=Array.isArray(data.commitments)?data.commitments:[],milestones=Array.isArray(data.milestones)?data.milestones:[];
- const works=Array.isArray(data.chantierWorks)?data.chantierWorks:[],tasks=Array.isArray(data.chantierTasks)?data.chantierTasks:[];
- const n=v=>Number.isFinite(Number(v))?Number(v):0;
- const total=expenses.reduce((a,e)=>a+n(e.dzd),0),due=commitments.reduce((a,c)=>a+n(c.amountDzd),0);
- const payments=new Map();expenses.forEach(e=>{if(e.commitmentId)payments.set(e.commitmentId,(payments.get(e.commitmentId)||0)+n(e.dzd))});
- const paid=commitments.reduce((a,c)=>a+(payments.get(c.id)||0),0),remaining=commitments.reduce((a,c)=>a+Math.max(0,n(c.amountDzd)-(payments.get(c.id)||0)),0);
- const categories=['Terrain','Fournitures',"Main-d'œuvre",'Autres'];
- const byCategory=categories.map(cat=>[cat,expenses.filter(e=>e.category===cat).length,money(expenses.filter(e=>e.category===cat).reduce((a,e)=>a+n(e.dzd),0))]);
- const now=new Date().toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'});
- const kpi=(label,value)=>'<div class="df-kpi"><span>'+escape(label)+'</span><strong>'+escape(value)+'</strong></div>';
- let html='<div class="df-head"><h1>DarFiKhoriba · Rapport de chantier</h1><div class="df-sub">Khoriba, Algérie · Édité le '+escape(now)+'</div></div>';
- html+='<div class="df-kpis">'+kpi('Dépenses totales',money(total))+kpi('Sommes convenues',money(due))+kpi('Reste à payer',money(remaining))+'</div>';
- html+=heading('Bilan financier par catégorie')+rows(['Catégorie','Opérations','Montant'],byCategory);
- html+=heading('Sommes dues et remboursements')+'<div class="df-kpis">'+kpi('Versé sur sommes dues',money(paid))+kpi('Engagements',integer(commitments.length))+kpi('Non soldées',integer(commitments.filter(c=>n(c.amountDzd)>(payments.get(c.id)||0)).length))+'</div>';
- html+=commitments.length?rows(['Objet / bénéficiaire','Statut','Reste'],commitments.map(c=>{const a=n(c.amountDzd),p=payments.get(c.id)||0;return [(c.label||'')+' / '+(c.beneficiary||''),p<=0?'À débuter':p>=a?'Terminé':'En cours',money(Math.max(0,a-p))]})):empty;
- html+=heading('Dernières dépenses');const latest=[...expenses].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,25);
- html+=latest.length?rows(['Date','Description / catégorie','Montant'],latest.map(e=>[normalizeDate(e.date),(e.description||'')+' / '+(e.category||''),money(e.dzd)])):empty;
- if(expenses.length>25)html+='<p class="df-note">25 dernières dépenses affichées sur '+integer(expenses.length)+'. Le total tient compte de toutes les dépenses.</p>';
- html+=heading('Grandes étapes');html+=milestones.length?rows(['Date','Fait marquant'],[...milestones].sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))).map(m=>[normalizeDate(m.date),m.fact||''])):empty;
- if(works.length){html+=heading('Avancement des travaux');const avg=works.reduce((a,w)=>a+n(w.pct),0)/works.length;html+='<p class="df-note">Avancement moyen indicatif : '+integer(avg)+' % (moyenne simple).</p>';html+=rows(['Étape','Avancement'],works.map(w=>[w.name||'',integer(w.pct)+' %']))}
- if(tasks.length){html+=heading('Planning des interventions');html+=rows(['Date','Intervention / responsable','Statut'],[...tasks].sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))).map(t=>[normalizeDate(t.date),(t.name||'')+' / '+(t.owner||'Non attribué'),t.done?'Terminé':'À faire']))}
- html+='<p class="df-note">Rapport établi à partir des données enregistrées localement dans DarFiKhoriba. Montants en DZD. Les médias (photos et plans) ne sont pas intégrés à cette version du rapport.</p>';
- html+='<div class="df-end">DarFiKhoriba · Suivi de construction · Khoriba, Algérie</div>';
- target.innerHTML=html;
-}
-function closePreview(){target.classList.remove('df-preview');target.innerHTML='';document.body.style.overflow=''}
-button.addEventListener('click',()=>{
- try{
-  report();
-  const body=target.innerHTML;
-  target.innerHTML='<div class="df-controls"><button type="button" id="dfClose">✕ Fermer</button><button type="button" id="dfPrint">📄 Imprimer / Enregistrer PDF</button></div><div class="df-sheet">'+body+'</div>';
-  target.classList.add('df-preview');document.body.style.overflow='hidden';
-  document.getElementById('dfClose').addEventListener('click',closePreview);
-  document.getElementById('dfPrint').addEventListener('click',()=>{try{window.print()}catch(e){alert('Impression non disponible dans ce navigateur : '+e.message)}});
- }catch(e){alert('Rapport indisponible : '+e.message)}
-});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&target.classList.contains('df-preview'))closePreview()});
 })();
 </script>
 
