@@ -826,11 +826,29 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 
 /* Rapport imprimable A4 : indépendant des écrans de l'application */
 #df-report{display:none}
+#df-report.df-preview{display:block;position:fixed;inset:0;z-index:100001;overflow:auto;background:#f1f5f9;padding:16px 12px 90px;color:#172b3a;font:14px/1.45 Arial,sans-serif}
+#df-report .df-sheet{max-width:760px;margin:auto;padding:24px;background:white;box-shadow:0 4px 25px #0002;border-radius:12px}
+#df-report .df-controls{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:10px;max-width:760px;margin:0 auto 12px;padding:10px;background:#e5f3ec;border-radius:10px}
+#df-report .df-controls button{border:0;border-radius:8px;padding:11px 13px;background:#0f766e;color:white;font-weight:700;font-size:14px}
+#df-report .df-controls button:first-child{background:#475569}
+#df-report h1{font-size:23px;color:#075d3d}
+#df-report h2{font-size:17px;color:#075d3d;margin:20px 0 8px}
+#df-report .df-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#df-report .df-kpi{padding:10px;border:1px solid #cbd5e1;border-radius:8px;overflow-wrap:anywhere}
+#df-report .df-kpi span{display:block;font-size:11px;color:#475569}
+#df-report .df-kpi strong{font-size:14px}
+#df-report table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}
+#df-report th,#df-report td{border:1px solid #d7e0e8;padding:7px 5px;overflow-wrap:anywhere}
+#df-report th{background:#e6f3ec}
+#df-report .df-num{text-align:right}
+@media(max-width:400px){#df-report .df-sheet{padding:13px}#df-report .df-kpis{grid-template-columns:1fr}#df-report table{font-size:10px}}
 @media print{
  @page{size:A4;margin:14mm 13mm}
  html,body{width:auto!important;max-width:none!important;overflow:visible!important;background:white!important;color:#172b3a!important}
  body>*:not(#df-report){display:none!important}
- #df-report{display:block!important;font:10pt/1.45 Arial,sans-serif;color:#172b3a;background:white}
+ #df-report{display:block!important;position:static!important;overflow:visible!important;padding:0!important;font:10pt/1.45 Arial,sans-serif;color:#172b3a;background:white}
+ #df-report .df-controls{display:none!important}
+ #df-report .df-sheet{max-width:none!important;padding:0!important;box-shadow:none!important;border-radius:0!important}
  #df-report *{box-sizing:border-box}
  #df-report .df-head{border-bottom:3px solid #006233;padding-bottom:12px;margin-bottom:15px}
  #df-report .df-head h1{font-size:21pt;margin:0;color:#075d3d}
@@ -2532,7 +2550,18 @@ function report(){let data;try{data=JSON.parse(localStorage.getItem(key)||'{}')}
  html+='<p class="df-note">Rapport établi à partir des données enregistrées localement dans DarFiKhoriba. Montants en DZD. Les médias (photos et plans) ne sont pas intégrés à cette version du rapport.</p>';
  target.innerHTML=html;
 }
-let printing=false;button.addEventListener('click',()=>{if(printing)return;try{report();printing=true;window.setTimeout(()=>{try{window.print()}finally{printing=false}},80)}catch(e){printing=false;alert('Rapport indisponible : '+e.message)}});
+function closePreview(){target.classList.remove('df-preview');target.innerHTML='';document.body.style.overflow=''}
+button.addEventListener('click',()=>{
+ try{
+  report();
+  const body=target.innerHTML;
+  target.innerHTML='<div class="df-controls"><button type="button" id="dfClose">✕ Fermer</button><button type="button" id="dfPrint">📄 Imprimer / Enregistrer PDF</button></div><div class="df-sheet">'+body+'</div>';
+  target.classList.add('df-preview');document.body.style.overflow='hidden';
+  document.getElementById('dfClose').addEventListener('click',closePreview);
+  document.getElementById('dfPrint').addEventListener('click',()=>{try{window.print()}catch(e){alert('Impression non disponible dans ce navigateur : '+e.message)}});
+ }catch(e){alert('Rapport indisponible : '+e.message)}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&target.classList.contains('df-preview'))closePreview()});
 })();
 </script>
 <div id="df-report" aria-hidden="true"></div>
