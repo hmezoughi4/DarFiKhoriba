@@ -803,6 +803,32 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
     padding: 2px 8px;
 }
 
+/* Icônes des statuts */
+.due-status-tab > span {
+    font-size: 30px;
+    line-height: 1;
+}
+
+/* Texte et compteur sur une seule ligne */
+.due-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+/* À débuter / En cours / Terminé */
+.due-label-row strong {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Compteurs */
+.due-label-row small {
+    font-size: 14px;
+    font-weight: 900;
+}      
       
 </style>
 </head>
@@ -1009,56 +1035,64 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 </div>
 
 <div class="due-status-tabs"
-     id="dueStatusTabs"
      role="tablist"
-     aria-label="Statut des sommes dues">
+     aria-label="Statut des sommes dues"
+     id="dueStatusTabs">
 
-  <!-- À DÉBUTER -->
-  <button
-    class="due-status-tab"
-    type="button"
-    role="tab"
-    data-due-status="start"
-    aria-selected="true"
-    aria-controls="commitmentList"
-    id="due-tab-start">
+    <!-- À DÉBUTER -->
+    <button class="due-status-tab"
+            type="button"
+            role="tab"
+            data-due-status="start"
+            aria-selected="true"
+            aria-controls="commitmentList"
+            id="due-tab-start">
 
-    <span aria-hidden="true">⏳</span>
-   <div><strong>À débuter</strong>
-    <small id="dueCountStart">0</small></div>
-  </button>
+        <span aria-hidden="true">⏳</span>
 
-  <!-- EN COURS -->
-  <button
-    class="due-status-tab"
-    type="button"
-    role="tab"
-    data-due-status="progress"
-    aria-selected="false"
-    aria-controls="commitmentList"
-    id="due-tab-progress">
+        <div class="due-label-row">
+            <strong>À débuter</strong>
+            <small id="dueCountStart">0</small>
+        </div>
+    </button>
 
-    <span aria-hidden="true">🔄</span>
-    <strong>En cours</strong>
-    <small id="dueCountProgress">0</small>
-  </button>
+    <!-- EN COURS -->
+    <button class="due-status-tab"
+            type="button"
+            role="tab"
+            data-due-status="progress"
+            aria-selected="false"
+            aria-controls="commitmentList"
+            id="due-tab-progress">
 
-  <!-- TERMINÉ -->
-  <button
-    class="due-status-tab"
-    type="button"
-    role="tab"
-    data-due-status="done"
-    aria-selected="false"
-    aria-controls="commitmentList"
-    id="due-tab-done">
+        <span aria-hidden="true">🔄</span>
 
-    <span aria-hidden="true">✅</span>
-    <strong>Terminé</strong>
-    <small id="dueCountDone">0</small>
-  </button>
+        <div class="due-label-row">
+            <strong>En cours</strong>
+            <small id="dueCountProgress">0</small>
+        </div>
+    </button>
+
+    <!-- TERMINÉ -->
+    <button class="due-status-tab"
+            type="button"
+            role="tab"
+            data-due-status="done"
+            aria-selected="false"
+            aria-controls="commitmentList"
+            id="due-tab-done">
+
+        <span aria-hidden="true">✅</span>
+
+        <div class="due-label-row">
+            <strong>Terminé</strong>
+            <small id="dueCountDone">0</small>
+        </div>
+    </button>
 
 </div>
+
+      
 <div class="list" id="commitmentList"></div>
 </section>
 <section class="page" id="settings">
