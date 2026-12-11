@@ -702,7 +702,7 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 
 
 /* V4 : six rubriques sur une ligne, même sur téléphone */
-.tabs{grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding-left:2px;padding-right:2px}
+.tabs{grid-template-columns:repeat(7,minmax(0,1fr));gap:0;padding-left:2px;padding-right:2px}
 .tabs>.tab{font-size:clamp(7px,1.9vw,9px);padding:5px 0;letter-spacing:-.15px;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .tabs>.tab>span{font-size:clamp(15px,4vw,20px);display:block;margin-bottom:2px}
 .tabs>.tab .due-count-badge{font-size:9px}
@@ -712,7 +712,7 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 @media(max-width:380px){.tabs>.tab{font-size:7px;letter-spacing:-.25px}.tabs>.tab>span{font-size:15px}}
 
 /* V5 : navigation principale en icônes seules */
-.tabs{grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;padding:5px 3px calc(5px + env(safe-area-inset-bottom))}
+.tabs{grid-template-columns:repeat(7,minmax(0,1fr));align-items:stretch;padding:5px 3px calc(5px + env(safe-area-inset-bottom))}
 .tabs>.tab{display:flex;align-items:center;justify-content:center;position:relative;min-width:0;min-height:51px;padding:6px 0;overflow:visible;border-radius:12px;line-height:1}
 .tabs>.tab>span{display:block;font-size:clamp(25px,7vw,34px);line-height:1.1;margin:0}
 .tabs>.tab:focus-visible{outline:3px solid #f59e0b;outline-offset:-3px}
@@ -824,95 +824,31 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 }
       
 
-/* Rapport imprimable A4 : indépendant des écrans de l'application */
-#df-report{display:none}
-#df-report.df-preview{display:block;position:fixed;inset:0;z-index:100001;overflow:auto;background:#f1f5f9;padding:16px 12px 90px;color:#172b3a;font:14px/1.45 Arial,sans-serif}
-#df-report .df-sheet{max-width:760px;margin:auto;padding:24px;background:white;box-shadow:0 4px 25px #0002;border-radius:12px}
-#df-report .df-controls{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:10px;max-width:760px;margin:0 auto 12px;padding:10px;background:#e5f3ec;border-radius:10px}
-#df-report .df-controls button{border:0;border-radius:8px;padding:11px 13px;background:#0f766e;color:white;font-weight:700;font-size:14px}
-#df-report .df-controls button:first-child{background:#475569}
-#df-report h1{font-size:23px;color:#075d3d}
-#df-report h2{font-size:17px;color:#075d3d;margin:20px 0 8px}
-#df-report .df-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#df-report .df-kpi{padding:10px;border:1px solid #cbd5e1;border-radius:8px;overflow-wrap:anywhere}
-#df-report .df-kpi span{display:block;font-size:11px;color:#475569}
-#df-report .df-kpi strong{font-size:14px}
-#df-report table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}
-#df-report th,#df-report td{border:1px solid #d7e0e8;padding:7px 5px;overflow-wrap:anywhere}
-#df-report th{background:#e6f3ec}
-#df-report .df-num{text-align:right}
-@media(max-width:400px){#df-report .df-sheet{padding:13px}#df-report .df-kpis{grid-template-columns:1fr}#df-report table{font-size:10px}}
-@media print{
- @page{size:A4;margin:14mm 13mm}
- html,body{width:auto!important;max-width:none!important;overflow:visible!important;background:white!important;color:#172b3a!important}
- body>*:not(#df-report){display:none!important}
- #df-report{display:block!important;position:static!important;overflow:visible!important;padding:0!important;font:10pt/1.45 Arial,sans-serif;color:#172b3a;background:white}
- #df-report .df-controls{display:none!important}
- #df-report .df-sheet{max-width:none!important;padding:0!important;box-shadow:none!important;border-radius:0!important}
- #df-report *{box-sizing:border-box}
- #df-report .df-head{border-bottom:3px solid #006233;padding-bottom:12px;margin-bottom:15px}
- #df-report .df-head h1{font-size:21pt;margin:0;color:#075d3d}
- #df-report .df-sub{font-size:9pt;color:#526273;margin-top:3px}
- #df-report h2{font-size:13pt;color:#075d3d;border-bottom:1px solid #bcd7ca;margin:19px 0 9px;padding-bottom:4px;break-after:avoid}
- #df-report .df-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
- #df-report .df-kpi{border:1px solid #cbd5e1;border-radius:6px;padding:9px;break-inside:avoid}
- #df-report .df-kpi span{display:block;font-size:8pt;color:#475569}
- #df-report .df-kpi strong{display:block;margin-top:4px;font-size:11pt}
- #df-report table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.5pt;margin:7px 0 14px}
- #df-report th{background:#e6f3ec;text-align:left;color:#075d3d}
- #df-report th,#df-report td{padding:6px 7px;border:1px solid #d7e0e8;overflow-wrap:anywhere;vertical-align:top}
- #df-report tr{break-inside:avoid}
- #df-report thead{display:table-header-group}
- #df-report .df-num{text-align:right;white-space:nowrap}
- #df-report .df-note{font-size:8pt;color:#526273;margin-top:7px}
- #df-report .df-empty{color:#64748b;font-style:italic}
-}
+/* Chantier et alertes : version compacte */
+.tabs{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+.ch-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}
+.ch-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:59px;padding:6px 3px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font-size:12px;font-weight:750}
+.ch-tabs button span{font-size:26px;line-height:1}
+.ch-tabs button[aria-selected="true"],.ch-tabs button[aria-pressed="true"]{background:#0f766e;color:white;border-color:#0f766e}
+.ch-panel[hidden],#chAlertSummary[hidden],.ch-alert-badge[hidden]{display:none!important}
+.ch-panel .card{padding:11px;margin:0 0 9px;border-radius:13px}
+.ch-panel h3{font-size:15px;margin:0 0 8px}.ch-panel h2{font-size:19px;margin:5px 0}.ch-panel p{font-size:12px}
+.ch-panel label{font-size:12px}.ch-panel input:not([type=range]),.ch-panel select{font-size:13px;padding:8px;min-height:37px}
+.ch-panel .button{font-size:12px;padding:8px 10px}.ch-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ch-actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.ch-result{background:#0f766e!important;color:white}.ch-result strong{font-size:23px}.ch-track{height:8px;background:#dce6ed;border-radius:20px;overflow:hidden}.ch-track i{display:block;height:100%;background:#0d9488}
+.ch-rowhead{display:flex;align-items:center;justify-content:space-between;gap:7px}.ch-check{display:flex;align-items:flex-start;gap:9px}.ch-check input{width:19px;height:19px;flex-shrink:0}.ch-filters button{min-height:38px}
+.ch-alert-badge{position:absolute;top:0;left:50%;transform:translateX(9px);display:flex;align-items:center;justify-content:center;min-width:21px;height:21px;padding:0 4px;border-radius:15px;background:#dc2626;color:white;border:2px solid white;font-size:10px;font-weight:900;z-index:10;pointer-events:none}
+.ch-alert-summary{padding:10px 12px!important;margin:0 0 8px;border-left:4px solid #eab308}.ch-alert-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.ch-alert-top strong{font-size:14px}.ch-alert-top .button{font-size:11px;padding:6px 8px}.ch-alert-line{font-size:12px;padding:3px 0}.ch-task-status{display:inline-block;padding:2px 7px;border-radius:20px;font-size:11px;font-weight:800}.ch-late{color:#b91c1c;background:#fee2e2}.ch-soon{color:#92400e;background:#fef3c7}.ch-future{color:#1d4ed8;background:#dbeafe}.ch-complete{color:#166534;background:#dcfce7}
+html[data-theme="dark"] .ch-alert-summary{background:#1e293b}
 
-/* Rapport PDF V2 : identité algérienne, typographie, tableaux et impression A4 */
-#df-report{--df-green:#006233;--df-red:#d21034;--df-ink:#183044;--df-muted:#637589;--df-border:#dbe5e5;--df-soft:#f3f8f6;color:var(--df-ink)}
-#df-report .df-sheet{background:#fff;color:var(--df-ink);max-width:790px;padding:32px 36px;border-radius:14px}
-#df-report .df-head{position:relative;padding:0 0 19px;margin-bottom:20px;border-bottom:0}
-#df-report .df-head:before{content:"";display:block;height:6px;border-radius:6px;margin-bottom:20px;background:linear-gradient(90deg,#006233 0%,#078449 30%,#fff 50%,#e44859 72%,#d21034 100%);border:1px solid #e5e7eb}
-#df-report .df-head h1{font-size:27px;line-height:1.15;letter-spacing:-.6px;font-weight:800;margin:0;color:#075d3d}
-#df-report .df-head .df-sub{color:var(--df-muted);font-size:12px;margin-top:8px}
-#df-report .df-head:after{content:"";display:block;height:1px;background:var(--df-border);margin-top:18px}
-#df-report h2{font-size:16px;line-height:1.3;font-weight:800;margin:23px 0 11px;padding:0 0 7px;border-bottom:2px solid #dbeee5;color:#075d3d;break-after:avoid;page-break-after:avoid}
-#df-report .df-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:10px 0 19px}
-#df-report .df-kpi{background:var(--df-soft);border:1px solid #d8e8df;border-left:4px solid var(--df-green);padding:13px 12px;border-radius:8px;min-width:0;break-inside:avoid}
-#df-report .df-kpi:nth-child(3){border-left-color:var(--df-red)}
-#df-report .df-kpi span{display:block;font-size:11px;letter-spacing:.15px;color:#566a74;font-weight:600}
-#df-report .df-kpi strong{display:block;font-size:16px;line-height:1.3;font-variant-numeric:tabular-nums;margin-top:6px;color:#173c30;overflow-wrap:anywhere}
-#df-report table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:12px;line-height:1.4;margin:9px 0 18px;border:1px solid var(--df-border);border-radius:8px;overflow:hidden}
-#df-report thead{display:table-header-group}
-#df-report th{background:#e6f2eb;color:#075d3d;font-weight:800;text-align:left;border:0;border-bottom:2px solid #b9d8c7;padding:10px 11px;vertical-align:middle}
-#df-report td{padding:9px 11px;vertical-align:middle;border:0;border-bottom:1px solid #e6eded;overflow-wrap:anywhere;word-break:normal}
-#df-report tbody tr:nth-child(even){background:#f6faf8}
-#df-report tbody tr:last-child td{border-bottom:0}
-#df-report tr{break-inside:avoid;page-break-inside:avoid}
-#df-report .df-num{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:normal}
-#df-report th:last-child{text-align:right}
-#df-report .df-table-date th:first-child,#df-report .df-table-date td:first-child{width:22%;white-space:nowrap}
-#df-report .df-table-status th:last-child,#df-report .df-table-status td:last-child{width:27%}
-#df-report .df-note{font-size:11px;line-height:1.5;color:#627382;margin:9px 0 14px}
-#df-report .df-empty{background:#f6faf8;padding:12px 14px;border-radius:8px;color:#6a7882}
-#df-report .df-end{margin-top:26px;padding-top:12px;border-top:1px solid #dbe5e5;font-size:10px;color:#6a7882;text-align:center}
-@media(max-width:480px){#df-report.df-preview{padding:8px 5px 75px}#df-report .df-sheet{padding:18px 12px}#df-report .df-head h1{font-size:22px}#df-report .df-kpis{grid-template-columns:1fr;gap:7px}#df-report .df-kpi{padding:9px 11px}#df-report .df-kpi strong{font-size:15px}#df-report table{font-size:10px}#df-report th,#df-report td{padding:7px 5px}}
-@media print{
- @page{size:A4 portrait;margin:15mm 13mm 17mm}
- #df-report{font:9pt/1.4 Arial,sans-serif!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- #df-report .df-sheet{width:100%!important;max-width:none!important;padding:0!important;margin:0!important;box-shadow:none!important;border-radius:0!important}
- #df-report .df-head h1{font-size:22pt}
- #df-report h2{font-size:12pt;margin:15pt 0 8pt}
- #df-report .df-kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7pt;margin:8pt 0 13pt}
- #df-report .df-kpi{padding:8pt 9pt!important}
- #df-report .df-kpi span{font-size:8pt}
- #df-report .df-kpi strong{font-size:11pt}
- #df-report table{font-size:8.5pt;margin:7pt 0 12pt;border-radius:0;overflow:visible}
- #df-report th,#df-report td{padding:6pt 7pt!important}
- #df-report .df-head:before{height:5pt}
- #df-report .df-note{font-size:8pt}
- #df-report .df-end{font-size:7.5pt}
-}
+#df-report{display:none}
+#df-report.df-preview{display:block;position:fixed;inset:0;z-index:100001;overflow:auto;background:#f1f5f9;color:#17352b;padding:15px;font:14px Arial,sans-serif}
+#df-report .df-sheet{background:white;max-width:750px;margin:auto;padding:24px;border-radius:12px}
+#df-report .df-controls{display:flex;gap:8px;justify-content:space-between;max-width:750px;margin:0 auto 10px}
+#df-report .df-controls button{background:#0f766e;color:white;border:0;border-radius:8px;padding:12px}
+#df-report h1{color:#006233}#df-report h2{color:#006233;font-size:18px;margin-top:22px}
+#df-report table{width:100%;border-collapse:collapse;font-size:12px}#df-report th,#df-report td{padding:8px;border:1px solid #dbe5e5;text-align:left;overflow-wrap:anywhere}#df-report th{background:#e6f3ec}
+@media print{@page{size:A4;margin:15mm}body>*:not(#df-report){display:none!important}#df-report{display:block!important;position:static!important;overflow:visible!important;padding:0!important;background:white!important}#df-report .df-controls{display:none!important}#df-report .df-sheet{padding:0!important;max-width:none!important}#df-report tr{break-inside:avoid}#df-report thead{display:table-header-group}}
 </style>
 </head>
 <body>
@@ -1042,6 +978,24 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
           Réinitialiser les filtres
         </button>
 <div class="list mt" id="expenseList"></div>
+</section>
+<section class="page" id="chantier">
+<div class="section-title"><h2>🏗️ Chantier</h2></div>
+<div id="chAlertSummary" class="card ch-alert-summary" aria-live="polite" hidden>
+<div class="ch-alert-top"><strong>🔔 Alertes chantier</strong><button type="button" id="chGoPlanning" class="button button-soft">Voir planning</button></div>
+<div id="chAlertText"></div></div>
+<div class="ch-tabs" role="tablist" aria-label="Modules Chantier">
+<button type="button" role="tab" data-ch-tab="calc" aria-selected="true"><span>🧮</span><strong>Calculateur</strong></button>
+<button type="button" role="tab" data-ch-tab="works" aria-selected="false"><span>🏗️</span><strong>Travaux</strong></button>
+<button type="button" role="tab" data-ch-tab="plan" aria-selected="false"><span>📅</span><strong>Planning</strong></button></div>
+<div class="ch-panel" data-ch-panel="calc"><div class="card"><h3>🧮 Calculateur de matériaux</h3><p class="small muted">Calcul indépendant du budget et des dépenses.</p>
+<div class="field"><label for="chMaterial">Matériau</label><select id="chMaterial"><option value="sac">Ciment (sac)</option><option value="pièce">Briques (pièce)</option><option value="kg">Ferraille (kg)</option><option value="m³">Sable / Gravier (m³)</option><option value="m²">Carrelage (m²)</option><option value="L">Peinture (L)</option><option value="unité">Autre</option></select></div>
+<div class="ch-two"><div class="field"><label for="chQty">Quantité</label><input id="chQty" type="number" min="0" step="any" value="100"></div><div class="field"><label for="chPrice">Prix / unité (DZD)</label><input id="chPrice" type="number" min="0" step="any" value="0"></div></div><button type="button" class="button button-primary wide" id="chCalculate">Calculer le coût</button><p id="chCalcError" class="small" role="status"></p></div><div class="card ch-result" aria-live="polite"><div class="small">Coût total estimé</div><strong id="chTotal">0 DZD</strong><p id="chFormula">100 × 0 DZD</p></div></div>
+<div class="ch-panel" data-ch-panel="works" hidden><div class="card"><h3>🏗️ Avancement des travaux</h3><div class="ch-two"><div><span class="small muted">Avancement moyen indicatif</span><h2 id="chProgress">0 %</h2></div><div><span class="small muted">Étapes terminées</span><h2 id="chWorkDone">0 / 0</h2></div></div><div class="ch-track"><i id="chProgressBar"></i></div></div>
+<form id="chWorkForm" class="card"><h3 id="chWorkFormTitle">➕ Nouvelle étape</h3><input type="hidden" id="chWorkId"><div class="field"><label for="chWorkName">Nom des travaux</label><input id="chWorkName" required maxlength="100" placeholder="Ex. Fondations"></div><div class="field"><label for="chWorkPct">Avancement : <span id="chWorkPctLabel">0 %</span></label><input id="chWorkPct" type="range" min="0" max="100" step="5" value="0"></div><div class="ch-actions"><button class="button button-primary" type="submit">Enregistrer</button><button type="button" class="button button-line" id="chWorkCancel" hidden>Annuler</button></div></form><div id="chWorkList" aria-live="polite"></div></div>
+<div class="ch-panel" data-ch-panel="plan" hidden><div class="card"><h3>📅 Planning du chantier</h3><div class="ch-two"><div><span class="small muted">À faire</span><h2 id="chTodo">0</h2></div><div><span class="small muted">Terminées</span><h2 id="chDone">0</h2></div></div></div>
+<form class="card" id="chTaskForm"><h3 id="chTaskFormTitle">➕ Nouvelle intervention</h3><input type="hidden" id="chTaskId"><div class="field"><label for="chTaskName">Travaux prévus</label><input id="chTaskName" required maxlength="100" placeholder="Ex. Livraison des briques"></div><div class="ch-two"><div class="field"><label for="chTaskDate">Date prévue</label><input id="chTaskDate" type="date" required></div><div class="field"><label for="chTaskOwner">Responsable</label><input id="chTaskOwner" maxlength="80" placeholder="Ex. Maçon"></div></div><div class="ch-actions"><button class="button button-primary" type="submit">Enregistrer</button><button class="button button-line" type="button" id="chTaskCancel" hidden>Annuler</button></div></form>
+<div class="ch-tabs ch-filters" role="group" aria-label="Filtrer les interventions"><button type="button" data-ch-filter="todo" aria-pressed="true">À faire</button><button type="button" data-ch-filter="done" aria-pressed="false">Terminées</button><button type="button" data-ch-filter="all" aria-pressed="false">Toutes</button></div><div id="chTaskList" aria-live="polite"></div></div>
 </section>
 <section class="page" id="charts">
 <div class="section-title"><h2>🔎 Analyse</h2></div>
@@ -1196,7 +1150,13 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 </div><div class="card mt">
 <div class="settings-detail" style="margin:0"><strong style="text-align:left">🔊 Sons</strong><button aria-pressed="true" class="button button-soft" id="soundToggle" type="button">🔊 On</button></div>
 <div class="field" style="margin:12px 0 0"><label for="soundVolume">Volume <span id="soundVolumeValue">35 %</span></label><input aria-label="Volume des sons" id="soundVolume" max="100" min="0" step="5" type="range" value="35"/></div>
-</div><div class="card mt">
+</div><div class="card mt" id="chAlertPreferences"><h2 style="font-size:16px">🔔 Préférences des alertes Chantier</h2>
+<div class="settings-toggle-row"><label for="chAlertsEnabled">Afficher les alertes</label><input type="checkbox" class="settings-toggle" id="chAlertsEnabled" checked></div>
+<div class="settings-toggle-row"><label for="chAlertsLate">Afficher les retards</label><input type="checkbox" class="settings-toggle" id="chAlertsLate" checked></div>
+<div class="settings-toggle-row"><label for="chAlertsBadge">Pastille sur l’icône 🏗️</label><input type="checkbox" class="settings-toggle" id="chAlertsBadge" checked></div>
+<div class="field mt"><label for="chAlertDays">Prévenir avant une intervention</label><select id="chAlertDays"><option value="0">Le jour même</option><option value="1">1 jour avant</option><option value="3" selected>3 jours avant</option><option value="7">7 jours avant</option><option value="14">14 jours avant</option></select></div>
+<p class="small muted">Alertes locales calculées à l’ouverture de l’application. Pas de notification hors application.</p></div>
+<div class="card mt">
 <strong>Sauvegarde et transfert</strong>
 <div class="settings-notice mt">
             Les données sont enregistrées localement. Exportez régulièrement une sauvegarde JSON.
@@ -1206,7 +1166,7 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
               Exporter JSON
             </button>
 <button class="button button-primary" id="exportPdfButton" type="button">📄 Rapport PDF</button>
-  <button class="button button-line" id="exportCsvButton" type="button">
+<button class="button button-line" id="exportCsvButton" type="button">
               Exporter CSV
             </button>
 <button class="button button-soft" id="importJsonButton" type="button">
@@ -1227,6 +1187,7 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 <button aria-label="Accueil" class="tab active" data-page="home" title="Accueil" type="button"><span aria-hidden="true">🏠</span></button>
 <button aria-label="Dépenses" class="tab" data-page="expenses" title="Dépenses" type="button"><span aria-hidden="true">💰</span></button>
 
+<button aria-label="Chantier" class="tab" data-page="chantier" title="Chantier" type="button"><span aria-hidden="true">🏗️</span><b id="chAlertBadge" class="ch-alert-badge" hidden>0</b></button>
 <button aria-label="Analyse" class="tab" data-page="charts" title="Analyse" type="button"><span aria-hidden="true">📊</span></button>
 <button aria-label="Dûes" class="tab" data-page="commitments" title="Dûes" type="button"><span aria-hidden="true">🤝</span><b aria-label="0 somme due non soldée" class="due-count-badge" id="dueCountBadge">0</b></button>
 <button aria-label="Photos" class="tab" data-page="photos" title="Photos" type="button"><span aria-hidden="true">📸</span></button>
@@ -1358,7 +1319,7 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
 
         const STORAGE_KEY = "suivi_maison_v1";
         const SAVE_TIME_KEY = "suivi_maison_last_save";
-        const DEFAULT_STATE = { expenses: [], commitments: [], milestones: [], contacts: [] };
+        const DEFAULT_STATE = { expenses: [], commitments: [], milestones: [], contacts: [], chantierWorks: [], chantierTasks: [] };
         const SUBCATEGORIES = {
           Terrain: ["Achat du terrain", "Notaire", "Bornage", "Autres"],
           Fournitures: [
@@ -1454,6 +1415,8 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
                 commitments: Array.isArray(saved.commitments) ? saved.commitments : [],
                 milestones: Array.isArray(saved.milestones) ? saved.milestones : [],
                 contacts: Array.isArray(saved.contacts) ? saved.contacts : [],
+                chantierWorks: Array.isArray(saved.chantierWorks) ? saved.chantierWorks : [],
+                chantierTasks: Array.isArray(saved.chantierTasks) ? saved.chantierTasks : [],
               };
           } catch (error) {
             console.error(error);
@@ -1473,7 +1436,10 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
 
         function save() {
                       // Conserver les anciennes données Chantier sans les charger dans l'application.
-const date = new Date();
+const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          if (Array.isArray(current.chantierWorks)) state.chantierWorks = current.chantierWorks;
+          if (Array.isArray(current.chantierTasks)) state.chantierTasks = current.chantierTasks;
+          const date = new Date();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           localStorage.setItem(SAVE_TIME_KEY, date.toISOString());
           $("#saveStatus").textContent = `Saved : ${nowDisplay()}`;
@@ -2271,7 +2237,7 @@ const date = new Date();
           anchor.remove();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
-        async function createSafetyBackup(reason='securite'){const stored=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');const photos=await window.darfikPhotos.exportPhotos(),plans=await window.darfikPlans.exportPlans();if(!state.expenses.length&&!state.commitments.length&&!state.milestones.length&&!state.contacts.length&&!photos.length&&!plans.length)return false;const now=new Date();download(`DarFiKhoriba_${reason}_${now.toISOString().slice(0,19).replace(/:/g,'-')}.json`,JSON.stringify({backupDate:nowDisplay(),backupReason:reason,expenses:state.expenses,commitments:state.commitments,milestones:state.milestones,contacts:state.contacts,chantierWorks:stored.chantierWorks||[],chantierTasks:stored.chantierTasks||[],photos,plans},null,2),'application/json');return true;}
+        async function createSafetyBackup(reason='securite'){const stored=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');const photos=await window.darfikPhotos.exportPhotos(),plans=await window.darfikPlans.exportPlans();if(!state.expenses.length&&!state.commitments.length&&!state.milestones.length&&!state.contacts.length&&!(stored.chantierWorks||[]).length&&!(stored.chantierTasks||[]).length&&!photos.length&&!plans.length)return false;const now=new Date();download(`DarFiKhoriba_${reason}_${now.toISOString().slice(0,19).replace(/:/g,'-')}.json`,JSON.stringify({backupDate:nowDisplay(),backupReason:reason,expenses:state.expenses,commitments:state.commitments,milestones:state.milestones,contacts:state.contacts,chantierWorks:stored.chantierWorks||[],chantierTasks:stored.chantierTasks||[],photos,plans},null,2),'application/json');return true;}
           $("#exportJsonButton").addEventListener("click", exportJson);
         $("#exportCsvButton").addEventListener("click", () => {
           const rows = state.expenses.map((expense) =>
@@ -2311,9 +2277,10 @@ const date = new Date();
             const backupCreated = await createSafetyBackup("avant_import");
               await window.darfikMedia.restoreBoth(imported.photos ?? [], imported.plans ?? []);
             if (backupCreated) await new Promise((resolve) => setTimeout(resolve, 350));
-            state = { expenses: imported.expenses, commitments: imported.commitments, milestones: Array.isArray(imported.milestones) ? imported.milestones : [], contacts: Array.isArray(imported.contacts) ? imported.contacts : [] };
+            state = { expenses: imported.expenses, commitments: imported.commitments, milestones: Array.isArray(imported.milestones) ? imported.milestones : [], contacts: Array.isArray(imported.contacts) ? imported.contacts : [], chantierWorks: Array.isArray(imported.chantierWorks) ? imported.chantierWorks : [], chantierTasks: Array.isArray(imported.chantierTasks) ? imported.chantierTasks : [] };
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             save();
+            window.dispatchEvent(new Event('storage'));
             alert(
               backupCreated
                 ? "Import terminé. La sauvegarde des anciennes données a été téléchargée."
@@ -2327,7 +2294,7 @@ const date = new Date();
           }
         });
         $("#clearDataButton").addEventListener("click", async () => {
-          if (!state.expenses.length && !state.commitments.length && !state.milestones.length && !state.contacts.length ) {
+          if (!state.expenses.length && !state.commitments.length && !state.milestones.length && !state.contacts.length && !(state.chantierWorks||[]).length && !(state.chantierTasks||[]).length ) {
             alert("Il n'y a aucune donnée à effacer.");
             return;
           }
@@ -2342,7 +2309,7 @@ const date = new Date();
           state = structuredClone(DEFAULT_STATE);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           save();
-          window.dispatchEvent(new Event('darfik-chantier-refresh'));
+          window.dispatchEvent(new Event('storage'));
           alert(
             "Toutes les données ont été effacées. La sauvegarde de sécurité a été téléchargée.",
           );
@@ -2562,56 +2529,56 @@ buttons.forEach((button,index)=>{
 })();
 </script>
 
-<div id="df-report" aria-hidden="true"></div>
 <script>(()=>{'use strict';
-const button=document.getElementById('exportPdfButton');const target=document.getElementById('df-report');if(!button||!target)return;
-const key='suivi_maison_v1';const money=n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(Number(n)||0)+' DZD';
-const integer=n=>new Intl.NumberFormat('fr-FR').format(Math.round(Number(n)||0));
-const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rows=(headers,items)=>'<table class="'+(headers[0]==='Date'?'df-table-date ':'')+(headers.includes('Statut')?'df-table-status':'')+'"><thead><tr>'+headers.map(h=>'<th>'+escape(h)+'</th>').join('')+'</tr></thead><tbody>'+items.map(row=>'<tr>'+row.map((v,i)=>'<td'+(i===row.length-1?' class="df-num"':'')+'>'+escape(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
-const heading=s=>'<h2>'+escape(s)+'</h2>';
-const empty='<p class="df-empty">Aucune donnée enregistrée.</p>';
-const normalizeDate=v=>{const x=String(v||'');return /^\d{4}-\d{2}-\d{2}$/.test(x)?x.slice(8)+'-'+x.slice(5,7)+'-'+x.slice(0,4):x};
-function report(){let data;try{data=JSON.parse(localStorage.getItem(key)||'{}')}catch{throw Error('Données locales illisibles.')}if(!data||typeof data!=='object')throw Error('Données locales invalides.');
- const expenses=Array.isArray(data.expenses)?data.expenses:[],commitments=Array.isArray(data.commitments)?data.commitments:[],milestones=Array.isArray(data.milestones)?data.milestones:[];
- const works=Array.isArray(data.chantierWorks)?data.chantierWorks:[],tasks=Array.isArray(data.chantierTasks)?data.chantierTasks:[];
- const n=v=>Number.isFinite(Number(v))?Number(v):0;
- const total=expenses.reduce((a,e)=>a+n(e.dzd),0),due=commitments.reduce((a,c)=>a+n(c.amountDzd),0);
- const payments=new Map();expenses.forEach(e=>{if(e.commitmentId)payments.set(e.commitmentId,(payments.get(e.commitmentId)||0)+n(e.dzd))});
- const paid=commitments.reduce((a,c)=>a+(payments.get(c.id)||0),0),remaining=commitments.reduce((a,c)=>a+Math.max(0,n(c.amountDzd)-(payments.get(c.id)||0)),0);
- const categories=['Terrain','Fournitures',"Main-d'œuvre",'Autres'];
- const byCategory=categories.map(cat=>[cat,expenses.filter(e=>e.category===cat).length,money(expenses.filter(e=>e.category===cat).reduce((a,e)=>a+n(e.dzd),0))]);
- const now=new Date().toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'});
- const kpi=(label,value)=>'<div class="df-kpi"><span>'+escape(label)+'</span><strong>'+escape(value)+'</strong></div>';
- let html='<div class="df-head"><h1>DarFiKhoriba · Rapport de chantier</h1><div class="df-sub">Khoriba, Algérie · Édité le '+escape(now)+'</div></div>';
- html+='<div class="df-kpis">'+kpi('Dépenses totales',money(total))+kpi('Sommes convenues',money(due))+kpi('Reste à payer',money(remaining))+'</div>';
- html+=heading('Bilan financier par catégorie')+rows(['Catégorie','Opérations','Montant'],byCategory);
- html+=heading('Sommes dues et remboursements')+'<div class="df-kpis">'+kpi('Versé sur sommes dues',money(paid))+kpi('Engagements',integer(commitments.length))+kpi('Non soldées',integer(commitments.filter(c=>n(c.amountDzd)>(payments.get(c.id)||0)).length))+'</div>';
- html+=commitments.length?rows(['Objet / bénéficiaire','Statut','Reste'],commitments.map(c=>{const a=n(c.amountDzd),p=payments.get(c.id)||0;return [(c.label||'')+' / '+(c.beneficiary||''),p<=0?'À débuter':p>=a?'Terminé':'En cours',money(Math.max(0,a-p))]})):empty;
- html+=heading('Dernières dépenses');const latest=[...expenses].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,25);
- html+=latest.length?rows(['Date','Description / catégorie','Montant'],latest.map(e=>[normalizeDate(e.date),(e.description||'')+' / '+(e.category||''),money(e.dzd)])):empty;
- if(expenses.length>25)html+='<p class="df-note">25 dernières dépenses affichées sur '+integer(expenses.length)+'. Le total tient compte de toutes les dépenses.</p>';
- html+=heading('Grandes étapes');html+=milestones.length?rows(['Date','Fait marquant'],[...milestones].sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))).map(m=>[normalizeDate(m.date),m.fact||''])):empty;
- if(works.length){html+=heading('Avancement des travaux');const avg=works.reduce((a,w)=>a+n(w.pct),0)/works.length;html+='<p class="df-note">Avancement moyen indicatif : '+integer(avg)+' % (moyenne simple).</p>';html+=rows(['Étape','Avancement'],works.map(w=>[w.name||'',integer(w.pct)+' %']))}
- if(tasks.length){html+=heading('Planning des interventions');html+=rows(['Date','Intervention / responsable','Statut'],[...tasks].sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))).map(t=>[normalizeDate(t.date),(t.name||'')+' / '+(t.owner||'Non attribué'),t.done?'Terminé':'À faire']))}
- html+='<p class="df-note">Rapport établi à partir des données enregistrées localement dans DarFiKhoriba. Montants en DZD. Les médias (photos et plans) ne sont pas intégrés à cette version du rapport.</p>';
- html+='<div class="df-end">DarFiKhoriba · Suivi de construction · Khoriba, Algérie</div>';
- target.innerHTML=html;
-}
-function closePreview(){target.classList.remove('df-preview');target.innerHTML='';document.body.style.overflow=''}
-button.addEventListener('click',()=>{
- try{
-  report();
-  const body=target.innerHTML;
-  target.innerHTML='<div class="df-controls"><button type="button" id="dfClose">✕ Fermer</button><button type="button" id="dfPrint">📄 Imprimer / Enregistrer PDF</button></div><div class="df-sheet">'+body+'</div>';
-  target.classList.add('df-preview');document.body.style.overflow='hidden';
-  document.getElementById('dfClose').addEventListener('click',closePreview);
-  document.getElementById('dfPrint').addEventListener('click',()=>{try{window.print()}catch(e){alert('Impression non disponible dans ce navigateur : '+e.message)}});
- }catch(e){alert('Rapport indisponible : '+e.message)}
-});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&target.classList.contains('df-preview'))closePreview()});
+const root=document.getElementById('chantier');if(!root)return;
+const $=id=>document.getElementById(id), $$=q=>[...document.querySelectorAll(q)];
+const KEY='suivi_maison_v1',PREF='darfikhoriba_chantier_alerts_v1';
+const defaults={enabled:true,late:true,badge:true,days:3};
+function prefs(){try{return {...defaults,...JSON.parse(localStorage.getItem(PREF)||'{}')}}catch{return {...defaults}}}
+function read(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');return d&&typeof d==='object'?d:{}}catch{return {}}}
+function list(k){const v=read()[k];return Array.isArray(v)?v:[]}
+function update(k,items){try{const d=read();d[k]=items;localStorage.setItem(KEY,JSON.stringify(d));localStorage.setItem('suivi_maison_last_save',new Date().toISOString());renderAll();return true}catch(e){alert('Enregistrement impossible : '+e.message);return false}}
+const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+const fmt=n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2}).format(n);
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+function showTab(key){$$('[data-ch-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.chTab===key)));$$('[data-ch-panel]').forEach(p=>p.hidden=p.dataset.chPanel!==key)}
+$$('[data-ch-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.chTab)));
+$('chGoPlanning').addEventListener('click',()=>showTab('plan'));
+function calc(){const qr=$('chQty').value.trim(),pr=$('chPrice').value.trim(),q=Number(qr),p=Number(pr);if(!qr||!pr||!Number.isFinite(q)||!Number.isFinite(p)||q<0||p<0||q>1e9||p>1e12||q*p>1e15){$('chCalcError').textContent='Saisis une quantité et un prix valides.';$('chTotal').textContent='Calcul indisponible';$('chFormula').textContent='';return}$('chCalcError').textContent='';$('chTotal').textContent=fmt(q*p)+' DZD';$('chFormula').textContent=fmt(q)+' '+$('chMaterial').value+' × '+fmt(p)+' DZD'}
+$('chCalculate').addEventListener('click',calc);$('chMaterial').addEventListener('change',calc);calc();
+function resetWork(){$('chWorkForm').reset();$('chWorkId').value='';$('chWorkPctLabel').textContent='0 %';$('chWorkFormTitle').textContent='➕ Nouvelle étape';$('chWorkCancel').hidden=true}
+$('chWorkCancel').addEventListener('click',resetWork);$('chWorkPct').addEventListener('input',()=>{$('chWorkPctLabel').textContent=$('chWorkPct').value+' %'});
+$('chWorkForm').addEventListener('submit',e=>{e.preventDefault();const name=$('chWorkName').value.trim(),pct=Number($('chWorkPct').value),id=$('chWorkId').value;if(!name)return;const a=list('chantierWorks');if(update('chantierWorks',id?a.map(w=>w.id===id?{...w,name,pct}:w):[...a,{id:uid(),name,pct}]))resetWork()});
+function renderWorks(){const a=list('chantierWorks'),box=$('chWorkList');box.replaceChildren();const avg=a.length?Math.round(a.reduce((s,w)=>s+(Number(w.pct)||0),0)/a.length):0;$('chProgress').textContent=avg+' %';$('chProgressBar').style.width=Math.max(0,Math.min(100,avg))+'%';$('chWorkDone').textContent=a.filter(w=>Number(w.pct)===100).length+' / '+a.length;if(!a.length){box.append(el('div','Aucune étape enregistrée.','card'));return}a.forEach(w=>{const card=el('article',undefined,'card'),head=el('div',undefined,'ch-rowhead'),name=el('strong',w.name),status=el('span',w.pct===100?'✅ Terminé':w.pct===0?'⚪ À commencer':'🟠 En cours','small'),bar=el('div',undefined,'ch-track'),fill=el('i');fill.style.width=Math.max(0,Math.min(100,Number(w.pct)||0))+'%';bar.append(fill);head.append(name,status);const label=el('p',w.pct+' %','small'),actions=el('div',undefined,'ch-actions'),edit=el('button','✏️ Modifier','button button-line'),del=el('button','🗑️ Supprimer','button button-line');edit.type=del.type='button';edit.onclick=()=>{$('chWorkId').value=w.id;$('chWorkName').value=w.name;$('chWorkPct').value=w.pct;$('chWorkPctLabel').textContent=w.pct+' %';$('chWorkFormTitle').textContent='Modifier une étape';$('chWorkCancel').hidden=false;$('chWorkForm').scrollIntoView({behavior:'smooth',block:'center'})};del.onclick=()=>{if(confirm('Supprimer cette étape ?'))update('chantierWorks',list('chantierWorks').filter(x=>x.id!==w.id))};actions.append(edit,del);card.append(head,label,bar,actions);box.append(card)})}
+let filter='todo';function resetTask(){$('chTaskForm').reset();$('chTaskId').value='';$('chTaskFormTitle').textContent='➕ Nouvelle intervention';$('chTaskCancel').hidden=true}
+$('chTaskCancel').addEventListener('click',resetTask);$('chTaskForm').addEventListener('submit',e=>{e.preventDefault();const name=$('chTaskName').value.trim(),date=$('chTaskDate').value,owner=$('chTaskOwner').value.trim(),id=$('chTaskId').value;if(!name||!/^\d{4}-\d{2}-\d{2}$/.test(date))return;const a=list('chantierTasks');if(update('chantierTasks',id?a.map(t=>t.id===id?{...t,name,date,owner}:t):[...a,{id:uid(),name,date,owner,done:false}]))resetTask()});
+$$('[data-ch-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.chFilter;renderTasks()});
+function daysUntil(date){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(date)))return null;const d=new Date(date+'T12:00:00'),today=new Date();today.setHours(12,0,0,0);return Math.round((d-today)/86400000)}
+function taskStatus(t){if(t.done)return {label:'✅ Terminé',cls:'ch-complete',type:'done'};const d=daysUntil(t.date);if(d===null)return {label:'Date invalide',cls:'ch-future',type:'future'};if(d<0)return {label:'🔴 '+(-d)+' j de retard',cls:'ch-late',type:'late'};if(d<=prefs().days)return {label:d===0?'🟠 Aujourd’hui':d===1?'🟠 Demain':'🟠 Dans '+d+' jours',cls:'ch-soon',type:'soon'};return {label:'🔵 À venir',cls:'ch-future',type:'future'}}
+function renderTasks(){const a=list('chantierTasks'),box=$('chTaskList');$('chTodo').textContent=a.filter(t=>!t.done).length;$('chDone').textContent=a.filter(t=>t.done).length;$$('[data-ch-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.chFilter===filter)));box.replaceChildren();const visible=a.filter(t=>filter==='all'||(filter==='done'?t.done:!t.done)).sort((x,y)=>String(x.date).localeCompare(String(y.date)));if(!visible.length){box.append(el('div','Aucune intervention dans cet onglet.','card'));return}visible.forEach(t=>{const card=el('article',undefined,'card'),row=el('label',undefined,'ch-check'),check=el('input');check.type='checkbox';check.checked=!!t.done;check.setAttribute('aria-label','Terminer '+t.name);check.onchange=()=>update('chantierTasks',list('chantierTasks').map(x=>x.id===t.id?{...x,done:check.checked}:x));const content=el('div'),title=el('strong',t.name),meta=el('p',(t.date||'').split('-').reverse().join('/')+' · '+(t.owner||'Non attribué'),'small muted'),st=taskStatus(t),status=el('span',st.label,'ch-task-status '+st.cls);if(t.done)title.style.textDecoration='line-through';content.append(title,meta,status);row.append(check,content);const actions=el('div',undefined,'ch-actions'),edit=el('button','✏️ Modifier','button button-line'),del=el('button','🗑️ Supprimer','button button-line');edit.type=del.type='button';edit.onclick=()=>{$('chTaskId').value=t.id;$('chTaskName').value=t.name;$('chTaskDate').value=t.date;$('chTaskOwner').value=t.owner||'';$('chTaskFormTitle').textContent='Modifier une intervention';$('chTaskCancel').hidden=false;$('chTaskForm').scrollIntoView({behavior:'smooth',block:'center'})};del.onclick=()=>{if(confirm('Supprimer cette intervention ?'))update('chantierTasks',list('chantierTasks').filter(x=>x.id!==t.id))};actions.append(edit,del);card.append(row,actions);box.append(card)})}
+function renderAlerts(){const p=prefs(),a=list('chantierTasks').filter(t=>!t.done),late=a.filter(t=>taskStatus(t).type==='late'),soon=a.filter(t=>taskStatus(t).type==='soon');const visibleLate=p.late?late:[],count=visibleLate.length+soon.length;const badge=$('chAlertBadge');badge.hidden=!p.enabled||!p.badge||count===0;badge.textContent=count>99?'99+':String(count);badge.setAttribute('aria-label',count+' alertes chantier');const panel=$('chAlertSummary');panel.hidden=!p.enabled||count===0;const box=$('chAlertText');box.replaceChildren();if(!panel.hidden){if(visibleLate.length)box.append(el('div','🔴 '+visibleLate.length+' intervention(s) en retard','ch-alert-line'));if(soon.length)box.append(el('div','🟠 '+soon.length+' intervention(s) dans les '+p.days+' prochains jours','ch-alert-line'));const names=[...visibleLate,...soon].slice(0,3);names.forEach(t=>box.append(el('div','• '+t.name+' : '+taskStatus(t).label,'ch-alert-line')))}}
+const settings=[['chAlertsEnabled','enabled'],['chAlertsLate','late'],['chAlertsBadge','badge'],['chAlertDays','days']];function savePref(){const p={};settings.forEach(([id,key])=>{const e=$(id);p[key]=e.type==='checkbox'?e.checked:Number(e.value)});localStorage.setItem(PREF,JSON.stringify(p));renderAll()}
+settings.forEach(([id,key])=>{const e=$(id);e[e.type==='checkbox'?'checked':'value']=prefs()[key];e.addEventListener('change',savePref)});
+function renderAll(){renderWorks();renderTasks();renderAlerts()}renderAll();
+window.addEventListener('storage',renderAll);window.addEventListener('focus',renderAll);document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderAll()});
+// Réinitialisation / import JSON dans l'application principale.
+$('importJsonFile')?.addEventListener('change',()=>setTimeout(renderAll,1200));
 })();
 </script>
-
-</body>
+<div id="df-report" aria-hidden="true"></div><script>
+(()=>{'use strict';const button=document.getElementById('exportPdfButton'),panel=document.getElementById('df-report');if(!button||!panel)return;
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=x=>new Intl.NumberFormat('fr-FR').format(Math.round(Number(x)||0));
+const table=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+function close(){panel.classList.remove('df-preview');panel.innerHTML='';document.body.style.overflow=''}
+button.addEventListener('click',()=>{try{const data=JSON.parse(localStorage.getItem('suivi_maison_v1')||'{}');const expenses=Array.isArray(data.expenses)?data.expenses:[],commitments=Array.isArray(data.commitments)?data.commitments:[],works=Array.isArray(data.chantierWorks)?data.chantierWorks:[],tasks=Array.isArray(data.chantierTasks)?data.chantierTasks:[];
+const total=expenses.reduce((a,e)=>a+(Number(e.dzd)||0),0);let html='<h1>DarFiKhoriba 🇩🇿</h1><p>Rapport de chantier · '+esc(new Date().toLocaleDateString('fr-FR'))+'</p><h2>Bilan financier</h2><p>Dépenses totales : <strong>'+num(total)+' DZD</strong></p>';
+html+='<h2>Dépenses récentes</h2>'+table(['Date','Description','DZD'],expenses.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,25).map(e=>[e.date,e.description,num(e.dzd)]));
+html+='<h2>Sommes dues</h2>'+table(['Objet','Convenu','Versé'],commitments.map(c=>[c.label,num(c.amountDzd),num(expenses.filter(e=>e.commitmentId===c.id).reduce((a,e)=>a+(Number(e.dzd)||0),0))]));
+html+='<h2>Travaux</h2>'+table(['Étape','Avancement'],works.map(w=>[w.name,w.pct+' %']));
+html+='<h2>Planning</h2>'+table(['Date','Intervention','Statut'],tasks.map(t=>[t.date,t.name,t.done?'Terminé':'À faire']));
+html+='<p style="font-size:11px">Rapport local. Les photos ne sont pas intégrées.</p>';
+panel.innerHTML='<div class="df-controls"><button type="button" id="dfClose">✕ Fermer</button><button type="button" id="dfPrint">📄 Imprimer / PDF</button></div><div class="df-sheet">'+html+'</div>';panel.classList.add('df-preview');document.body.style.overflow='hidden';document.getElementById('dfClose').onclick=close;document.getElementById('dfPrint').onclick=()=>window.print()}catch(e){alert('Rapport indisponible : '+e.message)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('df-preview'))close()});})();
+</script></body>
 </html>
