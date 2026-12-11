@@ -2516,6 +2516,7 @@ buttons.forEach((button,index)=>{
 })();
 </script>
 
+<div id="df-report" aria-hidden="true"></div>
 <script>(()=>{'use strict';
 const button=document.getElementById('exportPdfButton');const target=document.getElementById('df-report');if(!button||!target)return;
 const key='suivi_maison_v1';const money=n=>new Intl.NumberFormat('fr-FR',{minimumFractionDigits:3,maximumFractionDigits:3}).format((Number(n)||0)/1e6)+' DZD';
@@ -2564,6 +2565,6 @@ button.addEventListener('click',()=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&target.classList.contains('df-preview'))closePreview()});
 })();
 </script>
-<div id="df-report" aria-hidden="true"></div>
+
 </body>
 </html>
