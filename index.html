@@ -2449,5 +2449,95 @@ buttons.forEach((button,index)=>{
 })();
 </script>
 
+
+<style>
+.report-modal{position:fixed;inset:0;z-index:10001;background:rgba(15,23,42,.65);display:none;align-items:center;justify-content:center;padding:16px}
+#reportCustomDates[hidden]{display:none!important}.report-modal.open{display:flex}.report-panel{width:min(100%,480px);max-height:90vh;overflow:auto;background:var(--card);color:var(--text);border-radius:20px;padding:22px;box-shadow:0 20px 60px #0004}
+.report-panel h2{margin:0 0 8px}.report-panel .field{margin:14px 0}.report-actions{display:flex;gap:8px;margin-top:16px}.report-actions button{flex:1}.report-panel .small{line-height:1.5}
+</style>
+<div class="report-modal" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+ <div class="report-panel">
+  <h2 id="reportModalTitle">📄 Rapport complet DarFiKhoriba</h2>
+  <p class="small muted">Le rapport est calculé à partir des données enregistrées sur cet appareil. Choisissez une période, puis utilisez « Enregistrer en PDF » dans la fenêtre d'impression.</p>
+  <div class="field"><label for="reportPeriod">Période</label><select id="reportPeriod"><option value="all">Depuis le début</option><option value="year">Année en cours</option><option value="12m">12 derniers mois</option><option value="6m">6 derniers mois</option><option value="3m">3 derniers mois</option><option value="month">Mois en cours</option><option value="custom">Dates personnalisées</option></select></div>
+  <div class="grid2" id="reportCustomDates" hidden><div class="field"><label for="reportFrom">Du</label><input type="date" id="reportFrom"></div><div class="field"><label for="reportTo">Au</label><input type="date" id="reportTo"></div></div>
+  <div class="field"><label><input type="checkbox" id="reportIncludePhotos" checked style="width:auto;margin-right:8px">Inclure les photos</label></div>
+  <div class="field"><label><input type="checkbox" id="reportIncludePlans" checked style="width:auto;margin-right:8px">Inclure les plans (aperçus image et inventaire PDF)</label></div>
+  <div class="field"><label><input type="checkbox" id="reportIncludeExpenses" checked style="width:auto;margin-right:8px">Inclure le registre détaillé des dépenses</label></div>
+  <p id="reportMessage" class="small muted" aria-live="polite"></p>
+  <div class="report-actions"><button type="button" class="button button-line" id="reportCancel">Annuler</button><button type="button" class="button button-primary" id="reportGenerate">Générer le PDF</button></div>
+ </div>
+</div>
+<script>
+(()=>{'use strict';
+const byId=id=>document.getElementById(id), KEY='suivi_maison_v1';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=v=>Number.isFinite(Number(v))?Number(v):0;
+const fmt=(v,d=3)=>new Intl.NumberFormat('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n(v));
+const dz=v=>fmt(n(v)/1e6)+' DZD';const euro=v=>fmt(v,2)+' €';
+const iso=v=>{let t=String(v||'');let m=t.match(/^(\d{2})-(\d{2})-(\d{4})$/);return m?`${m[3]}-${m[2]}-${m[1]}`:t};
+const nice=v=>{if(!v)return 'Non renseigné';let d=new Date(iso(v)+'T12:00:00');return isNaN(d)?esc(v):d.toLocaleDateString('fr-FR')};
+const today=()=>new Date().toISOString().slice(0,10);
+const btn=document.createElement('button');btn.type='button';btn.className='button button-soft wide mt';btn.textContent='📄 Générer le rapport PDF complet';
+const home=document.querySelector('#home .hero');home?.insertAdjacentElement('afterend',btn);
+const settingsBtn=btn.cloneNode(true);document.querySelector('#settings-panel-preferences')?.append(settingsBtn);
+const modal=byId('reportModal'),period=byId('reportPeriod'),dates=byId('reportCustomDates');
+[btn,settingsBtn].forEach(b=>b.addEventListener('click',()=>{modal.classList.add('open');byId('reportMessage').textContent='';}));
+byId('reportCancel').addEventListener('click',()=>modal.classList.remove('open'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+period.addEventListener('change',()=>{dates.hidden=period.value!=='custom';});
+function range(){const end=today(), now=new Date(end+'T12:00:00');let from='',to='';const v=period.value;
+ if(v==='custom'){from=byId('reportFrom').value;to=byId('reportTo').value;if(from&&to&&from>to)throw Error('La date de début doit précéder la date de fin.');}
+ else if(v==='year'){from=end.slice(0,4)+'-01-01';to=end;}
+ else if(v==='month'){from=end.slice(0,7)+'-01';to=end;}
+ else if(['3m','6m','12m'].includes(v)){let d=new Date(now);d.setMonth(d.getMonth()-Number(v.slice(0,-1)));from=d.toISOString().slice(0,10);to=end;}
+ return {from,to,label:from||to?`${from?nice(from):'Début'} au ${to?nice(to):'aujourd’hui'}`:'Depuis le début'};
+}
+function table(head,rows){return `<table><thead><tr>${head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${head.length}">Aucune donnée sur la période.</td></tr>`}</tbody></table>`;}
+function bars(items,max){return `<div class="bars">${items.map(([label,val])=>`<div class="barrow"><div class="barlabel">${esc(label)}</div><div class="bartrack"><div class="barfill" style="width:${max>0?Math.max(0,Math.min(100,val/max*100)):0}%"></div></div><strong>${dz(val)}</strong></div>`).join('')}</div>`;}
+function group(items,key){const m=new Map();items.forEach(x=>m.set(key(x),(m.get(key(x))||0)+n(x.dzd)));return [...m].sort((a,b)=>b[1]-a[1]);}
+function section(title,content){return `<section class="report-section"><h2>${esc(title)}</h2>${content}</section>`;}
+function photoHtml(items,title){if(!items.length)return section(title,'<p>Aucun fichier disponible.</p>');return section(title,`<div class="gallery">${items.map(x=>{const mime=x.mime||'image/jpeg';const img=mime.startsWith('image/')&&x.data?`<img src="data:${esc(mime)};base64,${x.data}" alt="${esc(x.name||'Chantier')}">`:'<div class="pdfitem">📄 Document PDF (voir la sauvegarde JSON)</div>';return `<figure>${img}<figcaption>${esc(x.name||x.caption||'Sans titre')} · ${esc(x.date||'')}</figcaption></figure>`;}).join('')}</div>`);}
+function styles(){return `<style>
+@page{size:A4;margin:16mm 14mm 17mm}*{box-sizing:border-box}body{font:10.5pt/1.48 Arial,Helvetica,sans-serif;color:#172b35;margin:0;background:white}h1,h2,h3{color:#0f766e}h1{font-size:29pt;line-height:1.13;margin:12px 0}h2{font-size:16pt;border-bottom:2px solid #0f766e;padding-bottom:6px;margin:0 0 15px}h3{font-size:11.5pt;margin:18px 0 7px}.cover{min-height:225mm;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;border-top:14px solid #0f766e;padding:25px}.cover .eyebrow{font-size:14pt;color:#0f766e;font-weight:bold}.cover .subtitle{font-size:17pt;color:#64748b}.cover .stamp{background:#e7f6f3;padding:14px 18px;border-radius:12px;margin-top:28px}.report-section{break-before:page;page-break-before:always}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.metric{border:1px solid #cfe6e2;background:#f2faf8;border-radius:10px;padding:13px;min-height:76px}.metric span{display:block;color:#64748b;font-size:9pt}.metric strong{display:block;color:#0f766e;font-size:13pt;margin-top:5px}.note{padding:12px 14px;background:#f1f5f9;border-left:4px solid #0f766e;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:8.3pt;table-layout:fixed}th,td{padding:7px 6px;border-bottom:1px solid #e2e8f0;text-align:left;overflow-wrap:anywhere;vertical-align:top}th{background:#e0f2ef;color:#115e59}tr{break-inside:avoid}.bars{display:grid;gap:12px;margin:16px 0}.barrow{display:grid;grid-template-columns:125px 1fr 115px;align-items:center;gap:8px;font-size:9pt}.barlabel{overflow-wrap:anywhere}.bartrack{height:14px;background:#e2e8f0;border-radius:10px;overflow:hidden}.barfill{height:100%;background:#0f766e}.barrow strong{text-align:right;font-size:8.5pt}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px}.gallery figure{margin:0;break-inside:avoid;border:1px solid #ddd;padding:8px;border-radius:8px}.gallery img{width:100%;height:190px;object-fit:contain}.gallery figcaption{font-size:9pt;color:#475569;margin-top:7px}.pdfitem{height:150px;background:#f1f5f9;display:grid;place-items:center;text-align:center;padding:12px}.small{font-size:9pt;color:#64748b}.page-footer{position:fixed;bottom:-10mm;right:0;color:#94a3b8;font-size:8pt}@media screen{body{max-width:850px;margin:24px auto;padding:20px;box-shadow:0 4px 25px #0002}.report-section{padding-top:30px;border-top:2px solid #ddd;margin-top:40px}}@media print{.cover{break-after:page}.report-section{break-before:page}.gallery img{max-height:190px}thead{display:table-header-group}}
+</style>`;}
+async function generate(){const msg=byId('reportMessage'),gen=byId('reportGenerate');gen.disabled=true;msg.textContent='Préparation du rapport…';try{
+ const r=range(),saved=JSON.parse(localStorage.getItem(KEY)||'{}'),filter=x=>(!r.from||iso(x.date)>=r.from)&&(!r.to||iso(x.date)<=r.to);
+ const expenses=(saved.expenses||[]).filter(filter).sort((a,b)=>iso(a.date).localeCompare(iso(b.date)));
+ const milestones=(saved.milestones||[]).filter(filter).sort((a,b)=>iso(a.date).localeCompare(iso(b.date)));
+ const allCommitments=saved.commitments||[];
+ // Engagements : état à la fin de la période, seuls ceux avec des paiements sur la période sont présentés dans le flux périodique.
+ const cutoff=r.to||'9999-12-31';const paymentsTo=id=>(saved.expenses||[]).filter(x=>x.commitmentId===id&&iso(x.date)<=cutoff).reduce((s,x)=>s+n(x.dzd),0);
+ const total=expenses.reduce((s,x)=>s+n(x.dzd),0),totalEur=expenses.reduce((s,x)=>s+n(x.eur),0);
+ const cat=group(expenses,x=>x.category||'Autres'),supply=group(expenses.filter(x=>x.category==='Fournitures'),x=>x.subcategory||'Non renseigné'),labor=group(expenses.filter(x=>x.category==="Main-d'œuvre"),x=>x.subcategory||'Non renseigné');
+ const monthly=group(expenses,x=>iso(x.date).slice(0,7)).sort((a,b)=>a[0].localeCompare(b[0]));
+ const due=allCommitments.reduce((s,x)=>s+n(x.amountDzd),0),paid=allCommitments.reduce((s,x)=>s+paymentsTo(x.id),0),rest=Math.max(0,due-paid);
+ const m=(label,val)=>`<div class="metric"><span>${esc(label)}</span><strong>${esc(val)}</strong></div>`;
+ const cover=`<div class="cover"><div class="eyebrow">🇩🇿 DAR FI KHORIBA</div><h1>Rapport complet<br>du chantier</h1><p class="subtitle">Hocine &amp; Djamila · Khoriba, Algérie</p><div class="stamp"><strong>Période :</strong> ${esc(r.label)}<br><strong>Édité le :</strong> ${new Date().toLocaleDateString('fr-FR')}</div><p class="small" style="margin-top:50px">Données issues de l'application DarFiKhoriba. Montants affichés selon la convention de l'application (1,000 DZD = 1 000 000 unités internes).</p></div>`;
+ let html=cover;
+ html+=section('01 · Tableau de bord',`<div class="metrics">${m('Dépenses sur la période',dz(total))}${m('Équivalent en euros',euro(totalEur))}${m('Opérations',String(expenses.length))}${m('Engagements convenus (cumul)',dz(due))}${m('Versé sur engagements (cumul à fin de période)',dz(paid))}${m('Reste à payer (cumul)',dz(rest))}</div><div class="note">Les dépenses et graphiques sont filtrés par période. Les engagements sont affichés en cumul à la date de fin choisie, car leur date de création ne représente pas nécessairement la date de l'accord.</div>`);
+ html+=section('02 · Répartition des dépenses',bars(cat,total)+table(['Catégorie','Opérations','Total','Part'],cat.map(([k,v])=>[k,String(expenses.filter(x=>(x.category||'Autres')===k).length),dz(v),total?fmt(v/total*100,1)+' %':'0 %'])));
+ html+=section('03 · Fournitures',bars(supply,Math.max(0,...supply.map(x=>x[1])))+table(['Sous-catégorie','Montant'],supply.map(([k,v])=>[k,dz(v)])));
+ html+=section('04 · Main-d’œuvre',bars(labor,Math.max(0,...labor.map(x=>x[1])))+table(['Métier','Montant'],labor.map(([k,v])=>[k,dz(v)])));
+ html+=section('05 · Évolution financière',bars(monthly,Math.max(0,...monthly.map(x=>x[1])))+`<div class="metrics">${m('Dépense moyenne',dz(expenses.length?total/expenses.length:0))}${m('Plus grosse dépense',dz(Math.max(0,...expenses.map(x=>n(x.dzd)))))}${m('Mois le plus coûteux',monthly.length?monthly.reduce((a,b)=>a[1]>b[1]?a:b)[0]:'—')}</div>`);
+ const commitments=allCommitments.map(x=>{const p=paymentsTo(x.id),v=n(x.amountDzd);return [x.label||'Engagement',x.beneficiary||'',dz(v),dz(p),dz(Math.max(0,v-p)),v?fmt(Math.min(100,p/v*100),1)+' %':'—'];});
+ html+=section('06 · Sommes dues et versements',table(['Objet','Bénéficiaire','Convenu','Versé','Reste','Avancement'],commitments)+`<p class="small">Situation cumulée à la fin de la période. Les engagements ne comportent pas de date contractuelle dédiée dans le JSON.</p>`);
+ html+=section('07 · Chronologie des grandes étapes',table(['Date','Fait marquant'],milestones.map(x=>[nice(x.date),x.fact||''])));
+ html+=section('08 · Contacts du chantier',table(['Métier','Contact','Téléphone'],(saved.contacts||[]).map(x=>[x.trade||'',(x.firstName||'')+' '+(x.lastName||''),x.phone||''])));
+ const works=saved.chantierWorks||[],tasks=(saved.chantierTasks||[]).filter(filter);
+ html+=section('09 · Travaux et tâches enregistrés',`<h3>Travaux</h3>${table(['Lot','Avancement indiqué'],works.map(x=>[x.name||'',x.pct!=null?fmt(x.pct,0)+' %':'Non renseigné']))}<h3>Tâches de la période</h3>${table(['Date','Tâche','Statut'],tasks.map(x=>[nice(x.date),x.name||'',x.done?'Terminée':'À faire']))}<p class="small">Les travaux proviennent du JSON de sauvegarde ; ils ne sont pas nécessairement mis à jour par l'interface actuelle.</p>`);
+ if(byId('reportIncludePhotos').checked||byId('reportIncludePlans').checked){msg.textContent='Chargement des images et plans…';const photos=byId('reportIncludePhotos').checked?await window.darfikMedia.exportPhotos():[],plans=byId('reportIncludePlans').checked?await window.darfikMedia.exportPlans():[];
+ if(byId('reportIncludePhotos').checked)html+=photoHtml(photos,'10 · Photographies du chantier');
+ if(byId('reportIncludePlans').checked)html+=photoHtml(plans,'11 · Plans du chantier');}
+ if(byId('reportIncludeExpenses').checked)html+=section('Annexe · Registre détaillé des dépenses',table(['Date','Catégorie','Description','Bénéficiaire','DZD'],expenses.map(x=>[nice(x.date),x.category||'',x.description||'',x.supplier||'',dz(x.dzd)])));
+ html+=section('Bilan et points de vigilance',`<div class="metrics">${m('Dépenses de la période',dz(total))}${m('Poste principal',cat[0]?.[0]||'—')}${m('Reste à payer cumulé',dz(rest))}</div><div class="note">Ce rapport est un état descriptif fondé sur les saisies disponibles. Les montants en euros correspondent aux conversions enregistrées pour chaque opération et non à un taux actuel. Vérifier les justificatifs avant tout usage comptable.</div><p class="small">Rapport généré localement. Aucun envoi de données vers un serveur.</p>`);
+ const iframe=document.createElement('iframe');iframe.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none';document.body.append(iframe);
+ const doc=iframe.contentDocument;doc.open();doc.write('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>DarFiKhoriba - Rapport '+esc(r.label)+'</title>'+styles()+'</head><body>'+html+'</body></html>');doc.close();
+ await Promise.all([...doc.images].map(im=>im.complete?Promise.resolve():new Promise(resolve=>{im.onload=resolve;im.onerror=resolve;setTimeout(resolve,7000)})));
+ modal.classList.remove('open');msg.textContent='';iframe.contentWindow.focus();iframe.contentWindow.print();setTimeout(()=>iframe.remove(),120000);
+ }catch(e){console.error(e);msg.textContent='Erreur : '+e.message;}finally{gen.disabled=false;}}
+byId('reportGenerate').addEventListener('click',generate);
+})();
+</script>
 </body>
 </html>
