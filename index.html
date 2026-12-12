@@ -939,6 +939,7 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 <button class="button button-line wide" id="resetExpenseFilters" type="button">
           Réinitialiser les filtres
         </button>
+<div class="card mt" id="expenseFilteredSummary" role="status" aria-live="polite" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 15px;background:var(--card);border-left:4px solid #0f766e"><div><div class="small muted">Total des dépenses filtrées</div><strong id="expenseFilteredDzd">0 DZD</strong></div><div style="text-align:right"><div class="small muted">Équivalent en euros</div><strong id="expenseFilteredEur">0 €</strong></div></div>
 <div class="list mt" id="expenseList"></div>
 </section>
 <section class="page" id="charts">
@@ -1505,6 +1506,8 @@ const date = new Date();
           });
 
           $("#expenseCount").textContent = expenses.length;
+          $("#expenseFilteredDzd").textContent = dzd(expenses.reduce((sum, expense) => sum + num(expense.dzd), 0));
+          $("#expenseFilteredEur").textContent = eur(expenses.reduce((sum, expense) => sum + num(expense.eur), 0));
 
           $("#expenseList").innerHTML = expenses.length
             ? expenses.map((expense) => expenseHtml(expense)).join("")
