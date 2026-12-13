@@ -813,6 +813,7 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
       
 </style>
 <style id="ux-v22">
+/* Android PWA mobile patch 2.2.1 */
 /* Version 2.2 : lisibilite, navigation tactile et accessibilite */
 :root {scroll-behavior:smooth}
 :focus-visible{outline:3px solid #1683db!important;outline-offset:3px}
@@ -821,7 +822,7 @@ button{touch-action:manipulation}
 @media (pointer:coarse){button,.nav-item,.settings-subtab{min-height:44px}}
 @media (max-width:560px){input,select,textarea{font-size:16px!important}.card{overflow-wrap:anywhere}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-#ux-top{position:fixed;right:15px;bottom:90px;z-index:1000;border:0;border-radius:50%;width:46px;height:46px;background:#1769aa;color:#fff;box-shadow:0 3px 14px #0004;cursor:pointer;display:none}
+#ux-top{position:fixed;right:16px;bottom:calc(100px + env(safe-area-inset-bottom, 0px));z-index:5000;border:0;border-radius:50%;width:46px;height:46px;background:#1769aa;color:#fff;box-shadow:0 3px 14px #0004;cursor:pointer;display:none}
 #ux-top.visible{display:block}
 #ux-notice{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:9999;max-width:min(90vw,460px);padding:12px 18px;border-radius:12px;background:#173c56;color:white;box-shadow:0 4px 16px #0003;display:none;text-align:center}
 #ux-notice.visible{display:block}
@@ -2591,9 +2592,9 @@ byId('reportGenerate').addEventListener('click',generate);
 <script id="ux-v22-script">
 (()=>{'use strict';
 const top=document.createElement('button');top.id='ux-top';top.type='button';top.textContent='↑';top.setAttribute('aria-label','Revenir en haut de la page');document.body.appendChild(top);
-top.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
-const update=()=>top.classList.toggle('visible',window.scrollY>320);
-window.addEventListener('scroll',update,{passive:true});update();
+top.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+const update=()=>{const page=document.querySelector('.page.active');const longPage=page&&page.getBoundingClientRect().height>window.innerHeight*1.15;top.classList.toggle('visible',Boolean(longPage));};
+window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);document.querySelectorAll('[data-page],.tab').forEach(el=>el.addEventListener('click',()=>setTimeout(update,100)));setInterval(update,1800);update();
 // Accessible feedback for completed user operations; does not intercept application data.
 const notice=document.createElement('div');notice.id='ux-notice';notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');document.body.appendChild(notice);
 let timer;window.darfikNotify=(message)=>{notice.textContent=String(message).slice(0,180);notice.classList.add('visible');clearTimeout(timer);timer=setTimeout(()=>notice.classList.remove('visible'),3200)};
