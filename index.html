@@ -822,7 +822,7 @@ button{touch-action:manipulation}
 @media (pointer:coarse){button,.nav-item,.settings-subtab{min-height:44px}}
 @media (max-width:560px){input,select,textarea{font-size:16px!important}.card{overflow-wrap:anywhere}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-#ux-top{position:fixed;right:16px;bottom:calc(100px + env(safe-area-inset-bottom, 0px));z-index:5000;border:0;border-radius:50%;width:46px;height:46px;background:#1769aa;color:#fff;box-shadow:0 3px 14px #0004;cursor:pointer;display:none}
+#ux-top{position:fixed;z-index:5000;border:0;border-radius:50%;width:46px;height:46px;background:#1769aa;color:#fff;box-shadow:0 3px 14px #0004;cursor:pointer;display:none}
 #ux-top.visible{display:block}
 #ux-notice{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:9999;max-width:min(90vw,460px);padding:12px 18px;border-radius:12px;background:#173c56;color:white;box-shadow:0 4px 16px #0003;display:none;text-align:center}
 #ux-notice.visible{display:block}
@@ -833,13 +833,11 @@ button{touch-action:manipulation}
 .tabs .tab{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:56px;border-radius:13px;font-size:23px!important;position:relative}
 .tabs .tab::after{content:attr(aria-label);display:block;font-size:9px;font-weight:750;line-height:1.1;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .tabs .tab.active{background:rgba(16,185,129,.15)}
-#ux-quickbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 18px}
-#ux-quickbar button{min-height:58px;border:1px solid var(--line,#ddd);border-radius:16px;background:var(--card,#fff);color:var(--text,#222);font-weight:800;font-size:15px;box-shadow:0 2px 8px #0000000b}
-#ux-quickbar button:first-child{background:#087f65;color:white;border-color:#087f65}
+
 #ux-connection{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:10px;z-index:4000;padding:5px 10px;border-radius:18px;background:#fff1c7;color:#734600;font-size:12px;font-weight:800;box-shadow:0 2px 10px #0002;display:none}
 #ux-connection.offline{display:block}
-#ux-top{bottom:calc(105px + env(safe-area-inset-bottom,0px))!important}
-@media(max-width:380px){.tabs .tab::after{font-size:8px}#ux-quickbar button{font-size:14px}}
+#ux-top{left:50%!important;right:auto!important;transform:translateX(-50%);bottom:calc(103px + env(safe-area-inset-bottom,0px))!important;background:#dceee9!important;color:#3e7469!important;box-shadow:0 2px 8px #0002!important;border:1px solid #b9d8d0!important;width:42px!important;height:42px!important;opacity:.88}
+@media(max-width:380px){.tabs .tab::after{font-size:8px}}
 </style>
 </head>
 <body>
@@ -2607,8 +2605,16 @@ byId('reportGenerate').addEventListener('click',generate);
 (()=>{'use strict';
 const top=document.createElement('button');top.id='ux-top';top.type='button';top.textContent='↑';top.setAttribute('aria-label','Revenir en haut de la page');document.body.appendChild(top);
 top.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
-const update=()=>{const page=document.querySelector('.page.active');const longPage=page&&page.getBoundingClientRect().height>window.innerHeight*1.15;top.classList.toggle('visible',Boolean(longPage));};
-window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);document.querySelectorAll('[data-page],.tab').forEach(el=>el.addEventListener('click',()=>setTimeout(update,100)));setInterval(update,1800);update();
+let lastY=window.scrollY;
+const update=()=>{
+  const y=window.scrollY;
+  const descending=y>lastY+2;
+  const ascending=y<lastY-2;
+  if(y<160||ascending)top.classList.remove('visible');
+  else if(y>220&&descending)top.classList.add('visible');
+  lastY=y;
+};
+window.addEventListener('scroll',update,{passive:true});document.querySelectorAll('[data-page],.tab').forEach(el=>el.addEventListener('click',()=>{top.classList.remove('visible');lastY=window.scrollY;}));
 // Accessible feedback for completed user operations; does not intercept application data.
 const notice=document.createElement('div');notice.id='ux-notice';notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');document.body.appendChild(notice);
 let timer;window.darfikNotify=(message)=>{notice.textContent=String(message).slice(0,180);notice.classList.add('visible');clearTimeout(timer);timer=setTimeout(()=>notice.classList.remove('visible'),3200)};
@@ -2618,10 +2624,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const open=[.
 </script>
 <script id="android-ux-v223-script">
 (()=>{'use strict';
-const home=document.getElementById('home');if(home){const bar=document.createElement('div');bar.id='ux-quickbar';bar.setAttribute('aria-label','Actions rapides');
-const items=[['＋ Nouvelle dépense',()=>{const candidates=[...document.querySelectorAll('button')];const target=candidates.find(b=>/ajouter une dépense|nouvelle dépense|ajouter dépense/i.test(b.textContent||''));if(target)target.click();else{document.querySelector('.tab[data-page="expenses"]')?.click();window.darfikNotify?.('Ouvre le formulaire de dépense depuis cette rubrique.');}}],['📷 Photos / Plans',()=>document.querySelector('.tab[data-page="photos"]')?.click()]];
-items.forEach(([label,action])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',action);bar.appendChild(b)});
-const hero=home.querySelector('.hero');if(hero)hero.insertAdjacentElement('afterend',bar);else home.prepend(bar);}
+
 const badge=document.createElement('div');badge.id='ux-connection';badge.setAttribute('role','status');badge.textContent='📴 Mode hors ligne';document.body.appendChild(badge);
 const sync=()=>badge.classList.toggle('offline',!navigator.onLine);addEventListener('online',sync);addEventListener('offline',sync);sync();
 // Native Android numeric keyboard for amounts, without changing data parsing.
