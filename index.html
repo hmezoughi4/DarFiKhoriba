@@ -2637,16 +2637,8 @@ document.querySelectorAll('input[type="number"]').forEach(el=>{if(!el.hasAttribu
 </script>
 <script id="ux-225-script">
 (()=>{'use strict';
-const filterIds=['search','filter','expenseSort','expenseDateFrom','expenseDateTo'];
-const key='darfik_ux_filters_225';
-const load=()=>{try{return JSON.parse(localStorage.getItem(key)||'{}')}catch{return {}}};
-const saved=load();
-// Restore only when the app has populated select options.
-const restoreFilters=()=>{for(const id of filterIds){const el=document.getElementById(id);if(!el||typeof saved[id]!=='string')continue;if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===saved[id]))continue;el.value=saved[id];el.dispatchEvent(new Event(el.tagName==='INPUT'&&el.type==='text'?'input':'change',{bubbles:true}));}};
-requestAnimationFrame(()=>setTimeout(restoreFilters,150));
-const persist=()=>{const v={};for(const id of filterIds){const el=document.getElementById(id);if(el)v[id]=el.value;}try{localStorage.setItem(key,JSON.stringify(v))}catch{}};
-filterIds.forEach(id=>{const el=document.getElementById(id);if(el){el.addEventListener('change',persist);if(id==='search')el.addEventListener('input',persist)}});
-document.getElementById('resetExpenseFilters')?.addEventListener('click',()=>setTimeout(persist,0));
+// Remove preferences created by the former remembered-filters feature.
+try { localStorage.removeItem('darfik_ux_filters_225'); } catch {}
 // Page-specific scroll memory. Session only; never stored in financial data.
 const positions=Object.create(null);window.darfikScroll={remember:id=>{positions[id]=window.scrollY},restore:id=>{window.scrollTo({top:Math.max(0,positions[id]||0),behavior:'instant'})}};
 
