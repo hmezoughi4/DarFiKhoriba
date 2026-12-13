@@ -1235,7 +1235,7 @@ async function clearAll(){await replace([]);localStorage.setItem('darfikhoriba_m
 window.darfikMedia={exportPhotos:()=>exportKind('photo'),exportPlans:()=>exportKind('plan'),restoreBoth,clearAll,countAll:async()=>(await all()).length};
 window.darfikPhotos={exportPhotos:()=>exportKind('photo'),restorePhotos:async photos=>restoreBoth(photos,await exportKind('plan')),clearPhotos:async()=>restoreBoth([],await exportKind('plan')),count:()=>count('photo')};
 window.darfikPlans={exportPlans:()=>exportKind('plan'),restorePlans:async plans=>restoreBoth(await exportKind('photo'),plans),clearPlans:async()=>restoreBoth(await exportKind('photo'),[]),count:()=>count('plan')};
-for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),input=$(kind==='plan'?'planInput':'photoInput');button.addEventListener('click',()=>input.click());input.addEventListener('change',async e=>{const files=[...e.target.files];e.target.value='';for(const f of files){try{if(!validType(f.type)||(kind==='photo'&&!f.type.startsWith('image/')))throw Error('Format non pris en charge');if(f.size>30*1024*1024)throw Error('Fichier superieur a 30 Mo');const name=prompt(kind==='plan'?'Nom du plan :':'Description de la photo :',f.name);if(name===null)continue;const blob=await compress(f);await put({id:kind+':'+crypto.randomUUID(),kind,name:name.trim()||f.name,date:new Date().toLocaleDateString('fr-FR'),createdAt:Date.now(),mime:blob.type,blob});}catch(err){alert('Ajout impossible : '+err.message);}}await render(kind);});}
+for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),input=$(kind==='plan'?'planInput':'photoInput');button.addEventListener('click',()=>input.click());input.addEventListener('change',async e=>{const files=[...e.target.files];e.target.value='';for(const f of files){try{if(!validType(f.type)||(kind==='photo'&&!f.type.startsWith('image/')))throw Error('Format non pris en charge');if(f.size>30*1024*1024)throw Error('Fichier superieur a 30 Mo');const name=prompt(kind==='plan'?'Nom du plan :':'Description de la photo :',f.name);if(name===null)continue;const blob=kind==='plan'?f:await compress(f);await put({id:kind+':'+crypto.randomUUID(),kind,name:name.trim()||f.name,date:new Date().toLocaleDateString('fr-FR'),createdAt:Date.now(),mime:blob.type,blob});}catch(err){alert('Ajout impossible : '+err.message);}}await render(kind);});}
 (async()=>{try{await migrate();await Promise.all(kinds.map(render));}catch(e){$('planStatus').textContent='Migration interrompue : '+e.message;$('photoStatus').textContent='Migration interrompue : '+e.message;alert('Migration des fichiers impossible : '+e.message);}})();
 })();
 </script>
@@ -1609,8 +1609,8 @@ const date = new Date();
                 expense.date,
                 Object.fromEntries(categories.map((category) => [category, 0])),
               );
-            if (expense.category in byDate.get(isoDate))
-              byDate.get(isoDate)[expense.category] += num(expense.dzd);
+            if (expense.category in byDate.get(expense.date))
+              byDate.get(expense.date)[expense.category] += num(expense.dzd);
           });
           const cumulative = Object.fromEntries(categories.map((category) => [category, 0]));
           const points = [...byDate.keys()].sort().map((date) => {
@@ -1863,7 +1863,15 @@ const date = new Date();
           const currency = $("#expenseCurrency").value;
           const expenseId = $("#expenseId").value;
           const commitmentId = $("#expenseCommitment").value;
+          if (!Number.isFinite(amount) || amount <= 0 || !Number.isFinite(rate) || rate <= 0 || !["DZD", "EUR"].includes(currency)) {
+            alert("Saisissez un montant et un taux de conversion strictement positifs.");
+            return;
+          }
           const amountDzd = Math.round((currency === "EUR" ? amount * rate : amount) * 1e6);
+          if (!Number.isSafeInteger(amountDzd) || amountDzd <= 0) {
+            alert("Montant hors limites de calcul.");
+            return;
+          }
           if (commitmentId && amountDzd > remaining(commitmentId, expenseId)) {
             alert(`Versement refusé. Reste maximal : ${dzd(remaining(commitmentId, expenseId))}`);
             return;
@@ -2187,7 +2195,7 @@ const date = new Date();
           if (!file) return;
           try {
             const imported = JSON.parse(await file.text());
-            if (!Array.isArray(imported.expenses) || !Array.isArray(imported.commitments))
+            if (!Array.isArray(imported.expenses) || !Array.isArray(imported.commitments) || (imported.photos != null && !Array.isArray(imported.photos)) || (imported.plans != null && !Array.isArray(imported.plans)))
               throw new Error();
             if (
               !confirm(
@@ -2208,13 +2216,13 @@ const date = new Date();
             );
           } catch (error) {
             console.error(error);
-            alert("Fichier JSON invalide. Aucune donnée n'a été modifiée.");
+            alert("Import interrompu : " + (error?.message || "fichier invalide") + ". Vérifiez les données et restaurez la sauvegarde de sécurité si nécessaire.");
           } finally {
             event.target.value = "";
           }
         });
         $("#clearDataButton").addEventListener("click", async () => {
-          if (!state.expenses.length && !state.commitments.length && !state.milestones.length && !state.contacts.length ) {
+          if (!state.expenses.length && !state.commitments.length && !state.milestones.length && !state.contacts.length && !(await window.darfikMedia.countAll())) {
             alert("Il n'y a aucune donnée à effacer.");
             return;
           }
