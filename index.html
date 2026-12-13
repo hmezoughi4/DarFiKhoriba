@@ -713,7 +713,53 @@ button{touch-action:manipulation}
 @media(max-width:380px){.tabs .tab::after{font-size:8px}}
 
 </style>
-<style id="media-viewer-231">#mediaViewer231[hidden]{display:none!important}#mediaViewer231{position:fixed;inset:0;z-index:20000;background:#10151bf2;display:flex;align-items:center;justify-content:center;touch-action:none;overscroll-behavior:contain}#mediaViewer231 img{max-width:100vw;max-height:100dvh;object-fit:contain;touch-action:none;user-select:none;transform-origin:center center}#mediaViewer231 .mv-close{position:absolute;right:15px;top:calc(15px + env(safe-area-inset-top,0px));z-index:1;border:0;border-radius:50%;width:44px;height:44px;background:#e0f0eb;color:#245b53;font-size:28px}</style></head>
+<style id="media-viewer-231">#mediaViewer231[hidden]{display:none!important}#mediaViewer231{position:fixed;inset:0;z-index:20000;background:#10151bf2;display:flex;align-items:center;justify-content:center;touch-action:none;overscroll-behavior:contain}#mediaViewer231 img{max-width:100vw;max-height:100dvh;object-fit:contain;touch-action:none;user-select:none;transform-origin:center center}#mediaViewer231 .mv-close{position:absolute;right:15px;top:calc(15px + env(safe-area-inset-top,0px));z-index:1;border:0;border-radius:50%;width:44px;height:44px;background:#e0f0eb;color:#245b53;font-size:28px}</style><style id="visual-233">
+/* V2.3.3: purely visual, Android-first, no business logic changes */
+:root{--background:#f7f9f8;--card:#fff;--text:#25343a;--muted:#586d71;--line:#dce7e3;--primary:#347b6c;--primary-light:#68ac9b;--shadow:0 3px 14px rgba(27,70,63,.055)}
+body{font-size:15px;line-height:1.48;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
+.app{padding-left:14px;padding-right:14px;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+.top h1{font-size:22px;line-height:1.2;letter-spacing:-.025em}
+.section-title h2,.sheet-head h2{font-size:18px;line-height:1.3}
+.eyebrow{font-size:16px}
+.card{border-radius:16px;padding:16px;border-color:var(--line);box-shadow:var(--shadow)}
+.card+.card{margin-top:12px}
+.hero{background:linear-gradient(135deg,#347b6c,#27675b);border:1px solid #367b6b}
+.hero .muted{color:#e0f5ed}
+.muted,.small{color:var(--muted);font-size:13px;line-height:1.45}
+.expense{gap:12px;min-height:65px}
+.expense .icon{border-radius:12px;background:#e3f2ed}
+.expense .amount,.amount,.summary-value,.metric-value,.stat-value{font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:-.015em}
+.expense .amount{font-size:clamp(14px,3.9vw,18px);max-width:48%}
+.summary-value,.metric-value,.stat-value{font-size:clamp(20px,5.4vw,25px)}
+label{color:var(--text);font-size:13px;line-height:1.4;margin-bottom:7px}
+.field{margin-bottom:14px}
+input,select,textarea{background:var(--card);color:var(--text);border:1px solid #b9ccc6;border-radius:13px;font-size:16px;min-height:49px;padding:12px 13px}
+textarea{min-height:90px}
+button{touch-action:manipulation}
+.button,.row-actions button,.period-button{min-height:44px;border-radius:12px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #70b6a2;outline-offset:2px}
+.tabs{border-top:1px solid var(--line);box-shadow:0 -3px 16px #172f2810}
+.tabs .tab{min-height:55px;border-radius:13px}
+.tabs .tab.active{background:#e3f2ed;color:#245f52}
+.chart-header{gap:10px;margin-bottom:16px}.chart-unit{background:#e3f2ed;color:#245f52}
+.chart-container{border-radius:14px;scrollbar-width:thin;scrollbar-color:#a5c8bd transparent}
+.chart-grid-line{stroke:#dce7e3}.chart-axis-line{stroke:#829c97}
+.sheet{border-radius:22px 22px 0 0;padding:20px 16px calc(22px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - env(safe-area-inset-top,0px) - 10px)}
+.close{width:44px;height:44px;background:#e3f2ed;color:#245f52}
+.information{background:#e8f1fa;color:#24546b}
+@media(max-width:380px){.app{padding-left:11px;padding-right:11px}.card{padding:13px}.expense{gap:8px}.expense .amount{font-size:14px}.tabs .tab{min-width:0}}
+html[data-theme="dark"]{--background:#101b20;--card:#1a292d;--text:#f1f6f4;--muted:#b6cbc7;--line:#36514f;--primary:#8ad4bc;--primary-light:#b1e4d4;--shadow:0 3px 15px #0003;color-scheme:dark}
+html[data-theme="dark"] .card{background:var(--card)}
+html[data-theme="dark"] .hero{background:linear-gradient(135deg,#205e52,#18483f);border-color:#427d70}
+html[data-theme="dark"] .tabs{background:#17282c}
+html[data-theme="dark"] .tabs .tab.active{background:#275249;color:#d9f9eb}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#142428;border-color:#47635e;color:var(--text)}
+html[data-theme="dark"] label{color:var(--text)}
+html[data-theme="dark"] .chart-unit,html[data-theme="dark"] .information{background:#264a47;color:#d9f9eb}
+html[data-theme="dark"] .close{background:#31544d;color:#effff9}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
 <body>
 <div aria-label="Chargement de " class="launch-screen" id="launchScreen" role="status">
 <div class="launch-content">
