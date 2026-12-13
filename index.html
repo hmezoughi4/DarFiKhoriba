@@ -839,14 +839,7 @@ button{touch-action:manipulation}
 #ux-top{left:50%!important;right:auto!important;transform:translateX(-50%);bottom:calc(103px + env(safe-area-inset-bottom,0px))!important;background:#dceee9!important;color:#3e7469!important;box-shadow:0 2px 8px #0002!important;border:1px solid #b9d8d0!important;width:42px!important;height:42px!important;opacity:.88}
 @media(max-width:380px){.tabs .tab::after{font-size:8px}}
 </style>
-<style id="ux-225">
-#ux-find-button{position:fixed;right:14px;bottom:calc(165px + env(safe-area-inset-bottom,0px));z-index:4000;width:42px;height:42px;border-radius:50%;border:1px solid #b9d8d0;background:#e0f0eb;color:#366f65;font-size:19px;box-shadow:0 2px 8px #0002}
-#ux-find-panel{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.45);display:none;padding:calc(18px + env(safe-area-inset-top,0px)) 12px 12px}
-#ux-find-panel.open{display:block}#ux-find-box{background:var(--card,#fff);color:var(--text,#222);border-radius:18px;max-width:560px;margin:auto;padding:16px;max-height:75dvh;overflow:auto;box-shadow:0 8px 28px #0004}
-#ux-find-box header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}#ux-find-box input{width:100%;padding:13px;border:1px solid #9abbb5;border-radius:12px;font-size:16px}
-#ux-find-results{margin-top:12px;display:grid;gap:7px}#ux-find-results button{display:block;width:100%;text-align:left;border:1px solid #b9d8d0;background:transparent;color:inherit;padding:12px;border-radius:12px;font-size:14px;overflow-wrap:anywhere}
-#ux-find-close{border:0;border-radius:10px;padding:9px 12px;background:#dceee9;color:#285e53}
-</style>
+
 </head>
 <body>
 <div aria-label="Chargement de " class="launch-screen" id="launchScreen" role="status">
@@ -2656,19 +2649,7 @@ filterIds.forEach(id=>{const el=document.getElementById(id);if(el){el.addEventLi
 document.getElementById('resetExpenseFilters')?.addEventListener('click',()=>setTimeout(persist,0));
 // Page-specific scroll memory. Session only; never stored in financial data.
 const positions=Object.create(null);window.darfikScroll={remember:id=>{positions[id]=window.scrollY},restore:id=>{window.scrollTo({top:Math.max(0,positions[id]||0),behavior:'instant'})}};
-const openButton=document.createElement('button');openButton.type='button';openButton.id='ux-find-button';openButton.textContent='⌕';openButton.setAttribute('aria-label','Recherche globale');document.body.appendChild(openButton);
-const panel=document.createElement('div');panel.id='ux-find-panel';panel.innerHTML='<section id="ux-find-box" role="dialog" aria-modal="true" aria-label="Recherche globale"><header><strong>Rechercher dans DarFiKhoriba</strong><button type="button" id="ux-find-close">Fermer</button></header><input id="ux-find-input" type="search" placeholder="Dépense, contact, fournisseur…" autocomplete="off"><div id="ux-find-results" aria-live="polite"></div></section>';document.body.appendChild(panel);
-const input=panel.querySelector('#ux-find-input'),results=panel.querySelector('#ux-find-results');
-const close=()=>{panel.classList.remove('open');openButton.focus()};
-const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const search=()=>{const q=norm(input.value.trim());results.replaceChildren();if(q.length<2){results.textContent='Saisis au moins 2 caractères.';return;}
-let data={};try{data=JSON.parse(localStorage.getItem('suivi_maison_v1')||'{}')}catch{results.textContent='Données locales indisponibles.';return;}
-const types=[['expenses','Dépense','expenses'],['contacts','Contact','settings'],['commitments','Somme due','commitments']];let count=0;
-for(const [key,label,page] of types){for(const row of (Array.isArray(data[key])?data[key]:[])){if(count>=40)break;const text=Object.entries(row).filter(([k,v])=>!['id','commitmentId'].includes(k)&&['string','number'].includes(typeof v)).map(([,v])=>String(v)).join(' · ');if(!norm(text).includes(q))continue;
-const btn=document.createElement('button');btn.type='button';btn.textContent=label+' · '+text.slice(0,160);btn.addEventListener('click',()=>{close();document.querySelector('.tab[data-page="'+page+'"]')?.click();if(page==='expenses'){const e=document.getElementById('search');if(e){e.value=input.value;e.dispatchEvent(new Event('input',{bubbles:true}))}}});results.appendChild(btn);count++;}}
-if(!count)results.textContent='Aucun résultat.';else if(count>=40){const note=document.createElement('p');note.textContent='40 premiers résultats affichés. Précise ta recherche.';results.appendChild(note)};
-};let timer;input.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(search,130)});
-openButton.addEventListener('click',()=>{panel.classList.add('open');input.value='';results.textContent='Saisis au moins 2 caractères.';input.focus()});panel.querySelector('#ux-find-close').addEventListener('click',close);panel.addEventListener('click',e=>{if(e.target===panel)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))close()});
+
 })();
 </script>
 </body>
