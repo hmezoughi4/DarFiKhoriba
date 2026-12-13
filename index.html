@@ -839,6 +839,14 @@ button{touch-action:manipulation}
 #ux-top{left:50%!important;right:auto!important;transform:translateX(-50%);bottom:calc(103px + env(safe-area-inset-bottom,0px))!important;background:#dceee9!important;color:#3e7469!important;box-shadow:0 2px 8px #0002!important;border:1px solid #b9d8d0!important;width:42px!important;height:42px!important;opacity:.88}
 @media(max-width:380px){.tabs .tab::after{font-size:8px}}
 </style>
+<style id="ux-225">
+#ux-find-button{position:fixed;right:14px;bottom:calc(165px + env(safe-area-inset-bottom,0px));z-index:4000;width:42px;height:42px;border-radius:50%;border:1px solid #b9d8d0;background:#e0f0eb;color:#366f65;font-size:19px;box-shadow:0 2px 8px #0002}
+#ux-find-panel{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.45);display:none;padding:calc(18px + env(safe-area-inset-top,0px)) 12px 12px}
+#ux-find-panel.open{display:block}#ux-find-box{background:var(--card,#fff);color:var(--text,#222);border-radius:18px;max-width:560px;margin:auto;padding:16px;max-height:75dvh;overflow:auto;box-shadow:0 8px 28px #0004}
+#ux-find-box header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}#ux-find-box input{width:100%;padding:13px;border:1px solid #9abbb5;border-radius:12px;font-size:16px}
+#ux-find-results{margin-top:12px;display:grid;gap:7px}#ux-find-results button{display:block;width:100%;text-align:left;border:1px solid #b9d8d0;background:transparent;color:inherit;padding:12px;border-radius:12px;font-size:14px;overflow-wrap:anywhere}
+#ux-find-close{border:0;border-radius:10px;padding:9px 12px;background:#dceee9;color:#285e53}
+</style>
 </head>
 <body>
 <div aria-label="Chargement de " class="launch-screen" id="launchScreen" role="status">
@@ -1417,6 +1425,8 @@ const date = new Date();
         function applyDisplayPreferences(){document.documentElement.dataset.textSize=preferences.textSize;document.documentElement.dataset.density=preferences.density;}
         function syncPreferenceButtons(){$$('[data-analysis-period]').forEach(b=>b.classList.toggle('active',b.dataset.analysisPeriod===preferences.analysisPeriod));$$('[data-text-choice]').forEach(b=>b.classList.toggle('active',b.dataset.textChoice===preferences.textSize));$$('[data-density-choice]').forEach(b=>b.classList.toggle('active',b.dataset.densityChoice===preferences.density));const theme=localStorage.getItem("darfikhoriba_theme_mode")||"auto";$$('[data-theme-choice]').forEach(b=>b.classList.toggle('active',b.dataset.themeChoice===theme));$("#analysisShowRing").checked=preferences.analysisRing;$("#analysisShowSupplies").checked=preferences.analysisSupplies;$("#analysisShowLabor").checked=preferences.analysisLabor;$("#analysisShowMonthly").checked=preferences.analysisMonthly;$("#analysisShowInsights").checked=preferences.analysisInsights;}
         function showPage(pageId) {
+          const previousPage = document.querySelector('.page.active')?.id;
+          if (previousPage && previousPage !== pageId) window.darfikScroll?.remember(previousPage);
           $$(".page").forEach((page) => page.classList.toggle("active", page.id === pageId));
           $$(".tab").forEach((tab) => tab.classList.toggle("active", tab.dataset.page === pageId));
           // Le raccourci de saisie est réservé à Accueil et Dépenses.
@@ -1424,6 +1434,7 @@ const date = new Date();
             "hidden",
             !["home", "expenses"].includes(pageId),
           );
+          if (previousPage !== pageId) requestAnimationFrame(() => window.darfikScroll?.restore(pageId));
           if (pageId === "charts")
             requestAnimationFrame(() => {
               drawExpenseChart();
@@ -2097,7 +2108,7 @@ const date = new Date();
         ["search", "expenseSort", "expenseDateFrom", "expenseDateTo"].forEach((idValue) => {
           $(`#${idValue}`).addEventListener(
             idValue === "search" ? "input" : "change",
-            () => { exactExpenseSubcategory = ""; renderExpenses(); },
+            () => { exactExpenseSubcategory = ""; if(idValue === "search") { clearTimeout(window.darfikSearchTimer); window.darfikSearchTimer = setTimeout(renderExpenses, 170); } else renderExpenses(); },
           );
         });
 
@@ -2629,6 +2640,35 @@ const badge=document.createElement('div');badge.id='ux-connection';badge.setAttr
 const sync=()=>badge.classList.toggle('offline',!navigator.onLine);addEventListener('online',sync);addEventListener('offline',sync);sync();
 // Native Android numeric keyboard for amounts, without changing data parsing.
 document.querySelectorAll('input[type="number"]').forEach(el=>{if(!el.hasAttribute('inputmode'))el.setAttribute('inputmode','decimal')});
+})();
+</script>
+<script id="ux-225-script">
+(()=>{'use strict';
+const filterIds=['search','filter','expenseSort','expenseDateFrom','expenseDateTo'];
+const key='darfik_ux_filters_225';
+const load=()=>{try{return JSON.parse(localStorage.getItem(key)||'{}')}catch{return {}}};
+const saved=load();
+// Restore only when the app has populated select options.
+const restoreFilters=()=>{for(const id of filterIds){const el=document.getElementById(id);if(!el||typeof saved[id]!=='string')continue;if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===saved[id]))continue;el.value=saved[id];el.dispatchEvent(new Event(el.tagName==='INPUT'&&el.type==='text'?'input':'change',{bubbles:true}));}};
+requestAnimationFrame(()=>setTimeout(restoreFilters,150));
+const persist=()=>{const v={};for(const id of filterIds){const el=document.getElementById(id);if(el)v[id]=el.value;}try{localStorage.setItem(key,JSON.stringify(v))}catch{}};
+filterIds.forEach(id=>{const el=document.getElementById(id);if(el){el.addEventListener('change',persist);if(id==='search')el.addEventListener('input',persist)}});
+document.getElementById('resetExpenseFilters')?.addEventListener('click',()=>setTimeout(persist,0));
+// Page-specific scroll memory. Session only; never stored in financial data.
+const positions=Object.create(null);window.darfikScroll={remember:id=>{positions[id]=window.scrollY},restore:id=>{window.scrollTo({top:Math.max(0,positions[id]||0),behavior:'instant'})}};
+const openButton=document.createElement('button');openButton.type='button';openButton.id='ux-find-button';openButton.textContent='⌕';openButton.setAttribute('aria-label','Recherche globale');document.body.appendChild(openButton);
+const panel=document.createElement('div');panel.id='ux-find-panel';panel.innerHTML='<section id="ux-find-box" role="dialog" aria-modal="true" aria-label="Recherche globale"><header><strong>Rechercher dans DarFiKhoriba</strong><button type="button" id="ux-find-close">Fermer</button></header><input id="ux-find-input" type="search" placeholder="Dépense, contact, fournisseur…" autocomplete="off"><div id="ux-find-results" aria-live="polite"></div></section>';document.body.appendChild(panel);
+const input=panel.querySelector('#ux-find-input'),results=panel.querySelector('#ux-find-results');
+const close=()=>{panel.classList.remove('open');openButton.focus()};
+const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const search=()=>{const q=norm(input.value.trim());results.replaceChildren();if(q.length<2){results.textContent='Saisis au moins 2 caractères.';return;}
+let data={};try{data=JSON.parse(localStorage.getItem('suivi_maison_v1')||'{}')}catch{results.textContent='Données locales indisponibles.';return;}
+const types=[['expenses','Dépense','expenses'],['contacts','Contact','settings'],['commitments','Somme due','commitments']];let count=0;
+for(const [key,label,page] of types){for(const row of (Array.isArray(data[key])?data[key]:[])){if(count>=40)break;const text=Object.entries(row).filter(([k,v])=>!['id','commitmentId'].includes(k)&&['string','number'].includes(typeof v)).map(([,v])=>String(v)).join(' · ');if(!norm(text).includes(q))continue;
+const btn=document.createElement('button');btn.type='button';btn.textContent=label+' · '+text.slice(0,160);btn.addEventListener('click',()=>{close();document.querySelector('.tab[data-page="'+page+'"]')?.click();if(page==='expenses'){const e=document.getElementById('search');if(e){e.value=input.value;e.dispatchEvent(new Event('input',{bubbles:true}))}}});results.appendChild(btn);count++;}}
+if(!count)results.textContent='Aucun résultat.';else if(count>=40){const note=document.createElement('p');note.textContent='40 premiers résultats affichés. Précise ta recherche.';results.appendChild(note)};
+};let timer;input.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(search,130)});
+openButton.addEventListener('click',()=>{panel.classList.add('open');input.value='';results.textContent='Saisis au moins 2 caractères.';input.focus()});panel.querySelector('#ux-find-close').addEventListener('click',close);panel.addEventListener('click',e=>{if(e.target===panel)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))close()});
 })();
 </script>
 </body>
