@@ -714,7 +714,7 @@ html[data-theme=dark] body:before{background-image:radial-gradient(#d1e4c90c .75
 /* DarFiKhoriba Core 3.0: validation, atomic-ish persistence, financial selectors,
    local restore points and state events. Legacy UI is an adapter over this core. */
 (()=>{'use strict';
-const KEY='suivi_maison_v1',STAMP='suivi_maison_last_save',HISTORY='darfikhoriba_v3_history';
+const KEY='suivi_maison_v1',STAMP='suivi_maison_last_save';
 const collections=['expenses','commitments','milestones','contacts'];
 const empty=()=>Object.fromEntries(collections.map(k=>[k,[]]));
 const safeParse=(s,fallback)=>{try{return JSON.parse(s)}catch{return fallback}};
@@ -727,22 +727,12 @@ const round=(value)=>Math.round(amount(value));
 const sum=(items,field)=>items.reduce((total,item)=>total+amount(item[field]),0);
 const store={
  read(){return valid(safeParse(localStorage.getItem(KEY),null))},
- history(){return safeParse(localStorage.getItem(HISTORY),[])||[]},
- checkpoint(reason='manuel'){const raw=localStorage.getItem(KEY);if(!raw)return false;
-  const list=Array.isArray(this.history())?this.history():[];
-  if(list.length&&list[0].raw===raw)return false;
-  list.unshift({at:new Date().toISOString(),reason,raw});
-  try{localStorage.setItem(HISTORY,JSON.stringify(list.slice(0,5)));return true}
-  catch(error){console.warn('Historique non disponible',error);return false}},
  write(value,{reason='modification'}={}){const normalized=valid(value);
   const previous=localStorage.getItem(KEY),next=JSON.stringify(normalized);
-  if(previous!==next)this.checkpoint(reason);
   localStorage.setItem(KEY,next);
   const at=new Date().toISOString();localStorage.setItem(STAMP,at);
   window.dispatchEvent(new CustomEvent('darfikhoriba:state',{detail:{at,reason,summary:selectors.summary(normalized)}}));
-  return normalized},
- restore(index=0){const entry=this.history()[index];if(!entry)return null;
-  const state=valid(safeParse(entry.raw,null));this.write(state,{reason:'restauration'});return state}
+  return normalized}
 };
 const selectors={
  summary(state){const data=valid(state);return {expenses:data.expenses.length,commitments:data.commitments.length,totalDzd:round(sum(data.expenses,'dzd')),totalEur:sum(data.expenses,'eur')}},
@@ -754,7 +744,7 @@ const selectors={
 window.DarFiCore=Object.freeze({version:'3.0',store,selectors,valid,copy,empty});
 })();
 </script>
-<style>.atelier-tools{margin:24px 0 14px;border-left:4px solid #e18a51}.atelier-tools h3{margin:0 0 8px;font-size:18px}.atelier-tool-actions{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.atelier-tools p{line-height:1.5}</style>
+
 </head>
 <body>
 <div aria-label="Chargement de " class="launch-screen" id="launchScreen" role="status">
@@ -2437,23 +2427,48 @@ async function generate(){const msg=byId('reportMessage'),gen=byId('reportGenera
 byId('reportGenerate').addEventListener('click',generate);
 })();
 </script>
-<script id="darfik-v3-tools">
+
+<style id="horizon-styles">
+:root{--horizon-accent:#f1a16a}
+.horizon-head{background:#122e28;color:#f7f5ed;border-radius:24px;padding:23px;margin:0 0 16px;position:relative;overflow:hidden;box-shadow:0 16px 35px #1b3b2a24}
+.horizon-head:after{content:"";position:absolute;right:-55px;top:-65px;width:185px;height:185px;border:1px solid #a9cfba55;border-radius:50%;box-shadow:0 0 0 25px #a9cfba12,0 0 0 50px #a9cfba0c;pointer-events:none}
+.horizon-kicker{font-size:10px;letter-spacing:.19em;font-weight:850;color:#f1b98e}.horizon-head h2{font-size:25px;line-height:1.1;margin:9px 0;font-weight:900;letter-spacing:-.05em}.horizon-head p{font-size:12px;color:#c3d7cb;line-height:1.5;max-width:320px;margin:0 0 17px}.horizon-launch{background:#f1a16a;color:#203b30;border:0;border-radius:12px;padding:12px 17px;font-size:13px;font-weight:900;cursor:pointer;position:relative;z-index:1}.horizon-launch:focus-visible,.horizon-close:focus-visible{outline:3px solid #9ed4b3;outline-offset:2px}.horizon-shortcut{font-size:11px;color:#b4cbbd;margin-left:9px}.horizon-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:15px}.horizon-stat{background:#ffffff0e;border:1px solid #ffffff22;border-radius:13px;padding:11px 8px}.horizon-stat strong{display:block;font-size:19px;color:#fff}.horizon-stat span{font-size:10px;color:#b8d1c3}
+.horizon-overlay[hidden]{display:none!important}.horizon-overlay{position:fixed;inset:0;z-index:99999;background:#0a1914c7;backdrop-filter:blur(8px);display:flex;justify-content:center;align-items:flex-start;padding:clamp(20px,9vh,90px) 14px 18px}.horizon-dialog{width:min(100%,560px);background:#fbfaf5;border-radius:22px;box-shadow:0 25px 90px #0007;overflow:hidden;color:#1c3229;max-height:82vh;display:flex;flex-direction:column}.horizon-search-row{display:flex;align-items:center;gap:9px;padding:15px;border-bottom:1px solid #e4e8df}.horizon-search-row input{flex:1;min-width:0;background:transparent;border:0;outline:none;font-size:16px;color:#1d352a}.horizon-close{border:0;border-radius:9px;padding:7px 10px;background:#e8eee5;color:#1c4c39;font-size:13px;cursor:pointer}.horizon-results{overflow:auto;padding:9px;min-height:80px}.horizon-result{display:flex;width:100%;text-align:left;gap:12px;align-items:center;padding:13px;border:0;border-radius:12px;background:transparent;color:#243b30;cursor:pointer}.horizon-result:hover,.horizon-result:focus-visible{background:#eaf2e9;outline:none}.horizon-result-icon{display:grid;place-items:center;flex:0 0 39px;height:39px;border-radius:12px;background:#e5efe4;font-size:20px}.horizon-result-text{flex:1;min-width:0}.horizon-result-text strong{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.horizon-result-text small{display:block;color:#728177;font-size:11px;margin-top:4px}.horizon-result-arrow{color:#779786}.horizon-empty{padding:22px;text-align:center;color:#75847b;font-size:13px}.horizon-footer{padding:11px 17px;border-top:1px solid #e5e9e2;color:#718076;font-size:11px}.horizon-tag{display:inline-block;background:#e3ede3;color:#28644b;border-radius:6px;padding:3px 6px;font-size:10px;margin-right:5px}
+html[data-theme=dark] .horizon-dialog{background:#1c2a25;color:#eef7ed}html[data-theme=dark] .horizon-search-row{border-color:#395345}html[data-theme=dark] .horizon-search-row input{color:#eef7ed}html[data-theme=dark] .horizon-result{color:#eef7ed}html[data-theme=dark] .horizon-result:hover,html[data-theme=dark] .horizon-result:focus-visible{background:#304d3b}html[data-theme=dark] .horizon-result-icon,html[data-theme=dark] .horizon-close{background:#304d3b;color:#dcf3df}html[data-theme=dark] .horizon-footer{border-color:#395345}
+@media(max-width:380px){.horizon-shortcut{display:none}.horizon-head{padding:18px}.horizon-stats{gap:5px}.horizon-stat{padding:9px 5px}}
+</style>
+<script id="horizon-explorer">
 (()=>{'use strict';
-const init=()=>{
- const settings=document.getElementById('settings');if(!settings||!window.DarFiCore)return;
- const panel=document.createElement('section');panel.className='card atelier-tools';panel.setAttribute('aria-label','Protection des données');
- panel.innerHTML='<h3>🛡️ Coffre de sécurité</h3><p class="small muted">Jusqu’à 5 points de restauration locaux. Les exports JSON restent recommandés pour une sauvegarde externe.</p><div class="atelier-tool-actions"><button type="button" class="button button-primary" data-core-action="snapshot">Créer un point</button><button type="button" class="button button-line" data-core-action="restore">Restaurer le dernier</button></div><p class="small muted" id="atelierRestoreInfo" aria-live="polite"></p>';
- settings.append(panel);
- const info=panel.querySelector('#atelierRestoreInfo');
- const refresh=()=>{const list=window.DarFiCore.store.history();info.textContent=list.length?`${list.length} point(s) disponible(s). Dernier : ${new Date(list[0].at).toLocaleString('fr-FR')}`:'Aucun point de restauration pour le moment.'};
- panel.addEventListener('click',e=>{const action=e.target.closest('[data-core-action]')?.dataset.coreAction;if(!action)return;
-  if(action==='snapshot'){if(window.DarFiCore.store.checkpoint('manuel'))refresh();else info.textContent='Point déjà à jour ou aucune donnée enregistrée.'}
-  if(action==='restore'){if(!window.DarFiCore.store.history().length){refresh();return}
-   if(!confirm('Restaurer les données du dernier point ? Les modifications actuelles seront remplacées. Une copie sera conservée.'))return;
-   const restored=window.DarFiCore.store.restore(0);if(restored){alert('Restauration terminée. L’application va être rechargée.');location.reload()}}
- });refresh();
+const $=id=>document.getElementById(id),escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const labels={expenses:['💳','Dépense','expenses'],commitments:['🤝','Somme due','commitments'],milestones:['🏗️','Étape','settings'],contacts:['👤','Contact','settings']};
+const number=v=>Number.isFinite(Number(v))?Number(v):0;
+const build=()=>{
+ const home=$('home');if(!home||!window.DarFiCore)return;
+ const box=document.createElement('section');box.className='horizon-head';box.innerHTML='<div class="horizon-kicker">✦ NOUVEAU · HORIZON</div><h2>Votre chantier,<br>à portée de main.</h2><p>Un espace de recherche unique pour retrouver une dépense, une personne ou une étape en quelques secondes.</p><button type="button" class="horizon-launch" id="horizonOpen">⌕ Explorer mon chantier</button><span class="horizon-shortcut">Ctrl + K</span><div class="horizon-stats" id="horizonStats"></div>';
+ const intro=home.querySelector('.atelier-intro');if(intro)intro.after(box);else home.prepend(box);
+ const overlay=document.createElement('div');overlay.className='horizon-overlay';overlay.id='horizonOverlay';overlay.hidden=true;
+ overlay.innerHTML='<section class="horizon-dialog" role="dialog" aria-modal="true" aria-label="Explorer le chantier"><div class="horizon-search-row"><span aria-hidden="true">⌕</span><input id="horizonInput" type="search" autocomplete="off" placeholder="Rechercher partout..." aria-label="Rechercher dans le chantier"><button type="button" class="horizon-close" id="horizonClose">Fermer</button></div><div class="horizon-results" id="horizonResults" aria-live="polite"></div><div class="horizon-footer">Recherche locale · aucune donnée envoyée · Échap pour fermer</div></section>';
+ document.body.append(overlay);
+ const input=$('horizonInput'),results=$('horizonResults');let items=[];
+ const state=()=>window.DarFiCore.store.read();
+ const refreshStats=()=>{const s=state();$('horizonStats').innerHTML=[['Dépenses',s.expenses.length],['Sommes dues',s.commitments.length],['Étapes',s.milestones.length]].map(([name,value])=>`<div class="horizon-stat"><strong>${value}</strong><span>${name}</span></div>`).join('')};
+ const entries=()=>{const s=state();return Object.entries(labels).flatMap(([key,[icon,type,tab]])=>s[key].map((row,index)=>{
+ const title=String(row.title||row.name||row.label||row.description||row.category||`${type} ${index+1}`);
+ const fields=[row.title,row.name,row.label,row.description,row.category,row.note,row.notes,row.date,row.phone,row.email,row.amountDzd,row.dzd].filter(v=>v!=null).join(' ');
+ const money=key==='expenses'?number(row.dzd):key==='commitments'?number(row.amountDzd):0;
+ return {icon,type,tab,title,search:(title+' '+fields).toLocaleLowerCase('fr'),detail:[row.date,row.category,money?money.toLocaleString('fr-FR')+' DZD':''].filter(Boolean).join(' · ')}
+ }))};
+ const show=()=>{const q=input.value.trim().toLocaleLowerCase('fr');const matches=items.filter(item=>!q||item.search.includes(q)).slice(0,35);
+ results.replaceChildren();if(!matches.length){results.innerHTML='<p class="horizon-empty">Aucun résultat. Essayez un nom, une catégorie ou une date.</p>';return}
+ matches.forEach(item=>{const button=document.createElement('button');button.type='button';button.className='horizon-result';button.innerHTML=`<span class="horizon-result-icon">${item.icon}</span><span class="horizon-result-text"><strong>${escape(item.title)}</strong><small><span class="horizon-tag">${escape(item.type)}</span>${escape(item.detail)}</small></span><span class="horizon-result-arrow">↗</span>`;
+ button.addEventListener('click',()=>{close();const tab=document.querySelector(`[data-page="${item.tab}"]`);if(tab)tab.click();else{const target=$(item.tab);if(target){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));target.classList.add('active')}}});results.append(button)})};
+ const open=()=>{refreshStats();items=entries();input.value='';overlay.hidden=false;show();input.focus()};
+ const close=()=>{overlay.hidden=true;$('horizonOpen').focus()};
+ $('horizonOpen').addEventListener('click',open);$('horizonClose').addEventListener('click',close);input.addEventListener('input',show);
+ overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();overlay.hidden?open():close()}else if(e.key==='Escape'&&!overlay.hidden)close()});
+ window.addEventListener('darfikhoriba:state',refreshStats);refreshStats();
 };
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build,{once:true});else build();
 })();
 </script>
 </body>
