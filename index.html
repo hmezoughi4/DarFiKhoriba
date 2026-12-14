@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="#0f766e" name="theme-color"/>
 <meta content="yes" name="mobile-web-app-capable"/>
-<title>DarFiKhoriba</title>
+<title>DarFiKhoriba | Atelier Chantier</title>
 <link href="./manifest.json" rel="manifest"/>
 <link href="./home-192.png" rel="apple-touch-icon"/>
 <style>:root { --background: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; --line: #e2e8f0; --primary: #0f766e; --primary-light: #14b8a6; --danger: #dc2626; --start-t: #b91c1c; --start-b: #fee2e2; --progress-t: #a16207; --progress-b: #fef3c7; --done-t: #15803d; --done-b: #dcfce7; --shadow: 0 8px 25px rgba(15, 23, 42, 0.08); }
@@ -691,6 +691,70 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
  font-size: 22px;
  line-height: 1;
 }</style>
+<style id="atelier-redesign">
+
+/* DARFIKHORIBA 3.0 — ATELIER / architectural editorial UI */
+:root{--background:#f5f2eb;--card:#fffefa;--text:#202c29;--muted:#73817b;--line:#e5e4da;--primary:#196b57;--primary-light:#3b9c7d;--tab-active-bg:#dcefe4;--sheet-bg:#fffefa;--input-bg:#fffefa;--shadow:0 9px 26px rgba(27,49,38,.055);--atelier-orange:#e18a51;--atelier-dark:#172c28;--atelier-cream:#f5f2eb}
+html{scroll-behavior:smooth}body{background:var(--background);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:-.012em}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(#31493b0d .75px,transparent .75px);background-size:18px 18px}
+.app{max-width:640px;padding:17px 18px 120px}.top{margin:0 0 20px;padding:12px 0 16px;border-bottom:1px solid #d7ded3;align-items:center}.top>div:first-child{display:flex;flex-direction:column;gap:3px}.arabe2{font-size:28px;margin:0;filter:none;-webkit-text-stroke:.3px #1a3e31}.top .small{font-size:11px;letter-spacing:.04em}.top-actions{gap:9px}.logo{width:46px;height:46px;flex-basis:46px;border-radius:14px;background:#e4eee5;border:1px solid #cbded1;box-shadow:none}.theme-button{border-radius:14px;background:var(--card);width:46px;height:46px;flex-basis:46px}.atelier-brand{font-size:11px;letter-spacing:.17em;font-weight:950;color:#196b57;text-transform:uppercase}.atelier-intro{margin:0 0 17px;padding:0 2px}.atelier-kicker{display:flex;align-items:center;gap:8px;color:#6e8177;font-size:11px;letter-spacing:.17em;text-transform:uppercase;font-weight:900}.atelier-kicker:before{content:"";display:block;width:21px;height:2px;background:#e18a51}.atelier-intro h1{font-size:clamp(27px,6vw,38px);line-height:1.07;letter-spacing:-.055em;margin:8px 0 8px;font-weight:900}.atelier-intro p{color:var(--muted);font-size:13px;margin:0;line-height:1.55}.atelier-section{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:950;color:#8b9289;letter-spacing:.14em;text-transform:uppercase;margin:19px 2px 10px}.atelier-section:after{content:"";height:1px;flex:1;background:var(--line)}
+.card{border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);background:var(--card);padding:17px}.hero{background:#172e29;color:#fffefa;border:1px solid #172e29;border-radius:22px;padding:22px 110px 23px 22px;box-shadow:0 15px 32px #1b3b2a24;min-height:174px;overflow:hidden}.hero:before{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff22;border-radius:50%;right:-100px;top:-100px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06;pointer-events:none}.hero .small{font-size:11px;letter-spacing:.12em;font-weight:850}.hero .muted{color:#b6d1c3}.hero .big{font-size:clamp(26px,7vw,38px);line-height:1.1;letter-spacing:-.06em;margin:15px 0 10px}.hero #totalEur{font-size:15px;color:#e6b78f;font-weight:750}.hero-expense-count{width:72px;height:72px;right:20px;border:1px solid #b9c9b7;background:#ffffff12;box-shadow:0 0 0 6px #ffffff08}.hero-expense-count strong{font-size:28px}.hero-expense-count span{font-size:16px}
+.grid3,.grid2{gap:9px}.card.stat{background:#fffefa;border:1px solid #e4e6dc;border-radius:16px;padding:14px 8px;box-shadow:0 5px 15px #2e48330a}.card.stat .muted{color:#6e7c73}.card.stat strong{font-size:15px;color:#173e32;letter-spacing:-.035em}.section-title{margin:25px 2px 12px}.section-title h2{font-size:19px!important;letter-spacing:-.045em;color:var(--text)!important;font-weight:900}.section-title:before{content:"";height:17px;width:4px;border-radius:4px;background:#df9059;flex:0 0 4px}.section-title:has(.button) h2{flex:1}.button{border-radius:11px;font-size:13px;font-weight:850;min-height:40px;padding:10px 13px;transition:filter .15s,transform .15s,box-shadow .15s}.button:active{transform:scale(.975)}.button-primary{background:#196b57;color:#fff}.button-primary:hover{background:#11543f}.button-soft{background:#e3efe7;color:#1a6b53}.button-line{border:1px solid #d7dfd4;background:#fffefa;color:#24483d}.button-danger{background:#fff0e9;color:#aa4e31}.expense{padding:13px 14px;gap:12px}.expense .icon,.contact-icon{background:#e9f0e8;border-radius:12px}.expense .content>b{font-size:14px}.expense .amount strong{font-size:13px}.muted{color:var(--muted)}.small{font-size:12px}.empty{padding:26px 14px}
+.toolbar,.advanced-toolbar,.filter-dates{gap:8px}input,select,textarea{background:var(--input-bg);border:1px solid #d7ddd3;border-radius:11px;padding:12px;color:var(--text);font-size:15px}input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #65aa89;outline-offset:1px}label{color:#586d61;font-size:12px}.information,.analysis-month-highlight{background:#e8f2e9;color:#245b45;border-radius:12px}.summary-cell,.analysis-insight{background:#f2f5ed}.category-row,.contact-card,.photo-card{background:var(--card);border-radius:14px}.analysis-category-card{border-radius:17px;box-shadow:var(--shadow)}.analysis-category-icon{background:#eaf1e7}.analysis-progress,.analysis-breakdown-track,.month-track,.bar{background:#e9ede4}.month-fill{background:linear-gradient(90deg,#196b57,#e19a63)}.chart-unit,.period-button.active{background:#e2efe5;color:#1c644e}.period-button{border-radius:10px;background:#fffefa}.chart-container{background:var(--card)}.settings-choice{border-radius:9px;background:var(--card)}.settings-choice.active{background:#dcefe4;color:#165943;border-color:#9bcab0}.settings-subtab,.due-status-tab{border-radius:13px;background:var(--card)}.settings-subtab[aria-selected=true]{background:#1c604d;color:#fff;border-color:#1c604d;box-shadow:none}.due-status-tab[aria-selected=true]{box-shadow:inset 0 0 0 2px currentColor}.milestone-table thead{background:#e5eee3;color:#205b45}.milestone-table tbody tr:nth-child(even){background:#f7f8f3}.settings-stat-compact:nth-child(1){background:#e8f3e9;color:#1a624c;border-color:#c2ddcb}.settings-stat-compact:nth-child(2){background:#fff0e4;color:#9b5932;border-color:#f0d9bd}.settings-stat-compact:nth-child(3){background:#e9eff5;color:#385b75;border-color:#d0dce9}
+.tabs{width:min(100%,640px);grid-template-columns:repeat(6,minmax(0,1fr));bottom:0;border:1px solid #e0e6dc;border-bottom:0;border-radius:22px 22px 0 0;background:#fffefaf5;box-shadow:0 -8px 30px #172f2418;padding:9px 8px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(16px)}.tabs>.tab{border-radius:12px;min-height:52px;transition:background .2s,color .2s}.tabs>.tab>span{font-size:clamp(23px,6vw,30px)}.tab.active{background:#e2efe4;color:#145e46}.floating-button{right:max(20px,calc((100vw - 640px)/2 + 20px));bottom:92px;background:#df8750;color:#fff;border:3px solid #fff;box-shadow:0 9px 25px #b8663e60;width:62px;height:62px}.floating-button:active{background:#b86c3e}.sheet{background:var(--sheet-bg);border-radius:24px 24px 0 0}.modal,.report-modal{background:#102a23b8;backdrop-filter:blur(5px)}.close{background:#e7eee5;color:#24473b}.report-panel{background:var(--card)}
+.launch-screen{background:linear-gradient(145deg,#122d25,#27684e 65%,#ab744b)}.launch-subtitle{color:#d2e4d4}.launch-progress span{background:#f3b278}.construction-window::before{background:linear-gradient(90deg,#173a2e,transparent)}.construction-window::after{background:linear-gradient(270deg,#8b6848,transparent)}
+html[data-theme=dark]{--background:#121d1a;--card:#1c2a25;--text:#eff4ec;--muted:#a8b9ae;--line:#35473d;--primary:#78c8a4;--primary-light:#a6dec0;--tab-active-bg:#294b3c;--sheet-bg:#1c2a25;--input-bg:#1b2a25;--shadow:0 9px 26px #07100c55;color-scheme:dark}
+html[data-theme=dark] body:before{background-image:radial-gradient(#d1e4c90c .75px,transparent .75px)}html[data-theme=dark] .top{border-color:#35473d}html[data-theme=dark] .atelier-brand{color:#8ed5ae}html[data-theme=dark] .atelier-kicker{color:#a5b6a8}html[data-theme=dark] .card{background:var(--card);border-color:var(--line)}html[data-theme=dark] .hero{background:#234a3d;border-color:#456b58}html[data-theme=dark] .card.stat{background:#22332b;border-color:#395043}html[data-theme=dark] .card.stat strong{color:#e1f5e8}html[data-theme=dark] .section-title h2{color:#eff4ec!important}html[data-theme=dark] .tabs{background:#1c2a25f5;border-color:#35473d}html[data-theme=dark] .tab.active{background:#30523f;color:#9ae3b9}html[data-theme=dark] .button-soft,html[data-theme=dark] .chart-unit,html[data-theme=dark] .period-button.active,html[data-theme=dark] .information{background:#2b4c3c;color:#b2e9c6}html[data-theme=dark] .button-line,html[data-theme=dark] .row-actions button,html[data-theme=dark] .period-button{background:#23352d;color:#f0f5ee;border-color:#46604e}html[data-theme=dark] .summary-cell,html[data-theme=dark] .analysis-insight{background:#25392f}html[data-theme=dark] .expense .icon,html[data-theme=dark] .contact-icon{background:#304a3c}html[data-theme=dark] .settings-choice.active{background:#31543e;color:#b8f0cb;border-color:#659c7b}html[data-theme=dark] .settings-subtab[aria-selected=true]{background:#31785c;color:#fff;border-color:#5ba37e}html[data-theme=dark] .milestone-table thead{background:#30513e;color:#c3efd1}html[data-theme=dark] .milestone-table tbody tr:nth-child(even){background:#23362c}html[data-theme=dark] .analysis-month-highlight{background:#2b4c3c;color:#b2e9c6}html[data-theme=dark] .atelier-section:after{background:#35473d}
+@media(max-width:480px){.app{padding:12px 12px 110px}.top{margin-bottom:15px}.hero{min-height:165px;padding:19px 94px 20px 18px}.hero-expense-count{width:62px;height:62px;right:14px}.hero-expense-count strong{font-size:24px}.card{padding:13px}.card.stat strong{font-size:13px}.toolbar input,.toolbar select{font-size:13px}.atelier-intro h1{font-size:30px}}
+@media(max-width:350px){.atelier-intro h1{font-size:27px}.hero .big{font-size:24px}.hero{padding-right:83px}.hero-expense-count{right:9px;width:57px;height:57px}}
+@media(prefers-reduced-motion:reduce){.button,.tabs>.tab{transition:none!important}}
+
+</style>
+<script id="darfik-engine-v3">
+/* DarFiKhoriba Core 3.0: validation, atomic-ish persistence, financial selectors,
+   local restore points and state events. Legacy UI is an adapter over this core. */
+(()=>{'use strict';
+const KEY='suivi_maison_v1',STAMP='suivi_maison_last_save',HISTORY='darfikhoriba_v3_history';
+const collections=['expenses','commitments','milestones','contacts'];
+const empty=()=>Object.fromEntries(collections.map(k=>[k,[]]));
+const safeParse=(s,fallback)=>{try{return JSON.parse(s)}catch{return fallback}};
+const valid=(input)=>{const output=empty();if(!input||typeof input!=='object'||Array.isArray(input))return output;
+ for(const k of collections)output[k]=Array.isArray(input[k])?input[k].filter(x=>x&&typeof x==='object'&&!Array.isArray(x)):[];
+ return output};
+const copy=(value)=>JSON.parse(JSON.stringify(value));
+const amount=(value)=>{const n=Number(value);return Number.isFinite(n)?n:0};
+const round=(value)=>Math.round(amount(value));
+const sum=(items,field)=>items.reduce((total,item)=>total+amount(item[field]),0);
+const store={
+ read(){return valid(safeParse(localStorage.getItem(KEY),null))},
+ history(){return safeParse(localStorage.getItem(HISTORY),[])||[]},
+ checkpoint(reason='manuel'){const raw=localStorage.getItem(KEY);if(!raw)return false;
+  const list=Array.isArray(this.history())?this.history():[];
+  if(list.length&&list[0].raw===raw)return false;
+  list.unshift({at:new Date().toISOString(),reason,raw});
+  try{localStorage.setItem(HISTORY,JSON.stringify(list.slice(0,5)));return true}
+  catch(error){console.warn('Historique non disponible',error);return false}},
+ write(value,{reason='modification'}={}){const normalized=valid(value);
+  const previous=localStorage.getItem(KEY),next=JSON.stringify(normalized);
+  if(previous!==next)this.checkpoint(reason);
+  localStorage.setItem(KEY,next);
+  const at=new Date().toISOString();localStorage.setItem(STAMP,at);
+  window.dispatchEvent(new CustomEvent('darfikhoriba:state',{detail:{at,reason,summary:selectors.summary(normalized)}}));
+  return normalized},
+ restore(index=0){const entry=this.history()[index];if(!entry)return null;
+  const state=valid(safeParse(entry.raw,null));this.write(state,{reason:'restauration'});return state}
+};
+const selectors={
+ summary(state){const data=valid(state);return {expenses:data.expenses.length,commitments:data.commitments.length,totalDzd:round(sum(data.expenses,'dzd')),totalEur:sum(data.expenses,'eur')}},
+ paid(state,id,excluded=''){return round(valid(state).expenses.filter(e=>e.commitmentId===id&&e.id!==excluded).reduce((v,e)=>v+round(e.dzd),0))},
+ remaining(state,id,excluded=''){const data=valid(state),c=data.commitments.find(c=>c.id===id);return c?round(c.amountDzd)-this.paid(data,id,excluded):0},
+ byCategory(state){return valid(state).expenses.reduce((result,e)=>{const category=String(e.category||'Autre');result[category]=(result[category]||0)+amount(e.dzd);return result},{})},
+ byMonth(state){return valid(state).expenses.reduce((result,e)=>{const month=String(e.date||'').slice(0,7);if(/^\d{4}-\d{2}$/.test(month))result[month]=(result[month]||0)+amount(e.dzd);return result},{})}
+};
+window.DarFiCore=Object.freeze({version:'3.0',store,selectors,valid,copy,empty});
+})();
+</script>
+<style>.atelier-tools{margin:24px 0 14px;border-left:4px solid #e18a51}.atelier-tools h3{margin:0 0 8px;font-size:18px}.atelier-tool-actions{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.atelier-tools p{line-height:1.5}</style>
 </head>
 <body>
 <div aria-label="Chargement de " class="launch-screen" id="launchScreen" role="status">
@@ -723,7 +787,7 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 <main class="app">
 <header class="top">
 <div>
-<div class="arabe2">خوريبة بناء</div>
+<div class="atelier-brand">DAR FI KHORIBA / STUDIO</div><div class="arabe2">خوريبة بناء</div>
 <div class="small muted" id="saveStatus">Saved : jamais</div>
 </div>
 <div class="top-actions">
@@ -734,6 +798,7 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 </div>
 </header>
 <section class="page active" id="home">
+<div class="atelier-intro" aria-label="Présentation de la page"><div class="atelier-kicker">DAR FI KHORIBA · CARNET DE CHANTIER</div><h1>Votre maison,<br>en perspective.</h1><p>Chaque dépense, chaque étape, un projet qui prend forme.</p></div>
 <div class="card hero">
 <div aria-label="Nombre total de dépenses" class="hero-expense-count">
 <strong id="homeExpenseCount">0</strong>
@@ -1211,21 +1276,7 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
         const id = () =>
           crypto.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2);
 
-        function load() {
-          try {
-            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-            if (saved && Array.isArray(saved.expenses))
-              return {
-                expenses: saved.expenses,
-                commitments: Array.isArray(saved.commitments) ? saved.commitments : [],
-                milestones: Array.isArray(saved.milestones) ? saved.milestones : [],
-                contacts: Array.isArray(saved.contacts) ? saved.contacts : [],
-              };
-          } catch (error) {
-            console.error(error);
-          }
-          return structuredClone(DEFAULT_STATE);
-        }
+        function load() { return window.DarFiCore.store.read(); }
 
         function updateLastSaveDisplay() {
         const savedAt=localStorage.getItem(SAVE_TIME_KEY); let label="jamais";
@@ -1238,27 +1289,13 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
         let chartPeriod = "all";
 
         function save() {
-                      // Conserver les anciennes données Chantier sans les charger dans l'application.
-const date = new Date();
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          localStorage.setItem(SAVE_TIME_KEY, date.toISOString());
-          $("#saveStatus").textContent = `Saved : ${nowDisplay()}`;
+          state = window.DarFiCore.store.write(state);
           updateLastSaveDisplay();
           render();
         }
 
-        const paid = (commitmentId, excluded = "") =>
-          Math.round(
-            state.expenses
-              .filter((expense) => expense.commitmentId === commitmentId && expense.id !== excluded)
-              .reduce((total, expense) => total + Math.round(num(expense.dzd)), 0),
-          );
-        const remaining = (commitmentId, excluded = "") => {
-          const commitment = state.commitments.find((item) => item.id === commitmentId);
-          return commitment
-            ? Math.round(num(commitment.amountDzd) - paid(commitmentId, excluded))
-            : null;
-        };
+        const paid = (commitmentId, excluded = "") => window.DarFiCore.selectors.paid(state, commitmentId, excluded);
+        const remaining = (commitmentId, excluded = "") => window.DarFiCore.selectors.remaining(state, commitmentId, excluded);
         const payments = (commitmentId) =>
           state.expenses
             .filter((expense) => expense.commitmentId === commitmentId)
@@ -2398,6 +2435,25 @@ async function generate(){const msg=byId('reportMessage'),gen=byId('reportGenera
  modal.classList.remove('open');msg.textContent='';iframe.contentWindow.focus();iframe.contentWindow.print();setTimeout(()=>iframe.remove(),120000);
  }catch(e){console.error(e);msg.textContent='Erreur : '+e.message;}finally{gen.disabled=false;}}
 byId('reportGenerate').addEventListener('click',generate);
+})();
+</script>
+<script id="darfik-v3-tools">
+(()=>{'use strict';
+const init=()=>{
+ const settings=document.getElementById('settings');if(!settings||!window.DarFiCore)return;
+ const panel=document.createElement('section');panel.className='card atelier-tools';panel.setAttribute('aria-label','Protection des données');
+ panel.innerHTML='<h3>🛡️ Coffre de sécurité</h3><p class="small muted">Jusqu’à 5 points de restauration locaux. Les exports JSON restent recommandés pour une sauvegarde externe.</p><div class="atelier-tool-actions"><button type="button" class="button button-primary" data-core-action="snapshot">Créer un point</button><button type="button" class="button button-line" data-core-action="restore">Restaurer le dernier</button></div><p class="small muted" id="atelierRestoreInfo" aria-live="polite"></p>';
+ settings.append(panel);
+ const info=panel.querySelector('#atelierRestoreInfo');
+ const refresh=()=>{const list=window.DarFiCore.store.history();info.textContent=list.length?`${list.length} point(s) disponible(s). Dernier : ${new Date(list[0].at).toLocaleString('fr-FR')}`:'Aucun point de restauration pour le moment.'};
+ panel.addEventListener('click',e=>{const action=e.target.closest('[data-core-action]')?.dataset.coreAction;if(!action)return;
+  if(action==='snapshot'){if(window.DarFiCore.store.checkpoint('manuel'))refresh();else info.textContent='Point déjà à jour ou aucune donnée enregistrée.'}
+  if(action==='restore'){if(!window.DarFiCore.store.history().length){refresh();return}
+   if(!confirm('Restaurer les données du dernier point ? Les modifications actuelles seront remplacées. Une copie sera conservée.'))return;
+   const restored=window.DarFiCore.store.restore(0);if(restored){alert('Restauration terminée. L’application va être rechargée.');location.reload()}}
+ });refresh();
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
 </body>
