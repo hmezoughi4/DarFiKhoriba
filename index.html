@@ -691,6 +691,74 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
  font-size: 22px;
  line-height: 1;
 }</style>
+<style>
+
+/* DarFiKhoriba | Nouvelle identite visuelle: bleu nuit, indigo et corail. CSS uniquement. */
+:root{--background:#f4f5fc;--card:#ffffff;--text:#202443;--muted:#737b98;--line:#e5e7f3;--primary:#5746d8;--primary-light:#8a70f6;--tab-active-bg:#eeeaff;--sheet-bg:#fff;--input-bg:#fff;--shadow:0 12px 34px rgba(43,35,105,.09)}
+body{background:radial-gradient(ellipse at 15% 0%,#eae5ff 0%,transparent 38%),var(--background);letter-spacing:-.012em}
+.app{padding-top:16px}
+.top{padding:10px 5px 16px;margin-bottom:12px}
+.eyebrow,#home .section-title h2{color:var(--primary)}
+.top h1,.section-title h2{letter-spacing:-.045em;font-weight:850}
+.arabe2{filter:drop-shadow(0 1px 1px #ffffff55)}
+.logo{border-radius:19px;background:linear-gradient(135deg,#6757e8,#ed83a2);box-shadow:0 8px 22px #5746d833}
+.card{border-color:#e9e8f4;border-radius:22px;box-shadow:var(--shadow)}
+.hero{background:linear-gradient(125deg,#252457 0%,#5143b9 54%,#8b6ff1 100%);box-shadow:0 18px 38px #4c3caa38;min-height:142px}
+.hero .muted,.analysis-total .muted{color:#ded9ff}
+.hero-expense-count{border-color:#ffb48c;background:#ffffff16;box-shadow:0 0 0 5px #ffffff12}
+.big{letter-spacing:-.055em}
+.button,.settings-choice,.period-button,.theme-button,.close{transition:background-color .18s,border-color .18s,box-shadow .18s,transform .18s}
+.button:active,.settings-choice:active,.period-button:active{transform:scale(.975)}
+.button-primary{background:linear-gradient(135deg,#5142d2,#7962ee);box-shadow:0 5px 13px #5746d82c}
+.button-soft,.chart-unit,.period-button.active{background:#eeeaff;color:#4939b6}
+.button-line,.period-button,.row-actions button{background:#fff;border-color:#e0dff0}
+.button-danger{background:#fff0ee;color:#bb4053}
+input,select,textarea{border-color:#dcdff0;background:#fcfcff;border-radius:14px}
+input:focus,select:focus,textarea:focus{outline:2px solid #a79af5;outline-offset:1px;border-color:#7962ee}
+label{color:#5e6482}
+.information,.analysis-month-highlight{background:#f0edff;color:#4939a8}
+.expense .icon,.contact-icon,.analysis-category-icon{background:#f0edff;border-radius:15px}
+.summary-cell,.analysis-insight{background:#f6f5fd}
+.category-row,.contact-card,.photo-card{border-color:var(--line);border-radius:18px}
+.analysis-category-card{border-radius:20px;box-shadow:0 8px 24px #34306610}
+.analysis-ring:after{box-shadow:0 5px 18px #31286615}
+.analysis-progress,.analysis-breakdown-track,.month-track,.bar{background:#ececf7}
+.month-fill{background:linear-gradient(90deg,#6251dc,#ed8eae)}
+.tabs{border-top:1px solid #e4e1f6;border-radius:22px 22px 0 0;background:#ffffffed;box-shadow:0 -8px 32px #29205618;backdrop-filter:blur(18px)}
+.tabs>.tab{border-radius:16px}
+.tab.active{background:#eeeaff;color:#5746d8}
+.floating-button{background:linear-gradient(135deg,#6250dc,#9b79f5);border:1px solid #ffffff77;box-shadow:0 10px 28px #5746d870;color:#fff}
+.floating-button:active{background:#4431b7}
+.sheet,.report-panel{background:var(--sheet-bg);border-radius:26px 26px 0 0}
+.modal,.report-modal{background:#171633a8;backdrop-filter:blur(5px)}
+.settings-choice.active{background:#e9e5ff;border-color:#a99cf6;color:#4939b6}
+.settings-subtab[aria-selected="true"],.due-status-tab[aria-selected="true"]{background:#5746d8;border-color:#5746d8;color:#fff}
+.milestone-table thead{background:#eeeaff;color:#4939b6}
+.milestone-table tbody tr:nth-child(even){background:#faf9ff}
+.settings-stat-compact:nth-child(1){background:#f0edff;border-color:#d9d1ff;color:#4939b6}
+.settings-stat-compact:nth-child(2){background:#fff0f3;border-color:#ffd6df;color:#a63e65}
+.settings-stat-compact:nth-child(3){background:#edf6ff;border-color:#d1e7ff;color:#285b9e}
+.launch-screen{background:linear-gradient(145deg,#1c204e,#5142b4 58%,#a16de1)}
+.launch-subtitle{color:#e5dfff}.launch-progress span{background:#ffb48c}
+.construction-window::before{background:linear-gradient(90deg,#29265f,transparent)}
+.construction-window::after{background:linear-gradient(270deg,#8e65d6,transparent)}
+html[data-theme="dark"]{--background:#101226;--card:#1b1e37;--text:#f4f1ff;--muted:#b6b9d1;--line:#343654;--primary:#aa9bff;--primary-light:#c6b7ff;--tab-active-bg:#33305c;--sheet-bg:#1b1e37;--input-bg:#16182d;--shadow:0 12px 32px #05061755}
+html[data-theme="dark"] body{background:radial-gradient(ellipse at 15% 0%,#29234f,transparent 40%),var(--background)}
+html[data-theme="dark"] .card{border-color:#343654}
+html[data-theme="dark"] .hero{background:linear-gradient(125deg,#35306d,#5745b6 60%,#7956ba)}
+html[data-theme="dark"] .tabs{background:#1b1e37f2;border-color:#454063}
+html[data-theme="dark"] .tab.active{background:#35305e;color:#c3b7ff}
+html[data-theme="dark"] .button-soft,html[data-theme="dark"] .period-button.active,html[data-theme="dark"] .chart-unit,html[data-theme="dark"] .information{background:#302b57;color:#d4cbff}
+html[data-theme="dark"] .summary-cell,html[data-theme="dark"] .analysis-insight{background:#252742}
+html[data-theme="dark"] .expense .icon,html[data-theme="dark"] .contact-icon{background:#302b57}
+html[data-theme="dark"] .settings-choice.active{background:#383160;border-color:#7163c8;color:#e0d9ff}
+html[data-theme="dark"] .settings-subtab[aria-selected="true"]{background:#6856d6;border-color:#a99cf6}
+html[data-theme="dark"] .milestone-table thead{background:#302b57;color:#ded8ff}
+html[data-theme="dark"] .milestone-table tbody tr:nth-child(even){background:#22243d}
+html[data-theme="dark"] .analysis-month-highlight{background:#302b57;color:#ded8ff}
+@media(max-width:480px){.app{padding-top:9px}.hero{min-height:132px}.card{border-radius:19px}}
+
+</style>
 </head>
 <body>
 <div aria-label="Chargement de " class="launch-screen" id="launchScreen" role="status">
