@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="#0f766e" name="theme-color"/>
 <meta content="yes" name="mobile-web-app-capable"/>
-<title>DarFiKhoriba | Atelier Chantier</title>
+<title>DarFiKhoriba | Core 4 Studio</title>
 <link href="./manifest.json" rel="manifest"/>
 <link href="./home-192.png" rel="apple-touch-icon"/>
 <style>:root { --background: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; --line: #e2e8f0; --primary: #0f766e; --primary-light: #14b8a6; --danger: #dc2626; --start-t: #b91c1c; --start-b: #fee2e2; --progress-t: #a16207; --progress-b: #fef3c7; --done-t: #15803d; --done-b: #dcfce7; --shadow: 0 8px 25px rgba(15, 23, 42, 0.08); }
@@ -735,7 +735,7 @@ const store={
   return normalized}
 };
 const selectors={
- summary(state){const data=valid(state);return {expenses:data.expenses.length,commitments:data.commitments.length,totalDzd:round(sum(data.expenses,'dzd')),totalEur:sum(data.expenses,'eur')}},
+ summary(state){const data=valid(state);return {expenses:data.expenses.length,commitments:data.commitments.length,totalDzd:round(sum(data.expenses,'dzd')),totalEur:sum(data.expenses,'eur'),unpaidDzd:data.commitments.reduce((v,c)=>v+Math.max(0,round(c.amountDzd)-data.expenses.filter(e=>e.commitmentId===c.id).reduce((p,e)=>p+round(e.dzd),0)),0)}},
  paid(state,id,excluded=''){return round(valid(state).expenses.filter(e=>e.commitmentId===id&&e.id!==excluded).reduce((v,e)=>v+round(e.dzd),0))},
  remaining(state,id,excluded=''){const data=valid(state),c=data.commitments.find(c=>c.id===id);return c?round(c.amountDzd)-this.paid(data,id,excluded):0},
  byCategory(state){return valid(state).expenses.reduce((result,e)=>{const category=String(e.category||'Autre');result[category]=(result[category]||0)+amount(e.dzd);return result},{})},
@@ -811,7 +811,7 @@ window.DarFiCore=Object.freeze({version:'3.0',store,selectors,valid,copy,empty})
 </div>
 <div class="card stat">
             👷
-            <div class="small muted">Main-d'œuvre</div>
+            <div class="small muted">Main-d’œuvre</div>
 <strong id="homeLabor">0,000 DZD</strong>
 </div>
 </div>
@@ -850,7 +850,7 @@ window.DarFiCore=Object.freeze({version:'3.0',store,selectors,valid,copy,empty})
 <option value="">Toutes les catégories</option>
 <option>Terrain</option>
 <option>Fournitures</option>
-<option>Main-d'œuvre</option>
+<option>Main-d’œuvre</option>
 <option>Autres</option>
 </select>
 <select aria-label="Trier les dépenses" id="expenseSort">
@@ -910,7 +910,7 @@ window.DarFiCore=Object.freeze({version:'3.0',store,selectors,valid,copy,empty})
 <div class="section-title"><h2>📚 Catégories</h2></div>
 <div class="analysis-category-grid" id="analysisCategoryCards"></div>
 <div class="card mt" id="analysisSupplyCard"><div class="chart-header"><div><strong>🧱 Fournitures par sous-catégorie</strong><div class="small muted">Ciment, ferraille, ourdis, électricité, etc.</div></div></div><div class="analysis-breakdown" id="analysisSupplyBreakdown"></div></div>
-<div class="card mt" id="analysisLaborCard"><div class="chart-header"><div><strong>👷 Main-d'œuvre by type</strong><div class="small muted">Maçon, chef de chantier, électricien, plombier, carreleur, etc.</div></div></div><div class="analysis-breakdown" id="analysisLaborBreakdown"></div></div>
+<div class="card mt" id="analysisLaborCard"><div class="chart-header"><div><strong>👷 Main-d’œuvre by type</strong><div class="small muted">Maçon, chef de chantier, électricien, plombier, carreleur, etc.</div></div></div><div class="analysis-breakdown" id="analysisLaborBreakdown"></div></div>
 <div class="card mt" id="analysisMonthlyCard">
 <div class="chart-header">
 <div>
@@ -1009,7 +1009,7 @@ window.DarFiCore=Object.freeze({version:'3.0',store,selectors,valid,copy,empty})
 </div></div><div aria-labelledby="settings-tab-preferences" class="settings-subpanel" hidden="" id="settings-panel-preferences" role="tabpanel"><div class="card mt">
 <div class="settings-title" style="margin-top:0"><h2 style="font-size:16px; vertical-align:middle"><span style="font-size:26px; display:inline-block; vertical-align:middle; margin-right:6px;">📊</span> Préférences Analyse</h2></div>
 <div class="settings-pref-row"><span class="settings-pref-label">Période par défaut</span><div class="settings-choice-bar" id="analysisPeriodChoices"><button class="settings-choice" data-analysis-period="all" type="button">All</button><button class="settings-choice" data-analysis-period="30" type="button">1 mois</button><button class="settings-choice" data-analysis-period="90" type="button">3 mois</button><button class="settings-choice" data-analysis-period="180" type="button">6 mois</button><button class="settings-choice" data-analysis-period="365" type="button">1 an</button></div></div>
-<div class="settings-toggle-list"><div class="settings-toggle-row"><label for="analysisShowRing">Répartition</label><input checked="" class="settings-toggle" id="analysisShowRing" type="checkbox"/></div><div class="settings-toggle-row"><label for="analysisShowSupplies">Fournitures par sous-catégorie</label><input checked="" class="settings-toggle" id="analysisShowSupplies" type="checkbox"/></div><div class="settings-toggle-row"><label for="analysisShowLabor">Main-d'œuvre par type</label><input checked="" class="settings-toggle" id="analysisShowLabor" type="checkbox"/></div><div class="settings-toggle-row"><label for="analysisShowMonthly">Dépenses dans le temps</label><input checked="" class="settings-toggle" id="analysisShowMonthly" type="checkbox"/></div><div class="settings-toggle-row"><label for="analysisShowInsights">À retenir</label><input checked="" class="settings-toggle" id="analysisShowInsights" type="checkbox"/></div></div>
+<div class="settings-toggle-list"><div class="settings-toggle-row"><label for="analysisShowRing">Répartition</label><input checked="" class="settings-toggle" id="analysisShowRing" type="checkbox"/></div><div class="settings-toggle-row"><label for="analysisShowSupplies">Fournitures par sous-catégorie</label><input checked="" class="settings-toggle" id="analysisShowSupplies" type="checkbox"/></div><div class="settings-toggle-row"><label for="analysisShowLabor">Main-d’œuvre par type</label><input checked="" class="settings-toggle" id="analysisShowLabor" type="checkbox"/></div><div class="settings-toggle-row"><label for="analysisShowMonthly">Dépenses dans le temps</label><input checked="" class="settings-toggle" id="analysisShowMonthly" type="checkbox"/></div><div class="settings-toggle-row"><label for="analysisShowInsights">À retenir</label><input checked="" class="settings-toggle" id="analysisShowInsights" type="checkbox"/></div></div>
 </div><div class="card mt">
 <div class="settings-title" style="margin-top:0"><h2 style="font-size:16px; vertical-align:middle"><span style="font-size:26px; display:inline-block; vertical-align:middle; margin-right:6px;">🎨</span> Préférences d'affichage</h2></div>
 <div class="settings-pref-row"><span class="settings-pref-label">Thème</span><div class="settings-choice-bar" id="displayThemeChoices"><button class="settings-choice" data-theme-choice="auto" type="button">Auto</button><button class="settings-choice" data-theme-choice="light" type="button">Clair</button><button class="settings-choice" data-theme-choice="dark" type="button">Sombre</button></div></div>
@@ -1069,7 +1069,7 @@ window.DarFiCore=Object.freeze({version:'3.0',store,selectors,valid,copy,empty})
 <label for="expenseCategory">Catégorie</label><select id="expenseCategory">
 <option>Terrain</option>
 <option>Fournitures</option>
-<option>Main-d'œuvre</option>
+<option>Main-d’œuvre</option>
 <option>Autres</option>
 </select>
 </div>
@@ -1124,7 +1124,7 @@ window.DarFiCore=Object.freeze({version:'3.0',store,selectors,valid,copy,empty})
 <div class="field">
 <label for="commitmentCategory">Catégorie</label><select id="commitmentCategory">
 <option>Terrain</option>
-<option>Main-d'œuvre</option>
+<option>Main-d’œuvre</option>
 </select>
 </div>
 <div class="field">
@@ -1200,7 +1200,7 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
             "Eaux",
             "Autres",
           ],
-          "Main-d'œuvre": [
+          "Main-d’œuvre": [
             "Maçon",
             "Chef de chantier",
             "Électricien",
@@ -1214,7 +1214,7 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
         };
         const BENEFICIARIES = {
           Terrain: ["Wassini", "Khalida", "Autres"],
-          "Main-d'œuvre": [
+          "Main-d’œuvre": [
             "Maçon",
             "Chef de chantier",
             "Plombier",
@@ -1225,11 +1225,11 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
             "Autres",
           ],
         };
-        const ICONS = { Terrain: "🏡", Fournitures: "🧱", "Main-d'œuvre": "👷", Autres: "📋" };
+        const ICONS = { Terrain: "🏡", Fournitures: "🧱", "Main-d’œuvre": "👷", Autres: "📋" };
         const CHART_COLORS = {
           Terrain: "#0f766e",
           Fournitures: "#2563eb",
-          "Main-d'œuvre": "#f59e0b",
+          "Main-d’œuvre": "#f59e0b",
           Autres: "#9333ea",
           Total: "#111827",
         };
@@ -1589,7 +1589,7 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
             })
             .join("");
           renderSubcategoryBreakdown("#analysisSupplyBreakdown", source, "Fournitures", chartColor("Fournitures"));
-        renderSubcategoryBreakdown("#analysisLaborBreakdown", source, "Main-d'œuvre", chartColor("Main-d'œuvre"));
+        renderSubcategoryBreakdown("#analysisLaborBreakdown", source, "Main-d’œuvre", chartColor("Main-d’œuvre"));
         const monthly = new Map();
           source.forEach((e) => {
             const key = toIsoDate(e.date).slice(0, 7);
@@ -1638,7 +1638,7 @@ for(const kind of kinds){const button=$(kind==='plan'?'addPlan':'addPhoto'),inpu
           [
             ["#homeTerrain", "Terrain"],
             ["#homeSupplies", "Fournitures"],
-            ["#homeLabor", "Main-d'œuvre"],
+            ["#homeLabor", "Main-d’œuvre"],
           ].forEach(([selector, category]) => {
             $(selector).textContent = dzd(
               state.expenses
@@ -2396,7 +2396,7 @@ async function generate(){const msg=byId('reportMessage'),gen=byId('reportGenera
  // Engagements : état à la fin de la période, seuls ceux avec des paiements sur la période sont présentés dans le flux périodique.
  const cutoff=r.to||'9999-12-31';const paymentsTo=id=>(saved.expenses||[]).filter(x=>x.commitmentId===id&&iso(x.date)<=cutoff).reduce((s,x)=>s+n(x.dzd),0);
  const total=expenses.reduce((s,x)=>s+n(x.dzd),0),totalEur=expenses.reduce((s,x)=>s+n(x.eur),0);
- const cat=group(expenses,x=>x.category||'Autres'),supply=group(expenses.filter(x=>x.category==='Fournitures'),x=>x.subcategory||'Non renseigné'),labor=group(expenses.filter(x=>x.category==="Main-d'œuvre"),x=>x.subcategory||'Non renseigné');
+ const cat=group(expenses,x=>x.category||'Autres'),supply=group(expenses.filter(x=>x.category==='Fournitures'),x=>x.subcategory||'Non renseigné'),labor=group(expenses.filter(x=>x.category==="Main-d’œuvre"),x=>x.subcategory||'Non renseigné');
  const monthly=group(expenses,x=>iso(x.date).slice(0,7)).sort((a,b)=>a[0].localeCompare(b[0]));
  const due=allCommitments.reduce((s,x)=>s+n(x.amountDzd),0),paid=allCommitments.reduce((s,x)=>s+paymentsTo(x.id),0),rest=Math.max(0,due-paid);
  const m=(label,val)=>`<div class="metric"><span>${esc(label)}</span><strong>${esc(val)}</strong></div>`;
@@ -2428,47 +2428,41 @@ byId('reportGenerate').addEventListener('click',generate);
 })();
 </script>
 
-<style id="horizon-styles">
-:root{--horizon-accent:#f1a16a}
-.horizon-head{background:#122e28;color:#f7f5ed;border-radius:24px;padding:23px;margin:0 0 16px;position:relative;overflow:hidden;box-shadow:0 16px 35px #1b3b2a24}
-.horizon-head:after{content:"";position:absolute;right:-55px;top:-65px;width:185px;height:185px;border:1px solid #a9cfba55;border-radius:50%;box-shadow:0 0 0 25px #a9cfba12,0 0 0 50px #a9cfba0c;pointer-events:none}
-.horizon-kicker{font-size:10px;letter-spacing:.19em;font-weight:850;color:#f1b98e}.horizon-head h2{font-size:25px;line-height:1.1;margin:9px 0;font-weight:900;letter-spacing:-.05em}.horizon-head p{font-size:12px;color:#c3d7cb;line-height:1.5;max-width:320px;margin:0 0 17px}.horizon-launch{background:#f1a16a;color:#203b30;border:0;border-radius:12px;padding:12px 17px;font-size:13px;font-weight:900;cursor:pointer;position:relative;z-index:1}.horizon-launch:focus-visible,.horizon-close:focus-visible{outline:3px solid #9ed4b3;outline-offset:2px}.horizon-shortcut{font-size:11px;color:#b4cbbd;margin-left:9px}.horizon-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:15px}.horizon-stat{background:#ffffff0e;border:1px solid #ffffff22;border-radius:13px;padding:11px 8px}.horizon-stat strong{display:block;font-size:19px;color:#fff}.horizon-stat span{font-size:10px;color:#b8d1c3}
-.horizon-overlay[hidden]{display:none!important}.horizon-overlay{position:fixed;inset:0;z-index:99999;background:#0a1914c7;backdrop-filter:blur(8px);display:flex;justify-content:center;align-items:flex-start;padding:clamp(20px,9vh,90px) 14px 18px}.horizon-dialog{width:min(100%,560px);background:#fbfaf5;border-radius:22px;box-shadow:0 25px 90px #0007;overflow:hidden;color:#1c3229;max-height:82vh;display:flex;flex-direction:column}.horizon-search-row{display:flex;align-items:center;gap:9px;padding:15px;border-bottom:1px solid #e4e8df}.horizon-search-row input{flex:1;min-width:0;background:transparent;border:0;outline:none;font-size:16px;color:#1d352a}.horizon-close{border:0;border-radius:9px;padding:7px 10px;background:#e8eee5;color:#1c4c39;font-size:13px;cursor:pointer}.horizon-results{overflow:auto;padding:9px;min-height:80px}.horizon-result{display:flex;width:100%;text-align:left;gap:12px;align-items:center;padding:13px;border:0;border-radius:12px;background:transparent;color:#243b30;cursor:pointer}.horizon-result:hover,.horizon-result:focus-visible{background:#eaf2e9;outline:none}.horizon-result-icon{display:grid;place-items:center;flex:0 0 39px;height:39px;border-radius:12px;background:#e5efe4;font-size:20px}.horizon-result-text{flex:1;min-width:0}.horizon-result-text strong{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.horizon-result-text small{display:block;color:#728177;font-size:11px;margin-top:4px}.horizon-result-arrow{color:#779786}.horizon-empty{padding:22px;text-align:center;color:#75847b;font-size:13px}.horizon-footer{padding:11px 17px;border-top:1px solid #e5e9e2;color:#718076;font-size:11px}.horizon-tag{display:inline-block;background:#e3ede3;color:#28644b;border-radius:6px;padding:3px 6px;font-size:10px;margin-right:5px}
-html[data-theme=dark] .horizon-dialog{background:#1c2a25;color:#eef7ed}html[data-theme=dark] .horizon-search-row{border-color:#395345}html[data-theme=dark] .horizon-search-row input{color:#eef7ed}html[data-theme=dark] .horizon-result{color:#eef7ed}html[data-theme=dark] .horizon-result:hover,html[data-theme=dark] .horizon-result:focus-visible{background:#304d3b}html[data-theme=dark] .horizon-result-icon,html[data-theme=dark] .horizon-close{background:#304d3b;color:#dcf3df}html[data-theme=dark] .horizon-footer{border-color:#395345}
-@media(max-width:380px){.horizon-shortcut{display:none}.horizon-head{padding:18px}.horizon-stats{gap:5px}.horizon-stat{padding:9px 5px}}
+<style id="core4-design">
+/* CORE 4 : an editorial chantier control center, not an overlay or search tool */
+:root{--background:#f2f3ef;--card:#ffffff;--text:#1c302b;--muted:#73847c;--line:#dce6df;--primary:#17634d;--sheet-bg:#fff;--input-bg:#fff;--shadow:0 9px 30px #244b3610}
+body{background:#f2f3ef}body:before{background-image:linear-gradient(90deg,#174e3405 1px,transparent 1px);background-size:28px 28px}
+.app{max-width:690px}.top{border-bottom:0;padding:13px 0;margin-bottom:5px}.atelier-brand{font-size:10px;letter-spacing:.2em}.atelier-intro{margin:0 0 15px}.atelier-intro h1{font-size:32px}.atelier-intro p{font-size:12px}
+.hero{background:linear-gradient(120deg,#0e3529,#1c5a43 74%,#397658);border:0;min-height:170px;border-radius:24px;box-shadow:0 15px 32px #1a52352e}.hero:before{border-color:#ffffff24}.card{border-radius:18px;border-color:#e0e9e0}.card.stat{background:#fff;border-radius:15px}.section-title{margin-top:24px}.button-primary{background:#17634d}.tabs{width:min(100%,690px)}
+.core4-eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:#9ac7b0;font-weight:850}.core4-board{margin:0 0 20px;background:#16382c;color:#f7fbf6;border-radius:24px;padding:19px;box-shadow:0 15px 36px #17452c2b;overflow:hidden;position:relative}.core4-board:before{content:"";position:absolute;right:-100px;top:-100px;width:220px;height:220px;border:1px solid #ffffff22;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06;pointer-events:none}.core4-board-head{display:flex;justify-content:space-between;gap:10px;align-items:center;position:relative}.core4-board h2{margin:5px 0 0;font-size:23px;letter-spacing:-.05em;line-height:1.1}.core4-live{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;color:#bde8c7;background:#ffffff16;padding:8px 10px;border-radius:99px;white-space:nowrap}.core4-live:before{content:"";width:7px;height:7px;border-radius:50%;background:#9ee6a5}.core4-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:17px 0}.core4-metric{border:1px solid #ffffff24;background:#ffffff0c;border-radius:15px;padding:13px;min-width:0}.core4-metric span{display:block;font-size:11px;color:#bed8c8}.core4-metric strong{display:block;font-size:clamp(16px,4.6vw,25px);letter-spacing:-.04em;margin-top:6px;overflow-wrap:anywhere}.core4-metric small{display:block;color:#b6cbbf;font-size:10px;margin-top:4px}.core4-subtitle{font-size:11px;color:#b9d1c3;margin:16px 0 9px;font-weight:800;letter-spacing:.04em}.core4-bars{display:grid;gap:11px}.core4-bar-top{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:#e7f3e9;margin-bottom:5px}.core4-track{height:7px;border-radius:9px;background:#ffffff24;overflow:hidden}.core4-fill{height:100%;border-radius:9px;background:#f0a772;transition:width .3s}.core4-fill:nth-child(2){background:#fff}.core4-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #ffffff20;margin-top:16px;padding-top:14px}.core4-note{font-size:11px;color:#b9d0c2;line-height:1.5;max-width:60%}.core4-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.core4-action{background:#f1b17d;color:#26392d;border:0;border-radius:10px;padding:10px 11px;font-size:11px;font-weight:900;cursor:pointer}.core4-action.secondary{background:#ffffff19;color:#e8f4e9;border:1px solid #ffffff2b}.core4-action:focus-visible{outline:3px solid #fff;outline-offset:2px}.core4-insights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 18px}.core4-insight{background:#fff;border:1px solid #e0e9e0;border-radius:16px;padding:14px}.core4-insight .icon{font-size:21px}.core4-insight strong{display:block;margin-top:9px;font-size:13px;color:#234c3a}.core4-insight p{font-size:11px;color:#6c8074;line-height:1.45;margin:5px 0 0}.core4-divider{font-size:10px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#71857a;margin:18px 2px 10px}.core4-divider:after{content:"";display:block;height:1px;background:#d9e5dc;margin-top:7px}
+html[data-theme=dark]{--background:#101d17;--card:#1c3025;--text:#edf5ed;--line:#345040;--muted:#adc1b0;--sheet-bg:#1c3025;--input-bg:#1b2e23}html[data-theme=dark] body{background:#101d17}html[data-theme=dark] .core4-board{background:#1d4935}html[data-theme=dark] .core4-insight{background:#1d3226;border-color:#385442}html[data-theme=dark] .core4-insight strong{color:#d7f0db}html[data-theme=dark] .core4-insight p{color:#b6cdbb}html[data-theme=dark] .core4-divider{color:#a9c1b0}html[data-theme=dark] .core4-divider:after{background:#385442}
+@media(max-width:380px){.core4-board{padding:15px}.core4-board h2{font-size:21px}.core4-live{font-size:9px}.core4-bottom{align-items:flex-start;flex-direction:column}.core4-note{max-width:100%}.core4-actions{justify-content:flex-start}.core4-insight{padding:11px}}
 </style>
-<script id="horizon-explorer">
+<script id="core4-dashboard">
 (()=>{'use strict';
-const $=id=>document.getElementById(id),escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const labels={expenses:['💳','Dépense','expenses'],commitments:['🤝','Somme due','commitments'],milestones:['🏗️','Étape','settings'],contacts:['👤','Contact','settings']};
-const number=v=>Number.isFinite(Number(v))?Number(v):0;
-const build=()=>{
- const home=$('home');if(!home||!window.DarFiCore)return;
- const box=document.createElement('section');box.className='horizon-head';box.innerHTML='<div class="horizon-kicker">✦ NOUVEAU · HORIZON</div><h2>Votre chantier,<br>à portée de main.</h2><p>Un espace de recherche unique pour retrouver une dépense, une personne ou une étape en quelques secondes.</p><button type="button" class="horizon-launch" id="horizonOpen">⌕ Explorer mon chantier</button><span class="horizon-shortcut">Ctrl + K</span><div class="horizon-stats" id="horizonStats"></div>';
- const intro=home.querySelector('.atelier-intro');if(intro)intro.after(box);else home.prepend(box);
- const overlay=document.createElement('div');overlay.className='horizon-overlay';overlay.id='horizonOverlay';overlay.hidden=true;
- overlay.innerHTML='<section class="horizon-dialog" role="dialog" aria-modal="true" aria-label="Explorer le chantier"><div class="horizon-search-row"><span aria-hidden="true">⌕</span><input id="horizonInput" type="search" autocomplete="off" placeholder="Rechercher partout..." aria-label="Rechercher dans le chantier"><button type="button" class="horizon-close" id="horizonClose">Fermer</button></div><div class="horizon-results" id="horizonResults" aria-live="polite"></div><div class="horizon-footer">Recherche locale · aucune donnée envoyée · Échap pour fermer</div></section>';
- document.body.append(overlay);
- const input=$('horizonInput'),results=$('horizonResults');let items=[];
- const state=()=>window.DarFiCore.store.read();
- const refreshStats=()=>{const s=state();$('horizonStats').innerHTML=[['Dépenses',s.expenses.length],['Sommes dues',s.commitments.length],['Étapes',s.milestones.length]].map(([name,value])=>`<div class="horizon-stat"><strong>${value}</strong><span>${name}</span></div>`).join('')};
- const entries=()=>{const s=state();return Object.entries(labels).flatMap(([key,[icon,type,tab]])=>s[key].map((row,index)=>{
- const title=String(row.title||row.name||row.label||row.description||row.category||`${type} ${index+1}`);
- const fields=[row.title,row.name,row.label,row.description,row.category,row.note,row.notes,row.date,row.phone,row.email,row.amountDzd,row.dzd].filter(v=>v!=null).join(' ');
- const money=key==='expenses'?number(row.dzd):key==='commitments'?number(row.amountDzd):0;
- return {icon,type,tab,title,search:(title+' '+fields).toLocaleLowerCase('fr'),detail:[row.date,row.category,money?money.toLocaleString('fr-FR')+' DZD':''].filter(Boolean).join(' · ')}
- }))};
- const show=()=>{const q=input.value.trim().toLocaleLowerCase('fr');const matches=items.filter(item=>!q||item.search.includes(q)).slice(0,35);
- results.replaceChildren();if(!matches.length){results.innerHTML='<p class="horizon-empty">Aucun résultat. Essayez un nom, une catégorie ou une date.</p>';return}
- matches.forEach(item=>{const button=document.createElement('button');button.type='button';button.className='horizon-result';button.innerHTML=`<span class="horizon-result-icon">${item.icon}</span><span class="horizon-result-text"><strong>${escape(item.title)}</strong><small><span class="horizon-tag">${escape(item.type)}</span>${escape(item.detail)}</small></span><span class="horizon-result-arrow">↗</span>`;
- button.addEventListener('click',()=>{close();const tab=document.querySelector(`[data-page="${item.tab}"]`);if(tab)tab.click();else{const target=$(item.tab);if(target){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));target.classList.add('active')}}});results.append(button)})};
- const open=()=>{refreshStats();items=entries();input.value='';overlay.hidden=false;show();input.focus()};
- const close=()=>{overlay.hidden=true;$('horizonOpen').focus()};
- $('horizonOpen').addEventListener('click',open);$('horizonClose').addEventListener('click',close);input.addEventListener('input',show);
- overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();overlay.hidden?open():close()}else if(e.key==='Escape'&&!overlay.hidden)close()});
- window.addEventListener('darfikhoriba:state',refreshStats);refreshStats();
-};
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build,{once:true});else build();
+const id=k=>document.getElementById(k),money=v=>Math.round(Number(v)||0).toLocaleString('fr-FR')+' DA',sum=(arr,key)=>arr.reduce((v,x)=>v+(Number(x[key])||0),0);
+function init(){const home=id('home');if(!home||!window.DarFiCore)return;
+ const board=document.createElement('section');board.className='core4-board';board.setAttribute('aria-label','Pilotage financier');
+ board.innerHTML='<div class="core4-board-head"><div><div class="core4-eyebrow">TABLEAU DE BORD / CORE 4</div><h2>Vue d’ensemble</h2></div><span class="core4-live">Données locales</span></div><div class="core4-grid" id="core4Metrics"></div><div class="core4-subtitle">RÉPARTITION DES DÉPENSES</div><div class="core4-bars" id="core4Bars"></div><div class="core4-bottom"><span class="core4-note" id="core4Note"></span><div class="core4-actions"><button type="button" class="core4-action secondary" data-core4-page="charts">Voir l’analyse</button><button type="button" class="core4-action" data-core4-page="expenses">Voir les dépenses ↗</button></div></div>';
+ const intro=home.querySelector('.atelier-intro');if(intro)intro.after(board);else home.prepend(board);
+ const insights=document.createElement('section');insights.className='core4-insights';insights.setAttribute('aria-label','Indicateurs du chantier');board.after(insights);
+ const originalHero=home.querySelector('.hero');if(originalHero){const label=document.createElement('div');label.className='core4-divider';label.textContent='Détail des finances';originalHero.before(label)}
+ const categories=[['Terrain','#f0a772'],['Fournitures','#7bbd9e'],["Main-d’œuvre",'#8ab8d6'],['Autres','#d7b0e9']];
+ const render=()=>{const state=window.DarFiCore.store.read();const expenses=state.expenses,commitments=state.commitments,total=Math.round(sum(expenses,'dzd'));
+ const now=new Date(),month=now.toISOString().slice(0,7),previous=new Date(now.getFullYear(),now.getMonth()-1,1).toISOString().slice(0,7);
+ const thisMonth=Math.round(sum(expenses.filter(e=>String(e.date||'').slice(0,7)===month),'dzd'));
+ const lastMonth=Math.round(sum(expenses.filter(e=>String(e.date||'').slice(0,7)===previous),'dzd'));
+ const outstanding=commitments.reduce((acc,c)=>{const paid=sum(expenses.filter(e=>e.commitmentId===c.id),'dzd');return acc+Math.max(0,(Number(c.amountDzd)||0)-paid)},0);
+ id('core4Metrics').innerHTML=`<div class="core4-metric"><span>Investissement total</span><strong>${money(total)}</strong><small>${expenses.length} dépense(s)</small></div><div class="core4-metric"><span>Reste à régler</span><strong>${money(outstanding)}</strong><small>Sur les sommes dues</small></div><div class="core4-metric"><span>Ce mois-ci</span><strong>${money(thisMonth)}</strong><small>Dépenses enregistrées</small></div><div class="core4-metric"><span>Mois précédent</span><strong>${money(lastMonth)}</strong><small>Point de comparaison</small></div>`;
+ id('core4Bars').replaceChildren();for(const [category,color] of categories){const amount=sum(expenses.filter(e=>e.category===category),'dzd');const pct=total>0?Math.max(0,Math.min(100,amount/total*100)):0;const row=document.createElement('div');row.innerHTML=`<div class="core4-bar-top"><span></span><strong>${money(amount)} · ${Math.round(pct)} %</strong></div><div class="core4-track"><div class="core4-fill" style="width:${pct}%;background:${color}"></div></div>`;row.querySelector('span').textContent=category;id('core4Bars').append(row)}
+ id('core4Note').textContent=expenses.length?`${expenses.length} dépense(s) et ${commitments.length} somme(s) due(s) suivies dans votre chantier.`:'Commencez par ajouter votre première dépense pour alimenter les indicateurs.';
+ const delta=lastMonth?Math.round((thisMonth-lastMonth)/lastMonth*100):null;
+ insights.innerHTML=`<article class="core4-insight"><span class="icon">📅</span><strong>Évolution mensuelle</strong><p>${delta===null?'Ajoutez des dépenses sur deux mois pour comparer.':`${delta>0?'+':''}${delta} % par rapport au mois précédent.`}</p></article><article class="core4-insight"><span class="icon">🧱</span><strong>Poste principal</strong><p>${total?categories.map(([name])=>({name,amount:sum(expenses.filter(e=>e.category===name),'dzd')})).sort((a,b)=>b.amount-a.amount)[0].name+' représente le poste le plus important.':'Aucune dépense enregistrée pour le moment.'}</p></article>`;
+ };
+ board.addEventListener('click',e=>{const page=e.target.closest('[data-core4-page]')?.dataset.core4Page;if(page)document.querySelector(`[data-page="${page}"]`)?.click()});
+ render();window.addEventListener('darfikhoriba:state',render);window.addEventListener('storage',e=>{if(e.key==='suivi_maison_v1')render()});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
 </body>
