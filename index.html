@@ -690,7 +690,16 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 .due-status-tab > span {
  font-size: 22px;
  line-height: 1;
-}</style>
+}
+/* Cartes de synthese de l'accueil, alignees sur la carte avancement. */
+#home .home-detail-card { padding: 16px; }
+#home .home-detail-card .progress-header { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
+#home .home-detail-card .progress-header strong { min-width:0; }
+#home .home-detail-card .progress-header button { flex-shrink:0; }
+#home .home-detail-values { gap:12px; }
+#home .home-detail-values strong { overflow-wrap:anywhere; }
+#home .home-detail-card #recentExpenses { margin-top:4px; }
+</style>
 </head>
 <body>
 <div aria-label="Chargement de " class="launch-screen" id="launchScreen" role="status">
@@ -760,28 +769,13 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 <strong id="homeLabor">0,000 DZD</strong>
 </div>
 </div>
-<div class="card mt" id="homeProgressCard" role="button" tabindex="0" aria-label="Voir l'avancement des travaux" style="cursor:pointer"><div class="progress-header"><strong>🏗️ Avancement du chantier</strong><strong id="homeProgressPct">0 %</strong></div><div class="bar"><i id="homeProgressFill" style="width:0%;background:#0d9488"></i></div><div class="small muted mt" id="homeProgressDetail">Voir le suivi des travaux →</div></div><div class="section-title">
-<h2>Dernières dépenses (2)</h2>
-<button class="button button-soft" onclick="showPage('expenses')" type="button">
-            Tout voir
-          </button>
+<div class="card mt" id="homeProgressCard" role="button" tabindex="0" aria-label="Voir l'avancement des travaux" style="cursor:pointer"><div class="progress-header"><strong>🏗️ Avancement du chantier</strong><strong id="homeProgressPct">0 %</strong></div><div class="bar"><i id="homeProgressFill" style="width:0%;background:#0d9488"></i></div><div class="small muted mt" id="homeProgressDetail">Voir le suivi des travaux →</div></div><div class="card mt home-detail-card">
+ <div class="progress-header"><strong>💰 Reste à payer</strong><button type="button" class="button button-soft" onclick="showPage('commitments')">Détail →</button></div>
+ <div class="grid2 home-detail-values"><div><div class="small muted">Total convenu</div><strong id="homeDue">0,000 DZD</strong></div><div><div class="small muted">Reste</div><strong id="homeRemaining">0,000 DZD</strong></div></div>
 </div>
-<div class="list" id="recentExpenses"></div>
-<div class="section-title">
-<h2>Reste à payer</h2>
-<button class="button button-soft" onclick="showPage('commitments')" type="button">
-            Détail
-          </button>
-</div>
-<div class="card grid2">
-<div>
-<div class="small muted">Total convenu</div>
-<strong id="homeDue">0,000 DZD</strong>
-</div>
-<div>
-<div class="small muted">Reste</div>
-<strong id="homeRemaining">0,000 DZD</strong>
-</div>
+<div class="card mt home-detail-card">
+ <div class="progress-header"><strong>🧾 Dernières dépenses (2)</strong><button type="button" class="button button-soft" onclick="showPage('expenses')">Détail →</button></div>
+ <div class="list" id="recentExpenses"></div>
 </div>
 </section>
 <section class="page" id="expenses">
