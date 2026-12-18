@@ -691,14 +691,16 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
  font-size: 22px;
  line-height: 1;
 }
-/* Cartes de synthese de l'accueil, alignees sur la carte avancement. */
-#home .home-detail-card { padding: 16px; }
-#home .home-detail-card .progress-header { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
-#home .home-detail-card .progress-header strong { min-width:0; }
-#home .home-detail-card .progress-header button { flex-shrink:0; }
-#home .home-detail-values { gap:12px; }
-#home .home-detail-values strong { overflow-wrap:anywhere; }
-#home .home-detail-card #recentExpenses { margin-top:4px; }
+/* Sommes dues : 3 statuts, independamment des 4 onglets Parametres. */
+#commitments .due-status-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; width:100%; }
+#commitments .due-status-tab { min-width:0; min-height:72px; padding:10px 6px; border-radius:13px; }
+/* Accueil : cartes compactes, entierement cliquables. */
+#home .home-quick-card { padding:12px 14px; cursor:pointer; }
+#home .home-quick-card .progress-header { margin-bottom:8px; }
+#home .home-quick-card .home-quick-values { gap:10px; }
+#home .home-quick-card .home-quick-values strong { overflow-wrap:anywhere; }
+#home .home-quick-card:focus-visible { outline:3px solid #0d9488; outline-offset:2px; }
+#home .home-quick-card #recentExpenses { margin:0; }
 </style>
 </head>
 <body>
@@ -769,12 +771,12 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 <strong id="homeLabor">0,000 DZD</strong>
 </div>
 </div>
-<div class="card mt" id="homeProgressCard" role="button" tabindex="0" aria-label="Voir l'avancement des travaux" style="cursor:pointer"><div class="progress-header"><strong>🏗️ Avancement du chantier</strong><strong id="homeProgressPct">0 %</strong></div><div class="bar"><i id="homeProgressFill" style="width:0%;background:#0d9488"></i></div><div class="small muted mt" id="homeProgressDetail">Voir le suivi des travaux →</div></div><div class="card mt home-detail-card">
- <div class="progress-header"><strong>💰 Reste à payer</strong><button type="button" class="button button-soft" onclick="showPage('commitments')">Détail →</button></div>
- <div class="grid2 home-detail-values"><div><div class="small muted">Total convenu</div><strong id="homeDue">0,000 DZD</strong></div><div><div class="small muted">Reste</div><strong id="homeRemaining">0,000 DZD</strong></div></div>
+<div class="card mt" id="homeProgressCard" role="button" tabindex="0" aria-label="Voir l'avancement des travaux" style="cursor:pointer"><div class="progress-header"><strong>🏗️ Avancement du chantier</strong><strong id="homeProgressPct">0 %</strong></div><div class="bar"><i id="homeProgressFill" style="width:0%;background:#0d9488"></i></div><div class="small muted mt" id="homeProgressDetail">Voir le suivi des travaux →</div></div><div class="card mt home-quick-card" role="link" tabindex="0" aria-label="Voir le détail des sommes dues" onclick="showPage('commitments')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('commitments')}">
+ <div class="progress-header"><strong>💰 Reste à payer</strong></div>
+ <div class="grid2 home-quick-values"><div><div class="small muted">Total convenu</div><strong id="homeDue">0,000 DZD</strong></div><div><div class="small muted">Reste</div><strong id="homeRemaining">0,000 DZD</strong></div></div>
 </div>
-<div class="card mt home-detail-card">
- <div class="progress-header"><strong>🧾 Dernières dépenses (2)</strong><button type="button" class="button button-soft" onclick="showPage('expenses')">Détail →</button></div>
+<div class="card mt home-quick-card" role="link" tabindex="0" aria-label="Voir les dépenses" onclick="if(!event.target.closest('button,a,input,select'))showPage('expenses')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();showPage('expenses')}">
+ <div class="progress-header"><strong>🧾 Dernière dépense</strong></div>
  <div class="list" id="recentExpenses"></div>
 </div>
 </section>
@@ -1615,7 +1617,7 @@ const date = new Date();
           });
           const recent = [...state.expenses]
             .sort((a, b) => toIsoDate(b.date).localeCompare(toIsoDate(a.date)))
-            .slice(0, 2);
+            .slice(0, 1);
           $("#recentExpenses").innerHTML = recent.length
             ? recent.map((expense) => expenseHtml(expense, false)).join("")
             : '<div class="card empty">Aucune dépense.</div>';
