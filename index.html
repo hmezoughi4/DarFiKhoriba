@@ -701,6 +701,10 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 #home .home-quick-card .home-quick-values strong { overflow-wrap:anywhere; }
 #home .home-quick-card:focus-visible { outline:3px solid #0d9488; outline-offset:2px; }
 #home .home-quick-card #recentExpenses { margin:0; }
+.home-shortcuts{display:flex;justify-content:center;gap:16px;padding:3px 0 8px}
+.home-shortcut{display:flex;align-items:center;flex-direction:column;gap:5px;min-width:85px;padding:10px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--text);box-shadow:var(--shadow);font-weight:800}
+.home-shortcut span{font-size:28px}.home-shortcut small{font-size:12px}
+.home-shortcut:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -778,9 +782,13 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 <div class="card mt home-quick-card" role="link" tabindex="0" aria-label="Voir les dépenses" onclick="if(!event.target.closest('button,a,input,select'))showPage('expenses')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();showPage('expenses')}">
  <div class="progress-header"><strong>🧾 Dernière dépense</strong></div>
  <div class="list" id="recentExpenses"></div>
-</div>
-</section>
-<section class="page" id="expenses">
+  </div>
+  <div class="home-shortcuts mt" aria-label="Raccourcis chantier">
+    <button class="home-shortcut" id="homeContactShortcut" type="button" aria-label="Ouvrir les contacts dans les réglages"><span aria-hidden="true">☎️</span><small>Contact</small></button>
+    <button class="home-shortcut" id="homePhotoShortcut" type="button" aria-label="Ouvrir les photos dans les réglages"><span aria-hidden="true">📸</span><small>Photos</small></button>
+  </div>
+  </section>
+  <section class="page" id="expenses">
 <div class="section-title">
 <h2>Dépenses</h2>
 <strong id="expenseCount">0</strong>
@@ -816,6 +824,7 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
         </button>
 <div class="list mt" id="expenseList"></div>
 </section>
+<section class="page" id="progress"><div class="card"><div class="section-title" style="margin:0 0 10px"><h2>🏗️ Avancement des travaux</h2><button type="button" class="button button-soft" id="progressAddPhase">+ Phase</button></div><div id="progressSummary"></div><div id="progressPhases"></div><p class="small muted">Les poids des phases doivent totaliser 100 %. Les sous-étapes non applicables sont exclues du calcul. Les modifications sont enregistrées sur cet appareil.</p></div></section>
 <section class="page" id="charts">
 <div class="section-title"><h2>🔎 Analyse</h2></div>
 <div class="period-buttons" id="chartPeriodButtons">
@@ -940,14 +949,19 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 <div class="list" id="commitmentList"></div>
 </section>
 <section class="page" id="settings">
-<div class="section-title"><h2>Réglages / Suivi</h2></div><div aria-label="Rubriques des réglages" class="settings-subtabs" role="tablist"><button aria-controls="settings-panel-milestones" aria-selected="true" class="settings-subtab" data-settings-tab="milestones" id="settings-tab-milestones" role="tab" type="button"><span aria-hidden="true" class="settings-subtab-icon">🎯</span><span>Grandes étapes</span></button><button aria-controls="settings-panel-progress" aria-selected="false" class="settings-subtab" data-settings-tab="progress" id="settings-tab-progress" role="tab" type="button"><span aria-hidden="true" class="settings-subtab-icon">🏗️</span><span>Avancement</span></button><button aria-controls="settings-panel-contacts" aria-selected="false" class="settings-subtab" data-settings-tab="contacts" id="settings-tab-contacts" role="tab" type="button"><span aria-hidden="true" class="settings-subtab-icon">☎️</span><span>Contacts Chantier</span></button><button aria-controls="settings-panel-preferences" aria-selected="false" class="settings-subtab" data-settings-tab="preferences" id="settings-tab-preferences" role="tab" type="button"><span aria-hidden="true" class="settings-subtab-icon">⚙️</span><span>Préférences</span></button></div>
+<div class="section-title"><h2>Réglages / Suivi</h2></div><div aria-label="Rubriques des réglages" class="settings-subtabs" role="tablist">
+<button aria-controls="settings-panel-milestones" aria-selected="true" class="settings-subtab" data-settings-tab="milestones" id="settings-tab-milestones" role="tab" type="button"><span aria-hidden="true" class="settings-subtab-icon">🎯</span><span>Grandes étapes</span></button>
+<button aria-controls="settings-panel-contacts" aria-selected="false" class="settings-subtab" data-settings-tab="contacts" id="settings-tab-contacts" role="tab" type="button"><span aria-hidden="true" class="settings-subtab-icon">☎️</span><span>Contact</span></button>
+<button aria-controls="settings-panel-photos" aria-selected="false" class="settings-subtab" data-settings-tab="photos" id="settings-tab-photos" role="tab" type="button"><span aria-hidden="true" class="settings-subtab-icon">📸</span><span>Photos</span></button>
+<button aria-controls="settings-panel-preferences" aria-selected="false" class="settings-subtab" data-settings-tab="preferences" id="settings-tab-preferences" role="tab" type="button"><span aria-hidden="true" class="settings-subtab-icon">⚙️</span><span>Préférences</span></button></div>
 <div aria-labelledby="settings-tab-milestones" class="settings-subpanel" id="settings-panel-milestones" role="tabpanel"><div class="card">
 <div class="section-title" style="margin:0"><h2 style="font-size:16px; vertical-align:middle"><span style="font-size:26px; display:inline-block; vertical-align:middle; margin-right:6px;">🎯</span> Grandes étapes</h2><button class="button button-primary" id="newMilestone" type="button">+ Ajouter</button></div>
 <div class="milestone-table-wrap"><table class="milestone-table"><thead><tr><th>DATE</th><th>FAITS</th><th class="milestone-actions">ACTIONS</th></tr></thead><tbody id="milestoneList"></tbody></table></div>
-</div></div><div aria-labelledby="settings-tab-progress" class="settings-subpanel" hidden id="settings-panel-progress" role="tabpanel"><div class="card"><div class="section-title" style="margin:0 0 10px"><h2>🏗️ Avancement des travaux</h2><button type="button" class="button button-soft" id="progressAddPhase">+ Phase</button></div><div id="progressSummary"></div><div id="progressPhases"></div><p class="small muted">Les poids des phases doivent totaliser 100 %. Les sous-étapes non applicables sont exclues du calcul. Les modifications sont enregistrées sur cet appareil.</p></div></div><div aria-labelledby="settings-tab-contacts" class="settings-subpanel" hidden="" id="settings-panel-contacts" role="tabpanel"><div class="card mt">
+</div></div><div aria-labelledby="settings-tab-contacts" class="settings-subpanel" hidden="" id="settings-panel-contacts" role="tabpanel"><div class="card mt">
 <div class="section-title" style="margin:0"><h2 style="font-size:16px; vertical-align:middle"><span style="font-size:26px; display:inline-block; vertical-align:middle; margin-right:6px;">☎️</span> Contacts chantier</h2><button class="button button-primary" id="newContact" type="button">+ Ajouter</button></div>
 <div class="contact-list" id="contactList"></div>
-</div></div><div aria-labelledby="settings-tab-preferences" class="settings-subpanel" hidden="" id="settings-panel-preferences" role="tabpanel"><div class="card mt">
+</div></div><div aria-labelledby="settings-tab-photos" class="settings-subpanel" hidden id="settings-panel-photos" role="tabpanel"><div class="card mt" id="plansSection"><div class="section-title" style="margin:0"><h2 style="font-size:16px"><span style="font-size:26px;vertical-align:middle;margin-right:6px">🗺️</span>Plans du chantier</h2><button class="button button-primary" id="addPlan" type="button">+ Ajouter</button></div><div class="photo-status" id="planStatus">Chargement…</div><div class="photo-grid" id="planGrid"></div><input accept="image/*,application/pdf,.pdf" class="hidden" id="planInput" multiple="" type="file"/></div><div class="card mt" id="photoSection"><div class="section-title" style="margin:0"><h2 style="font-size:16px">📸 Photos chantier</h2><button class="button button-primary" id="addPhoto" type="button">+ Ajouter</button></div><div class="photo-status" id="photoStatus">Chargement…</div><div class="photo-grid" id="photoGrid"></div><input accept="image/*" class="hidden" id="photoInput" multiple="" type="file"/></div></div>
+<div aria-labelledby="settings-tab-preferences" class="settings-subpanel" hidden="" id="settings-panel-preferences" role="tabpanel"><div class="card mt">
 <div class="settings-title" style="margin-top:0"><h2 style="font-size:16px; vertical-align:middle"><span style="font-size:26px; display:inline-block; vertical-align:middle; margin-right:6px;">📊</span> Préférences Analyse</h2></div>
 <div class="settings-pref-row"><span class="settings-pref-label">Période par défaut</span><div class="settings-choice-bar" id="analysisPeriodChoices"><button class="settings-choice" data-analysis-period="all" type="button">All</button><button class="settings-choice" data-analysis-period="30" type="button">1 mois</button><button class="settings-choice" data-analysis-period="90" type="button">3 mois</button><button class="settings-choice" data-analysis-period="180" type="button">6 mois</button><button class="settings-choice" data-analysis-period="365" type="button">1 an</button></div></div>
 <div class="settings-toggle-list"><div class="settings-toggle-row"><label for="analysisShowRing">Répartition</label><input checked="" class="settings-toggle" id="analysisShowRing" type="checkbox"/></div><div class="settings-toggle-row"><label for="analysisShowSupplies">Fournitures par sous-catégorie</label><input checked="" class="settings-toggle" id="analysisShowSupplies" type="checkbox"/></div><div class="settings-toggle-row"><label for="analysisShowLabor">Main-d'œuvre par type</label><input checked="" class="settings-toggle" id="analysisShowLabor" type="checkbox"/></div><div class="settings-toggle-row"><label for="analysisShowMonthly">Dépenses dans le temps</label><input checked="" class="settings-toggle" id="analysisShowMonthly" type="checkbox"/></div><div class="settings-toggle-row"><label for="analysisShowInsights">À retenir</label><input checked="" class="settings-toggle" id="analysisShowInsights" type="checkbox"/></div></div>
@@ -981,17 +995,15 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 <input accept=".json,application/json" class="hidden" id="importJsonFile" type="file"/>
 </div></div></section>
 
-<section class="page" id="photos"><div class="section-title"><h2>🗺️ Plan / Photos</h2></div><div class="card mt" id="plansSection"><div class="section-title" style="margin:0"><h2 style="font-size:16px"><span style="font-size:26px;vertical-align:middle;margin-right:6px">🗺️</span>Plans du chantier</h2><button class="button button-primary" id="addPlan" type="button">+ Ajouter</button></div><div class="photo-status" id="planStatus">Chargement…</div><div class="photo-grid" id="planGrid"></div><input accept="image/*,application/pdf,.pdf" class="hidden" id="planInput" multiple="" type="file"/></div><div class="card mt" id="photoSection"><div class="section-title" style="margin:0"><h2 style="font-size:16px">📸 Photos chantier</h2><button class="button button-primary" id="addPhoto" type="button">+ Ajouter</button></div><div class="photo-status" id="photoStatus">Chargement…</div><div class="photo-grid" id="photoGrid"></div><input accept="image/*" class="hidden" id="photoInput" multiple="" type="file"/></div></section>
 <button aria-label="Ajouter une dépense" class="floating-button" id="addExpense" type="button">
         +
       </button>
-<nav class="tabs">
+<nav class="tabs" aria-label="Navigation principale">
 <button aria-label="Accueil" class="tab active" data-page="home" title="Accueil" type="button"><span aria-hidden="true">🏠</span></button>
 <button aria-label="Dépenses" class="tab" data-page="expenses" title="Dépenses" type="button"><span aria-hidden="true">💰</span></button>
-
+<button aria-label="Avancement" class="tab" data-page="progress" title="Avancement" type="button"><span aria-hidden="true">🏗️</span></button>
+<button aria-label="Sommes dues" class="tab" data-page="commitments" title="Sommes dues" type="button"><span aria-hidden="true">🤝</span><b aria-label="0 somme due non soldée" class="due-count-badge" id="dueCountBadge">0</b></button>
 <button aria-label="Analyse" class="tab" data-page="charts" title="Analyse" type="button"><span aria-hidden="true">📊</span></button>
-<button aria-label="Dûes" class="tab" data-page="commitments" title="Dûes" type="button"><span aria-hidden="true">🤝</span><b aria-label="0 somme due non soldée" class="due-count-badge" id="dueCountBadge">0</b></button>
-<button aria-label="Photos" class="tab" data-page="photos" title="Photos" type="button"><span aria-hidden="true">📸</span></button>
 <button aria-label="Réglages" class="tab" data-page="settings" title="Réglages" type="button"><span aria-hidden="true">⚙️</span></button>
 </nav>
 </main>
@@ -2284,6 +2296,9 @@ buttons.forEach((button,index)=>{
   event.preventDefault();selectTab(buttons[next].dataset.settingsTab,true);
  });
 });selectTab('milestones');
+  function openSettingsTab(key){window.showPage('settings');selectTab(key);}
+  document.getElementById('homeContactShortcut')?.addEventListener('click',()=>openSettingsTab('contacts'));
+  document.getElementById('homePhotoShortcut')?.addEventListener('click',()=>openSettingsTab('photos'));
 })();
 </script>
 
@@ -2338,6 +2353,23 @@ function bars(items,max){if(!items.length)return '<p class="empty">Aucune dépen
 function group(items,key){const m=new Map();items.forEach(x=>m.set(key(x),(m.get(key(x))||0)+n(x.dzd)));return [...m].sort((a,b)=>b[1]-a[1]);}
 function section(title,content){return `<section class="report-section"><h2>${esc(title)}</h2>${content}</section>`;}
 function photoHtml(items,title){if(!items.length)return section(title,'<p>Aucun fichier disponible.</p>');return section(title,`<div class="gallery">${items.map(x=>{const mime=x.mime||'image/jpeg';const img=mime.startsWith('image/')&&x.data?`<img src="data:${esc(mime)};base64,${x.data}" alt="${esc(x.name||'Chantier')}">`:'<div class="pdfitem">📄 Document PDF (voir la sauvegarde JSON)</div>';return `<figure>${img}<figcaption>${esc(x.name||x.caption||'Sans titre')} · ${esc(x.date||'')}</figcaption></figure>`;}).join('')}</div>`);}
+  // Instantané de l'avancement courant : les pourcentages ne sont pas historisés.
+  function progressReport(){
+    let saved;try{saved=JSON.parse(localStorage.getItem('darfikhoriba_progress_v1')||'null');}catch{return '<p class="empty">Données d’avancement illisibles.</p>';}
+    if(!saved||!Array.isArray(saved.phases))return '<p class="empty">Aucune donnée d’avancement enregistrée.</p>';
+    const clamp=(v,max=100)=>Math.max(0,Math.min(max,Number.isFinite(Number(v))?Number(v):0));
+    const phases=saved.phases.filter(p=>p&&Array.isArray(p.steps));
+    const phasePct=p=>{const steps=p.steps.filter(x=>x.active&&clamp(x.weight,100000)>0);const weight=steps.reduce((sum,x)=>sum+clamp(x.weight,100000),0);return weight?steps.reduce((sum,x)=>sum+clamp(x.pct)*clamp(x.weight,100000),0)/weight:0;};
+    const weight=phases.reduce((sum,p)=>sum+clamp(p.weight,100000),0);
+    const pct=weight?phases.reduce((sum,p)=>sum+phasePct(p)*clamp(p.weight,100000),0)/weight:0;
+    const rows=phases.map(p=>[p.name||'Phase',fmt(clamp(p.weight,100000),1)+' %',fmt(phasePct(p),1)+' %',String(p.steps.filter(x=>x.active).length)]);
+    const details=phases.map(p=>'<h3>'+esc(p.name||'Phase')+'</h3>'+table(['Sous-étape','Applicable','Poids relatif','Avancement'],p.steps.map(x=>[x.name||'',x.active?'Oui':'Non',fmt(clamp(x.weight,100000),1),x.active?fmt(clamp(x.pct),1)+' %':'Exclue']))).join('');
+    return '<div class="metrics"><div class="metric"><span>Avancement global pondéré</span><strong>'+fmt(pct,1)+' %</strong></div><div class="metric"><span>Phases</span><strong>'+phases.length+'</strong></div><div class="metric"><span>Poids total</span><strong>'+fmt(weight,1)+' %</strong></div></div>'+
+      '<div class="bartrack" style="height:18px;margin:10px 0"><div class="barfill" style="width:'+clamp(pct)+'%;background:#0f766e"></div></div>'+
+      (Math.abs(weight-100)>.001?'<p class="note">Attention : le total des coefficients est différent de 100 %. Le pourcentage est normalisé sur le poids total saisi.</p>':'')+
+      table(['Phase','Coefficient','Avancement','Étapes actives'],rows)+details+
+      '<p class="small">Instantané à la date de génération du rapport. Les valeurs d’avancement ne sont pas historisées et ne sont donc pas filtrées par la période sélectionnée. Les sous-étapes non applicables sont exclues des calculs.</p>';
+  }
 function styles(){return `<style>@page{size:A4;margin:11mm 12mm 12mm}*{box-sizing:border-box}body{font:9.5pt/1.34 Arial,Helvetica,sans-serif;color:#172b35;margin:0;background:white}h1,h2,h3{color:#0f766e}h1{font-size:23pt;line-height:1.13;margin:12px 0}h2{font-size:13pt;background:linear-gradient(90deg,#0f766e,#0891b2);color:white;border:0;border-radius:8px;padding:8px 12px;margin:0 0 11px;break-after:avoid}h3{font-size:11.5pt;margin:18px 0 7px}.cover{min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;border-top:14px solid #0f766e;padding:20px 24px;margin-bottom:18px;background:linear-gradient(120deg,#d8f5ec,#dbeafe,#fff0cf);border-radius:16px}.cover .eyebrow{font-size:14pt;color:#0f766e;font-weight:bold}.cover .subtitle{font-size:17pt;color:#64748b}.cover .stamp{background:#e7f6f3;padding:14px 18px;border-radius:12px;margin-top:28px}.report-section{break-before:auto;page-break-before:auto;break-inside:auto;margin:17px 0 21px;padding:0 0 6px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}.metric{border:1px solid #cfe6e2;background:linear-gradient(135deg,#ecfdf5,#eff6ff);border-radius:10px;padding:9px;min-height:55px}.metric span{display:block;color:#64748b;font-size:9pt}.metric strong{display:block;color:#0f766e;font-size:11pt;margin-top:3px}.note{padding:12px 14px;background:#f1f5f9;border-left:4px solid #0f766e;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:8pt;table-layout:auto}th,td{padding:4px 6px;border-bottom:1px solid #e2e8f0;text-align:left;overflow-wrap:anywhere;vertical-align:top}th{background:#e0f2ef;color:#115e59}tr{break-inside:avoid}.bars{display:grid;gap:6px;margin:10px 0}.barrow{display:grid;grid-template-columns:125px 1fr 115px;align-items:center;gap:8px;font-size:9pt}.barlabel{overflow-wrap:anywhere}.bartrack{height:11px;background:#e2e8f0;border-radius:10px;overflow:hidden}.barfill{height:100%;background:linear-gradient(90deg,#10b981,#06b6d4,#3b82f6)}.barrow strong{text-align:right;font-size:8.5pt}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px}.gallery figure{margin:0;break-inside:avoid;border:1px solid #ddd;padding:8px;border-radius:8px}.gallery img{width:100%;height:145px;object-fit:contain}.gallery figcaption{font-size:9pt;color:#475569;margin-top:7px}.pdfitem{height:150px;background:#f1f5f9;display:grid;place-items:center;text-align:center;padding:12px}.small{font-size:9pt;color:#64748b}.page-footer{position:fixed;bottom:-10mm;right:0;color:#94a3b8;font-size:8pt}@media screen{body{max-width:850px;margin:24px auto;padding:20px;box-shadow:0 4px 25px #0002}.report-section{padding-top:10px;border-top:1px solid #e2e8f0;margin-top:16px}}@media print{.cover{break-after:auto}.report-section{break-before:auto}.gallery img{max-height:145px}thead{display:table-header-group}}
 @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .report-section{margin:13px 0 16px;break-inside:auto}
@@ -2382,12 +2414,13 @@ async function generate(){const msg=byId('reportMessage'),gen=byId('reportGenera
  const commitments=allCommitments.map(x=>{const p=paymentsTo(x.id),v=n(x.amountDzd);return [x.label||'Engagement',x.beneficiary||'',dz(v),dz(p),dz(Math.max(0,v-p)),v?fmt(Math.min(100,p/v*100),1)+' %':'—'];});
  html+=section('06 · Sommes dues et versements',table(['Objet','Bénéficiaire','Convenu','Versé','Reste','Avancement'],commitments)+`<p class="small">Situation cumulée à la fin de la période. Les engagements ne comportent pas de date contractuelle dédiée dans le JSON.</p>`);
  html+=section('07 · Chronologie des grandes étapes',table(['Date','Fait marquant'],milestones.map(x=>[nice(x.date),x.fact||''])));
- html+=section('08 · Contacts du chantier',table(['Métier','Contact','Téléphone'],(saved.contacts||[]).map(x=>[x.trade||'',(x.firstName||'')+' '+(x.lastName||''),x.phone||''])));
+    html+=section('08 · Avancement des travaux',progressReport());
+html+=section('09 · Contacts du chantier',table(['Métier','Contact','Téléphone'],(saved.contacts||[]).map(x=>[x.trade||'',(x.firstName||'')+' '+(x.lastName||''),x.phone||''])));
  const works=saved.chantierWorks||[],tasks=(saved.chantierTasks||[]).filter(filter);
- html+=section('09 · Travaux et tâches enregistrés',`<h3>Travaux</h3>${table(['Lot','Avancement indiqué'],works.map(x=>[x.name||'',x.pct!=null?fmt(x.pct,0)+' %':'Non renseigné']))}<h3>Tâches de la période</h3>${table(['Date','Tâche','Statut'],tasks.map(x=>[nice(x.date),x.name||'',x.done?'Terminée':'À faire']))}<p class="small">Les travaux proviennent du JSON de sauvegarde ; ils ne sont pas nécessairement mis à jour par l'interface actuelle.</p>`);
+ html+=section('10 · Travaux et tâches enregistrés',`<h3>Travaux</h3>${table(['Lot','Avancement indiqué'],works.map(x=>[x.name||'',x.pct!=null?fmt(x.pct,0)+' %':'Non renseigné']))}<h3>Tâches de la période</h3>${table(['Date','Tâche','Statut'],tasks.map(x=>[nice(x.date),x.name||'',x.done?'Terminée':'À faire']))}<p class="small">Les travaux proviennent du JSON de sauvegarde ; ils ne sont pas nécessairement mis à jour par l'interface actuelle.</p>`);
  if(byId('reportIncludePhotos').checked||byId('reportIncludePlans').checked){msg.textContent='Chargement des images et plans…';const photos=byId('reportIncludePhotos').checked?await window.darfikMedia.exportPhotos():[],plans=byId('reportIncludePlans').checked?await window.darfikMedia.exportPlans():[];
- if(byId('reportIncludePhotos').checked)html+=photoHtml(photos,'10 · Photographies du chantier');
- if(byId('reportIncludePlans').checked)html+=photoHtml(plans,'11 · Plans du chantier');}
+ if(byId('reportIncludePhotos').checked)html+=photoHtml(photos,'11 · Photographies du chantier');
+ if(byId('reportIncludePlans').checked)html+=photoHtml(plans,'12 · Plans du chantier');}
  if(byId('reportIncludeExpenses').checked)html+=section('Annexe · Registre détaillé des dépenses',table(['Date','Catégorie','Description','Bénéficiaire','DZD'],expenses.map(x=>[nice(x.date),x.category||'',x.description||'',x.supplier||'',dz(x.dzd)])));
  html+=section('Bilan et points de vigilance',`<div class="metrics">${m('Dépenses de la période',dz(total))}${m('Poste principal',cat[0]?.[0]||'—')}${m('Reste à payer cumulé',dz(rest))}</div><div class="note">Ce rapport est un état descriptif fondé sur les saisies disponibles. Les montants en euros correspondent aux conversions enregistrées pour chaque opération et non à un taux actuel. Vérifier les justificatifs avant tout usage comptable.</div><p class="small">Rapport généré localement. Source : données courantes de l’application. Aucun envoi vers un serveur.</p>`);
  const iframe=document.createElement('iframe');iframe.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none';document.body.append(iframe);
@@ -2420,6 +2453,8 @@ const uid=()=>crypto.randomUUID?.()||String(Date.now()+Math.random());
 const defaults=()=>({phases:templates.map(([name,weight,items])=>({id:uid(),name,weight,steps:items.map(name=>({id:uid(),name,weight:1,pct:0,active:true}))}))});
 function load(){try{let v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.phases))return v;}catch(e){console.warn(e)}return defaults()}
 let data=load(),openId=null;
+  // Conserver les phases initiales pour les exports et le rapport, même sans modification.
+  if(localStorage.getItem(KEY)===null)localStorage.setItem(KEY,JSON.stringify(data));
 const clamp=(v,max=100)=>Math.max(0,Math.min(max,Number.isFinite(Number(v))?Number(v):0));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=v=>v.toLocaleString('fr-FR',{maximumFractionDigits:1});
@@ -2440,7 +2475,7 @@ $('progressPhases').addEventListener('input',e=>{let t=e.target;if(t.dataset.ste
 $('progressPhases').addEventListener('change',e=>{if(e.target.dataset.stepRange){let p=phase(e.target.dataset.parent);openId=p.id;persist()}});
 $('progressPhases').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset,p=phase(d.addStep||d.renamePhase||d.deletePhase||d.parent),s=step(p,d.renameStep||d.deleteStep);if(!p)return;openId=p.id;if(d.addStep){let name=prompt('Nom de la sous-étape :');if(!name?.trim())return;p.steps.push({id:uid(),name:name.trim(),weight:1,pct:0,active:true})}else if(d.renamePhase||d.renameStep){let name=prompt('Nouvel intitulé :',s?.name||p.name);if(!name?.trim())return;(s||p).name=name.trim()}else if(d.deleteStep){if(!confirm('Supprimer cette sous-étape ?'))return;p.steps=p.steps.filter(x=>x!==s)}else if(d.deletePhase){if(!confirm('Supprimer cette phase et toutes ses sous-étapes ?'))return;data.phases=data.phases.filter(x=>x!==p);openId=null}persist()});
 $('progressAddPhase').addEventListener('click',()=>{let name=prompt('Nom de la nouvelle phase :');if(!name?.trim())return;let p={id:uid(),name:name.trim(),weight:0,steps:[]};data.phases.push(p);openId=p.id;persist()});
-function go(){document.querySelector('[data-page="settings"]')?.click();document.getElementById('settings-tab-progress')?.click();}
+function go(){window.showPage('progress');}
 $('homeProgressCard').addEventListener('click',go);$('homeProgressCard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
 window.addEventListener('darfik-progress-refresh',()=>{data=load();openId=null;render()});
 render();
