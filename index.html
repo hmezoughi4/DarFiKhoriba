@@ -708,6 +708,18 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 #commitments .due-status-icon{font-size:23px;line-height:1.1}#commitments .due-status-tab strong{font-size:12px}#commitments .due-status-count{font-size:14px;font-weight:900;padding:0;opacity:.9}
 .home-shortcuts{display:flex;justify-content:center;gap:16px;padding:3px 0 8px}.home-shortcut{display:flex;align-items:center;flex-direction:column;gap:5px;min-width:85px;padding:10px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--text);box-shadow:var(--shadow);font-weight:800}.home-shortcut span{font-size:28px}.home-shortcut small{font-size:12px}
 .progress-mode-bar{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:0 0 14px}.progress-mode-bar span{font-size:12px;color:var(--muted);font-weight:700}#progressEditToggle[aria-pressed="true"]{background:#fef3c7;color:#92400e}#progress.readonly #progressPhases input{cursor:not-allowed;opacity:.65}#progress.readonly #progressPhases button{opacity:.5;cursor:not-allowed}
+
+/* Sommes dues : icone et compteur sur une seule ligne, sans libelle visible. */
+#commitments .due-status-tab{min-height:59px;padding:9px 5px;flex-direction:row;gap:0}
+#commitments .due-status-inline{display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;font-size:22px;line-height:1.1}
+#commitments .due-status-icon{font-size:24px;line-height:1.1}
+#commitments .due-status-count{font-size:17px;font-weight:900;opacity:1;padding:0;line-height:1.2}
+/* Accueil Android : quatre raccourcis sur une seule rangee, sans debordement. */
+#home .home-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;width:100%;margin-top:12px}
+#home .home-shortcut{min-width:0;width:100%;padding:10px 3px;gap:4px;border-radius:13px}
+#home .home-shortcut span{font-size:clamp(21px,6vw,28px)}
+#home .home-shortcut small{font-size:clamp(9px,2.7vw,12px);overflow-wrap:anywhere}
+#home .home-shortcut:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -785,7 +797,7 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 <div class="card mt home-quick-card" role="link" tabindex="0" aria-label="Voir les dépenses" onclick="if(!event.target.closest('button,a,input,select'))showPage('expenses')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();showPage('expenses')}">
  <div class="progress-header"><strong>🧾 Dernière dépense</strong></div>
  <div class="list" id="recentExpenses"></div>
-</div><div class="home-shortcuts mt"><button class="home-shortcut" id="homeContactShortcut" type="button"><span>☎️</span><small>Contact</small></button><button class="home-shortcut" id="homePhotoShortcut" type="button"><span>📸</span><small>Photos</small></button></div>
+</div><div class="home-shortcuts mt"><button class="home-shortcut" id="homeContactShortcut" type="button"><span>☎️</span><small>Contact</small></button><button class="home-shortcut" id="homePhotoShortcut" type="button"><span>📸</span><small>Photos</small></button><button class="home-shortcut" id="homeReportShortcut" type="button" aria-label="Générer le rapport PDF"><span aria-hidden="true">📄</span><small>Rapport</small></button><button class="home-shortcut" id="homePreferencesShortcut" type="button" aria-label="Ouvrir les préférences"><span aria-hidden="true">⚙️</span><small>Préférence</small></button></div>
 </section>
 <section class="page" id="expenses">
 <div class="section-title">
@@ -877,7 +889,7 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
 <section class="page" id="commitments">
 <div class="section-title">
 <h2>Sommes dues</h2>
-<button class="button button-primary" id="newCommitment" type="button">+ Ajouter</button>
+<button class="button button-soft" id="newCommitment" type="button">+ Ajouter</button>
 </div>
 <div class="grid3">
 <div class="card stat">
@@ -909,7 +921,7 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
             data-due-status="start"
             aria-selected="true"
             aria-controls="commitmentList"
-            id="due-tab-start"><span class="due-status-icon" aria-hidden="true">⏳</span><strong>Todo</strong><small class="due-status-count" id="dueCountStart">0</small></button>
+            id="due-tab-start" aria-label="Todo"><span class="due-status-inline" aria-hidden="true"><span class="due-status-icon">⏳</span><small class="due-status-count" id="dueCountStart">(0)</small></span></button>
 
     
     <button class="due-status-tab"
@@ -918,7 +930,7 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
             data-due-status="progress"
             aria-selected="false"
             aria-controls="commitmentList"
-            id="due-tab-progress"><span class="due-status-icon" aria-hidden="true">🔄</span><strong>En cours</strong><small class="due-status-count" id="dueCountProgress">0</small></button>
+            id="due-tab-progress" aria-label="En cours"><span class="due-status-inline" aria-hidden="true"><span class="due-status-icon">🔄</span><small class="due-status-count" id="dueCountProgress">(0)</small></span></button>
 
     
     <button class="due-status-tab"
@@ -927,7 +939,7 @@ html[data-theme="dark"] .settings-subtab[aria-selected="true"],html[data-theme="
             data-due-status="done"
             aria-selected="false"
             aria-controls="commitmentList"
-            id="due-tab-done"><span class="due-status-icon" aria-hidden="true">✅</span><strong>Terminé</strong><small class="due-status-count" id="dueCountDone">0</small></button>
+            id="due-tab-done" aria-label="Terminé"><span class="due-status-inline" aria-hidden="true"><span class="due-status-icon">✅</span><small class="due-status-count" id="dueCountDone">(0)</small></span></button>
 
 </div>
 
@@ -1404,9 +1416,9 @@ const date = new Date();
             const progress = amount > 0 ? Math.max(0,Math.min(100,paid(item.id)/amount*100)) : 0;
             counts[status(progress).value]++;
           });
-          $("#dueCountStart").textContent = counts.start;
-          $("#dueCountProgress").textContent = counts.progress;
-          $("#dueCountDone").textContent = counts.done;
+          $("#dueCountStart").textContent = `(${counts.start})`;
+          $("#dueCountProgress").textContent = `(${counts.progress})`;
+          $("#dueCountDone").textContent = `(${counts.done})`;
           $$("[data-due-status]").forEach(button => {
             const selected = button.dataset.dueStatus === activeDueStatus;
             button.setAttribute("aria-selected",String(selected));
@@ -2273,6 +2285,7 @@ buttons.forEach((button,index)=>{
 function openSettingsTab(key){window.showPage('settings');selectTab(key)}
 document.getElementById('homeContactShortcut')?.addEventListener('click',()=>openSettingsTab('contacts'));
 document.getElementById('homePhotoShortcut')?.addEventListener('click',()=>openSettingsTab('photos'));
+  document.getElementById('homePreferencesShortcut')?.addEventListener('click',()=>openSettingsTab('preferences'));
 })();
 </script>
 
@@ -2306,7 +2319,7 @@ const nice=v=>{if(!v)return 'Non renseigné';let d=new Date(iso(v)+'T12:00:00');
 const today=()=>new Date().toISOString().slice(0,10);
 const settingsBtn=document.createElement('button');settingsBtn.type='button';settingsBtn.className='button button-soft wide mt';settingsBtn.textContent='📄 Générer le rapport PDF complet';document.querySelector('#settings-panel-preferences')?.append(settingsBtn);
 const modal=byId('reportModal'),period=byId('reportPeriod'),dates=byId('reportCustomDates');
-[settingsBtn].forEach(b=>b.addEventListener('click',()=>{modal.classList.add('open');byId('reportMessage').textContent='';}));
+[settingsBtn,byId('homeReportShortcut')].filter(Boolean).forEach(b=>b.addEventListener('click',()=>{modal.classList.add('open');byId('reportMessage').textContent='';period.focus();}));
 byId('reportCancel').addEventListener('click',()=>modal.classList.remove('open'));
 modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
 period.addEventListener('change',()=>{dates.hidden=period.value!=='custom';});
@@ -2404,15 +2417,143 @@ byId('reportGenerate').addEventListener('click',generate);
 (()=>{'use strict';
 const KEY='darfikhoriba_progress_v1', $=id=>document.getElementById(id);
 const templates=[
-['🏗️ Préparation du chantier',5,['Études techniques et plans','Autorisations administratives','Installation du chantier','Implantation du bâtiment','Préparation des accès']],
-['🧱 Gros œuvre',30,['Terrassement','Fondations','Soubassements','Réseaux enterrés et évacuations','Dallage ou plancher bas','Élévation des murs porteurs','Planchers intermédiaires','Escaliers en béton (si prévus)','Charpente']],
-['🚪 Mise hors d’eau / hors d’air',12,['Couverture et étanchéité de toiture','Fenêtres','Portes extérieures','Baies vitrées','Volets']],
-['⚡ Second œuvre technique',15,['Électricité : gaines et câblages','Tableau électrique','Plomberie : alimentation et évacuations','Chauffage','Climatisation','Ventilation','Réseaux de communication']],
-['🏠 Isolation et cloisonnement',8,['Isolation thermique','Isolation acoustique','Doublage des murs','Montage des cloisons','Faux plafonds','Passage des réseaux dans les cloisons','Bandes à joints et enduits']],
-['🪣 Chapes et revêtements',10,['Chapes','Ragréage','Étanchéité des pièces humides','Carrelage','Faïence','Parquet','Autres revêtements de sol']],
-['🎨 Finitions intérieures',10,['Préparation des supports','Peinture','Portes intérieures','Plinthes','Interrupteurs et prises','Luminaires','Équipements sanitaires','Cuisine','Placards']],
-['🏡 Travaux extérieurs',7,['Enduit de façade ou bardage','Terrasse','Trottoirs périphériques','Réseaux extérieurs','Assainissement et drainage','Clôtures','Portail','Aménagements paysagers']],
-['✅ Contrôles et réception',3,['Vérification des installations','Essais de fonctionnement','Contrôle des finitions','Nettoyage du chantier','Réception des travaux','Établissement des éventuelles réserves']]
+['🏗️ Préparation du chantier',5,[
+'Études techniques et plans',
+'Autorisations administratives',
+'Installation du chantier',
+'Implantation du bâtiment',
+'Préparation des accès'
+]],
+
+['🧱 Gros œuvre',30,[
+'Terrassement',
+'Fondations',
+'Soubassements',
+'Réseaux enterrés',
+'Plancher bas',
+'Poteaux et murs porteurs',
+'Planchers intermédiaires',
+'Escaliers en béton',
+'Charpente',
+'Maçonnerie des murs extérieurs'
+]],
+
+['💧 Toiture & évacuation',5,[
+'Préparation du support de toiture',
+'Isolation de toiture',
+'Étanchéité de toiture-terrasse',
+'Évacuation des eaux pluviales',
+'Protection de l’étanchéité',
+'Contrôle et essais d’étanchéité'
+]],
+
+['🚪 Menuiseries PVC et sécurisation',7,[
+'Prise de mesures et fabrication',
+'Fenêtres en PVC',
+'Portes-fenêtres en PVC',
+'Baies vitrées en PVC',
+'Volets roulants',
+'Porte d’entrée principale',
+'Grilles de défense sur ouvrants',
+'Pose et fixation des menuiseries',
+'Étanchéité des menuiseries',
+'Réglages et vérifications'
+]],
+
+['⚡ Électricité',7,[
+'Réalisation des saignées',
+'Pose des gaines électriques',
+'Passage des câbles électriques',
+'Installation du tableau électrique',
+'Installation de la mise à la terre',
+'Implantation des prises et interrupteurs',
+'Implantation des points lumineux',
+'Pose des prises et interrupteurs',
+'Installation des luminaires',
+'Réseaux de communication et internet',
+'Vérification et essais électriques'
+]],
+
+['🔧 Plomberie et sanitaires',6,[
+'Implantation des équipements sanitaires',
+'Réseaux d’alimentation en eau froide',
+'Réseaux d’alimentation en eau chaude',
+'Réseaux d’évacuation des eaux usées',
+'Installation des collecteurs',
+'Installation du chauffe-eau',
+'Pose des WC',
+'Pose des lavabos et vasques',
+'Installation des douches et baignoires',
+'Installation de la robinetterie',
+'Essais de pression et contrôle d’étanchéité'
+]],
+
+['🌡️ Chauffage, climatisation',2,[
+'Étude et implantation des équipements',
+'Préparation des emplacements',
+'Passage des réseaux frigorifiques',
+'Installation des unités intérieures',
+'Installation des unités extérieures',
+'Installation des équipements de chauffage',
+'Installation des systèmes de ventilation',
+'Raccordements électriques',
+'Essais et mise en service'
+]],
+
+['🪣 Sols et revêtements',10,[
+'Préparation des supports',
+'Réalisation des chapes',
+'Ragréage des sols',
+'Étanchéité des pièces humides',
+'Pose du carrelage intérieur',
+'Pose de la faïence',
+'Pose du parquet',
+'Revêtements des escaliers',
+'Réalisation des joints'
+]],
+
+['🎨 Finitions intérieures',10,[
+'Préparation des murs et plafonds',
+'Enduits de finition',
+'Ponçage des supports',
+'Sous-couche de peinture',
+'Peinture des murs',
+'Peinture des plafonds',
+'Réalisation des faux plafonds',
+'Pose des portes intérieures',
+'Pose des plinthes',
+'Installation de la cuisine',
+'Installation des placards',
+'Pose des accessoires intérieurs',
+'Retouches et finitions'
+]],
+
+['🏡 Travaux extérieurs',7,[
+'Enduit de façade ou bardage',
+'Peinture extérieure',
+'Réalisation de la terrasse',
+'Trottoirs périphériques',
+'Réseaux extérieurs',
+'Assainissement et drainage',
+'Construction des clôtures',
+'Installation du portail',
+'Aménagement des accès',
+'Aménagements paysagers',
+'Nettoyage des espaces extérieurs'
+]],
+
+['✅ Contrôles et réception',3,[
+'Vérification des installations électriques',
+'Vérification des installations de plomberie',
+'Essais de fonctionnement des équipements',
+'Contrôle de l’étanchéité',
+'Contrôle des menuiseries',
+'Contrôle des finitions',
+'Nettoyage général du chantier',
+'Réception des travaux',
+'Établissement des éventuelles réserves',
+'Levée des réserves'
+]]
 ];
 const uid=()=>crypto.randomUUID?.()||String(Date.now()+Math.random());
 const defaults=()=>({phases:templates.map(([name,weight,items])=>({id:uid(),name,weight,steps:items.map(name=>({id:uid(),name,weight:1,pct:0,active:true}))}))});
